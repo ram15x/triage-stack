@@ -80,3 +80,33 @@ def test_unavailable_default_model_is_replaced(tmp_path, monkeypatch):
     llm = LLM("groq", cache_dir=tmp_path)
     monkeypatch.setattr(LLM, "list_models", lambda self: ["whisper-large-v3", "openai/gpt-oss-20b", "qwen/qwen3-32b"])
     assert llm.use_available_model() == "qwen/qwen3-32b" and llm.model != "llama-3.1-8b-instant"
+
+
+def test_preflight_finds_settings_for_a_reasoning_model_and_fails_clearly_otherwise():
+    from triage.run_llm import preflight
+
+    class Reasoning:
+        """Returns nothing unless given a reasoning effort and a big token floor, like a model that thinks first."""
+
+        provider = model = "stub"
+
+        def __init__(self):
+            self.extra: dict = {}
+            self.min_tokens = 0
+
+        def chat(self, messages, temperature=0.0, max_tokens=200):
+            from triage.llm import Reply
+
+            return Reply("lost_or_stolen_card" if self.extra.get("reasoning_effort") == "low" and self.min_tokens >= 400 else "")
+
+    m = Reasoning()
+    assert "reasoning_effort" in preflight(m) and m.min_tokens == 400
+
+    class Broken(Reasoning):
+        def chat(self, messages, temperature=0.0, max_tokens=200):
+            from triage.llm import Reply
+
+            return Reply("")
+
+    with pytest.raises(SystemExit, match="Preflight failed"):
+        preflight(Broken())

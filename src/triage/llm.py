@@ -75,10 +75,13 @@ class LLM:
         cache_dir: str | Path = "results/llm_cache",
         min_gap: float = 2.2,
         retries: int = 6,
+        extra: dict | None = None,
+        min_tokens: int = 0,
     ):
         url, key_var, default_model = PROVIDERS[provider]
         self.url, self.key_var, self.model = url, key_var, model or default_model
         self.provider, self.min_gap, self.retries = provider, min_gap, retries
+        self.extra, self.min_tokens = dict(extra or {}), min_tokens  # extra request fields; token floor for reasoning models
         self.cache = Path(cache_dir)
         self.cache.mkdir(parents=True, exist_ok=True)
         self._last = 0.0
@@ -106,10 +109,11 @@ class LLM:
         return self.model
 
     def _key(self, messages, temperature, max_tokens) -> Path:
-        blob = json.dumps([self.provider, self.model, messages, temperature, max_tokens], sort_keys=True, ensure_ascii=False)
+        blob = json.dumps([self.provider, self.model, messages, temperature, max_tokens, self.extra], sort_keys=True, ensure_ascii=False)
         return self.cache / (hashlib.sha256(blob.encode("utf-8")).hexdigest()[:40] + ".json")
 
     def chat(self, messages: list[dict], temperature: float = 0.0, max_tokens: int = 200) -> Reply:
+        max_tokens = max(max_tokens, self.min_tokens)
         f = self._key(messages, temperature, max_tokens)
         if f.exists():
             d = json.loads(f.read_text(encoding="utf-8"))
@@ -118,7 +122,9 @@ class LLM:
         key = os.environ.get(self.key_var)
         if not key:
             raise RuntimeError(f"{self.key_var} is not set (put it in .env or the environment)")
-        body = json.dumps({"model": self.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}).encode()
+        body = json.dumps(
+            {"model": self.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens, **self.extra}
+        ).encode()
         err: Exception | None = None
         for attempt in range(self.retries):
             wait = self.min_gap - (time.time() - self._last)

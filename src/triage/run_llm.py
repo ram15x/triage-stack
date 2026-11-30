@@ -55,6 +55,41 @@ def fake_llm():
     return FakeLLM(fn)
 
 
+PROBE = ("lost_or_stolen_card", ["card_arrival", "lost_or_stolen_card", "exchange_rate"], "Someone took my wallet with my card in it")
+SETTINGS = (  # tried in order; the first one that returns a valid intent name wins
+    ({}, 0),
+    ({"reasoning_effort": "low"}, 400),
+    ({}, 800),
+    ({"reasoning_effort": "none"}, 100),
+)
+
+
+def preflight(llm) -> str:
+    """Find request settings under which this model answers the classification prompt cleanly, before the long run."""
+    want, names, msg = PROBE
+    seen = []
+    for extra, floor in SETTINGS:
+        llm.extra, llm.min_tokens = dict(extra), floor
+        try:
+            r = llm.chat(
+                [
+                    {"role": "system", "content": CLASSIFY_SYSTEM},
+                    {"role": "user", "content": f"Intents: {', '.join(names)}\n\nMessage: {msg}"},
+                ],
+                max_tokens=20,
+            )
+        except RuntimeError as e:
+            seen.append(f"{extra or 'default'} floor {floor}: {str(e)[:120]}")
+            continue
+        got = pick_from(r.text, names)
+        seen.append(f"{extra or 'default'} floor {floor}: reply {r.text.strip()[:60]!r}")
+        if got == want:
+            return f"{extra or 'default settings'}, token floor {floor}"
+    raise SystemExit(
+        "Preflight failed: this model did not answer a simple classification prompt with a valid intent.\n  " + "\n  ".join(seen)
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--provider", default="groq")
@@ -76,6 +111,8 @@ def main() -> int:
             f"LLM: {llm.provider} / {llm.model}" + (f"  (default {before} is not offered to this key)" if before != llm.model else ""),
             flush=True,
         )
+    if not a.fake:
+        print("Preflight:", preflight(llm), flush=True)
     if a.quick:
         a.n_fallback, a.n_llm_only = 150, 40
     _, _, te = load()
