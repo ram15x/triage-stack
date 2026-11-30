@@ -70,6 +70,8 @@ def main() -> int:
     if not a.fake and not a.model:
         before = llm.model
         llm.use_available_model()
+        if llm.model == before and before not in llm.list_models():
+            raise SystemExit("No suitable chat model found for this key. Run `python -m triage.llm --list` and pass one with --model.")
         print(
             f"LLM: {llm.provider} / {llm.model}" + (f"  (default {before} is not offered to this key)" if before != llm.model else ""),
             flush=True,

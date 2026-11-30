@@ -32,7 +32,7 @@ PROVIDERS = {
 
 NOT_CHAT = ("whisper", "guard", "tts", "embed", "orpheus", "playai", "compound", "moderation", "image", "vision-preview", "transcribe")
 REASONING = ("gpt-oss", "qwen3", "deepseek-r1", "reason", "thinking", "o1", "o3")
-PREFER = (r"8b.*instant|instant.*8b", r"instant", r"\b8b\b|-8b", r"flash-lite|mini|small", r"flash|70b")
+PREFER = (r"8b.*instant|instant.*8b", r"instant", r"70b|120b|\b32b\b|-32b", r"\b8b\b|-8b", r"flash-lite|mini|small", r"flash")
 
 
 def choose_model(ids: list[str]) -> str | None:
@@ -45,7 +45,7 @@ def choose_model(ids: list[str]) -> str | None:
         hit = [i for i in chat if re.search(pat, i.lower())]
         if hit:
             return hit[0]
-    return chat[0] if chat else None
+    return None  # no recognisably suitable model: the caller must be told to choose one, not handed an arbitrary one
 
 
 @dataclass
@@ -175,3 +175,16 @@ class FakeLLM:
         self.calls += 1
         t = self.fn(messages)
         return Reply(t, prompt_tokens=sum(len(m["content"]) // 4 for m in messages), completion_tokens=len(t) // 4)
+
+
+if __name__ == "__main__":
+    import argparse
+
+    ap = argparse.ArgumentParser(description="List the models your API key can use")
+    ap.add_argument("--provider", default="groq", choices=sorted(PROVIDERS))
+    ap.add_argument("--list", action="store_true")
+    a = ap.parse_args()
+    for env in (Path(".env"), Path("..") / "pr-intent-audit" / ".env"):
+        load_env(env)
+    for m in LLM(a.provider, cache_dir=Path("results") / "llm_cache").list_models():
+        print(m)
