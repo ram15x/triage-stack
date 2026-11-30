@@ -23,6 +23,16 @@ from .kb import KnowledgeBase
 
 CITE = re.compile(r"\[([a-z\-]+#\d+)\]")
 
+
+def find_cites(text: str) -> list[str]:
+    """Paragraph ids cited in an answer. Tolerates what larger models emit: 【id】 brackets, spaces inside the
+    brackets and non-breaking hyphens (found when gpt-oss-120b's correct answers were escalated over formatting)."""
+    t = (text or "").replace("【", "[").replace("】", "]").replace("\u2011", "-").replace("\u2010", "-")
+    t = re.sub(r"\[\s+", "[", t)
+    t = re.sub(r"\s+\]", "]", t)
+    return CITE.findall(t)
+
+
 CLASSIFY_SYSTEM = (
     "You label customer messages for a bank. Choose the single best intent from the list. "
     "Reply with only the intent name exactly as written, or UNSURE if none fits."
@@ -117,11 +127,11 @@ def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7,
         if not a or a.startswith("NOT_IN_POLICY"):
             return "escalate"
         provided = {p["id"] for p in s["context"]}
-        cited = CITE.findall(a)
+        cited = find_cites(a)
         return "done" if cited and set(cited) <= provided else "escalate"
 
     def done(s: State) -> State:
-        out: State = {"outcome": "answered", "cited": CITE.findall(s["answer"])}
+        out: State = {"outcome": "answered", "cited": find_cites(s["answer"])}
         if s["intent"] in ACCOUNT_SPECIFIC:  # the policy explains the rule; a person still has to look at the account
             out["ticket"] = tools.create_ticket(s["message"], s["intent"], "answered from policy; needs account lookup")
         return out

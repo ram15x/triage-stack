@@ -110,3 +110,12 @@ def test_preflight_finds_settings_for_a_reasoning_model_and_fails_clearly_otherw
 
     with pytest.raises(SystemExit, match="Preflight failed"):
         preflight(Broken())
+
+
+def test_find_cites_accepts_formats_larger_models_emit():
+    from triage.agent import find_cites
+
+    assert find_cites("Yes [cards-lost#1].") == ["cards-lost#1"]
+    assert find_cites("Yes 【cards-types#3】.") == ["cards-types#3"]
+    assert find_cites("Yes [ cards‑lost#2 ]") == ["cards-lost#2"]
+    assert find_cites("No citation here") == []

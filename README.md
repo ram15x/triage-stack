@@ -18,16 +18,18 @@ Banking77 (77 intents). Test set: 3,080 messages, 40 per intent. Intervals are 9
 | DistilBERT fine-tuned (81 min on CPU) | 92.1% (91.1–93.0) | 94% | 95.2% |
 | Ensemble (mean of probabilities) | 93.1% | 86% | 97.8% |
 
-The LLM tests used `openai/gpt-oss-20b` on Groq's free tier, on random samples:
+The LLM tests used two models on Groq's free tier, `openai/gpt-oss-20b` and `openai/gpt-oss-120b`, on the same random samples (20b / 120b):
 
 | Test | Result |
 |---|---|
-| LLM alone, all 77 intents in the prompt (200 messages) | 81.0% (75.0–85.8) |
-| Messages the TF-IDF model was unsure about (confidence < 0.9, n=237): classifier vs LLM choosing among its top 5 | 78.9% vs 67.1%. Classifier alone right 43 times, LLM alone right 15 (sign test p = 0.0003) |
-| Same, ensemble (n=163) | 79.8% vs 63.8%, 35 vs 9 (p = 0.0001) |
-| Same, fine-tuned (n=72) | 55.6% vs 50.0%, 13 vs 9 (p = 0.52, too few to tell) |
-| Agent on 40 policy questions | 37 answered, 3 escalated to a human; 37/40 cited the right paragraph and contained the key fact |
+| LLM alone, all 77 intents in the prompt (200 messages) | 81.0% (75.0–85.8) / 85.0% (79.4–89.3) |
+| Messages the TF-IDF model was unsure about (confidence < 0.9, n=237): classifier vs LLM choosing among its top 5 | classifier 78.9% vs LLM 67.1% / 68.4%. Classifier alone right 43 times, LLM alone right 15 (p = 0.0003); with 120b, 41 vs 16 (p = 0.0013) |
+| Same, ensemble (n=163) | classifier 79.8% vs LLM 63.8% / 63.8%; 35 vs 9 (p = 0.0001) / 33 vs 7 (p < 0.0001) |
+| Same, fine-tuned (n=72) | classifier 55.6% vs LLM 50.0% / 54.2%; 13 vs 9 / 10 vs 9 (p = 0.52 / 1.0, too few to tell) |
+| Agent on 40 policy questions | 20b: 37 answered, 3 escalated; 37/40 cited the right paragraph and contained the key fact. 120b: 29 answered, 11 escalated (see note below) |
 | Agent on 61 out-of-scope messages | 0 wrongly answered |
+
+**Note on 120b.** It wrote correct answers, but 10 of its 11 escalations were refused by my citation check because it wrote `【id】` brackets or non-breaking hyphens instead of `[id]`. I made the parser tolerant afterwards (`find_cites`, with a test). Re-reading the saved answers, 9 of those 10 cite the right paragraph and 1 cites the wrong one (correctly refused). The 29/40 above is the number the original check produced; I have not re-run the agent with the new parser.
 
 The starting hypothesis ("the LLM handles the hard tail") is **not supported** here. See [EVIDENCE.md](EVIDENCE.md) for how each number was produced and what it does not show.
 
@@ -75,7 +77,7 @@ python -m triage.evaluate; python -m triage.plot
 
 ## Limits you should know about
 
-- **One LLM, one zero-shot prompt.** `gpt-oss-120b` and `qwen3.8-27b` were available on the same key and not tested. A stronger model or a few-shot prompt could narrow the gap. I do not know.
+- **Two LLMs from one family, one zero-shot prompt.** The bigger model scored 4 points higher alone (85% vs 81%) but lost to the classifiers by the same margin on the uncertain messages. `qwen3.8-27b` and few-shot prompts were not tested.
 - **Small samples for the LLM stages** (600 / 200 / 40 / 61), so the intervals are wide.
 - **The policy documents, the 40 questions and the 61 out-of-scope messages were all written by me.** The bank is fictional. Same-author bias makes the agent numbers friendlier than real traffic would be.
 - **Banking77 is clean and balanced.** Real tickets are messier.

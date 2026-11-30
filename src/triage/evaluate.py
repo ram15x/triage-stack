@@ -178,6 +178,24 @@ def main() -> int:
             f"\nAgent on {len(qa)} policy questions: answered {len(ans)}, escalated {sum(r['outcome'] == 'escalated' for r in qa)}, ticket {sum(r['outcome'] == 'ticket' for r in qa)}; "
             f"cited the gold paragraph {sum(r['gold_cited'] for r in qa)}/{len(qa)}, contained the key fact {sum(r['fact_present'] for r in qa)}/{len(qa)}"
         )
+        from .agent import find_cites
+        from .kb import load_paragraphs
+
+        known = set(load_paragraphs())
+        rescored = [
+            r
+            for r in qa
+            if r["outcome"] == "escalated"
+            and (r.get("answer") or "").strip()
+            and not r["answer"].startswith("NOT_IN_POLICY")
+            and (c := find_cites(r["answer"]))
+            and set(c) <= known
+        ]
+        print(
+            f"  Of the escalations, {len(rescored)} had a real answer whose citation only failed the original format check; "
+            f"{sum(has_fact(r['answer'], r['fact']) for r in rescored)} of those contain the key fact, {sum(r['gold'] in find_cites(r['answer']) for r in rescored)} cite the gold paragraph"
+        )
+        res["agent_qa_reparse"] = len(rescored)
         oos = run["stages"]["agent_oos"]
         bad = sum(r["outcome"] != "escalated" for r in oos)
         lo, hi = wilson(bad, len(oos))

@@ -20,9 +20,18 @@ def main() -> None:
     colors = {"baseline": "#4c78a8", "finetuned": "#e58a2b", "ensemble": "#2a9d6f"}
     for name, col in colors.items():
         pts = sorted((r for r in ev["hybrid"] if r["model"] == name), key=lambda r: r["llm_calls_per_1000"])
-        ax.plot([p["llm_calls_per_1000"] for p in pts], [100 * p["accuracy"] for p in pts], "-o", color=col, label=f"{name} + LLM fallback", ms=4)
+        ax.plot(
+            [p["llm_calls_per_1000"] for p in pts],
+            [100 * p["accuracy"] for p in pts],
+            "-o",
+            color=col,
+            label=f"{name} + LLM fallback",
+            ms=4,
+        )
     llm = ev["llm_only"]
-    ax.scatter([1000], [100 * llm["correct"] / llm["n"]], color="#b0413e", marker="s", zorder=5, label="LLM alone (all 77 intents in prompt)")
+    ax.scatter(
+        [1000], [100 * llm["correct"] / llm["n"]], color="#b0413e", marker="s", zorder=5, label="LLM alone (all 77 intents in prompt)"
+    )
     ax.set_xlabel("LLM calls per 1000 messages")
     ax.set_ylabel("Accuracy on Banking77 test sample (%)")
     ax.set_title("Sending more messages to the LLM did not raise accuracy")
