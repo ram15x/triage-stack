@@ -12,3 +12,4 @@ results/llm_run_fake.json
 *.egg-info/
 results/evaluation.json
 .pytest_tmp/
+results/llm_run.json
