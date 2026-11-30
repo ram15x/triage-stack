@@ -1,0 +1,27 @@
+# Decisions
+
+**Banking77, not a custom dataset.** Public, 77 intents, balanced test set, so any reader can reproduce the numbers.
+
+**Validation split from train (15%, stratified, seed 0).** The test set is touched once per model. C for logistic regression and the best DistilBERT epoch were chosen on validation only.
+
+**Start with TF-IDF.** It scored 90.8% in seconds. Everything heavier has to beat that number to be worth its cost, and the fine-tune gained 1.3 points for 81 CPU minutes.
+
+**Ensemble by averaging probabilities.** No extra training, and it was the best single result (93.1%).
+
+**Route by confidence, report coverage against accuracy.** One threshold gives a clear trade: at 0.7 the ensemble answers 86% of messages at 97.8%.
+
+**Retrieval gets an intent hint.** Keyword search alone put the right paragraph in the top 3 for 65% of questions; limiting the search to documents of the classifier's top 3 intents raised it to 72%, and the right document was among them 98% of the time.
+
+**Answers must cite paragraph ids, and uncited answers escalate.** The check is mechanical (regex against known ids), so the system fails closed: it prefers sending a person to guessing.
+
+**Account-specific intents get a policy answer plus a ticket.** An early version mapped every intent to documents, which left the ticket route dead; fixed.
+
+**Same code, three delivery surfaces (MCP, HTTP, n8n).** To show the triage logic is separate from how it is called.
+
+**Free tier only; no key in the repo.** The LLM cache is local and git-ignored.
+
+## Mistakes worth keeping
+
+- My first "key fact" scorer used a plain substring match and undercounted correct answers (23/40 instead of 37). Non-breaking spaces, "1 %" vs "1 percent" and "$10,000" vs "10,000 USD" fooled it. I read 14 misses by hand, found all correct, then normalised the text and re-scored from the saved answers.
+- The first LLM run used `allam-2-7b`, an Arabic model, because my fallback picked the first model alphabetically. The results were poor and are kept in `results/llm_run_allam-2-7b.json` as a negative result. The model chooser now refuses to guess.
+- Groq's Cloudflare blocked Python's default User-Agent (error 1010), and reasoning models returned empty text with small token limits. Both are handled in `llm.py` and covered by tests.

@@ -1,0 +1,85 @@
+# triage-stack
+
+A bank support-message triage system, built end to end to answer one measured question:
+
+> **How much of the work can small, cheap models take from an LLM before accuracy drops?**
+
+Short answer, on this data: **almost all of it.** A TF-IDF model, a fine-tuned DistilBERT and their ensemble classify Banking77 messages better than a zero-shot LLM, and sending the classifier's uncertain messages to the LLM made accuracy worse, not better. The LLM earned its place somewhere else: writing short answers that cite the bank's policy text, with a check that refuses to send an answer that cites nothing.
+
+![accuracy vs LLM calls](docs/tradeoff.png)
+
+## Results
+
+Banking77 (77 intents). Test set: 3,080 messages, 40 per intent. Intervals are 95% Wilson.
+
+| Classifier | Test accuracy (all 3,080) | Answers on its own at confidence ≥ 0.7 | Accuracy of those answers |
+|---|---|---|---|
+| TF-IDF + logistic regression | 90.8% (89.7–91.8) | 80% | 97.7% |
+| DistilBERT fine-tuned (81 min on CPU) | 92.1% (91.1–93.0) | 94% | 95.2% |
+| Ensemble (mean of probabilities) | 93.1% | 86% | 97.8% |
+
+The LLM tests used `openai/gpt-oss-20b` on Groq's free tier, on random samples:
+
+| Test | Result |
+|---|---|
+| LLM alone, all 77 intents in the prompt (200 messages) | 81.0% (75.0–85.8) |
+| Messages the TF-IDF model was unsure about (confidence < 0.9, n=237): classifier vs LLM choosing among its top 5 | 78.9% vs 67.1%. Classifier alone right 43 times, LLM alone right 15 (sign test p = 0.0003) |
+| Same, ensemble (n=163) | 79.8% vs 63.8%, 35 vs 9 (p = 0.0001) |
+| Same, fine-tuned (n=72) | 55.6% vs 50.0%, 13 vs 9 (p = 0.52, too few to tell) |
+| Agent on 40 policy questions | 37 answered, 3 escalated to a human; 37/40 cited the right paragraph and contained the key fact |
+| Agent on 61 out-of-scope messages | 0 wrongly answered |
+
+The starting hypothesis ("the LLM handles the hard tail") is **not supported** here. See [EVIDENCE.md](EVIDENCE.md) for how each number was produced and what it does not show.
+
+## What is in the stack
+
+| Piece | Where | What it does |
+|---|---|---|
+| Data and baseline | `src/triage/data.py`, `baseline.py` | Banking77, validation split, TF-IDF + LR, coverage-vs-accuracy curve |
+| Fine-tuning | `src/triage/finetune.py` | DistilBERT, 6 epochs, best epoch by validation |
+| Retrieval (RAG) | `src/triage/kb.py`, `kb/` | LlamaIndex BM25 over 54 policy paragraphs; the classifier's top-3 intents narrow the documents searched |
+| Agent | `src/triage/agent.py` | LangGraph: classify → accept, or ask the LLM → answer with citations → validate → done / ticket / escalate |
+| LLM client | `src/triage/llm.py` | OpenAI-compatible, disk cache, retries, model listing, preflight |
+| MCP server | `src/triage/mcp_server.py` | Tools: `classify_message`, `search_policy`, `create_ticket` |
+| HTTP API | `src/triage/api.py` | `POST /triage` |
+| Automation | `n8n/` | Webhook → triage → reply / open ticket / queue for human (tested on n8n 2.x) |
+| Evaluation | `src/triage/evaluate.py`, `plot.py` | Tables, paired sign tests, figure |
+
+```mermaid
+flowchart LR
+    M[message] --> C[classifier: TF-IDF / DistilBERT / ensemble]
+    C -->|confidence high| A[answer from policy + cite]
+    C -->|confidence low| L[LLM picks among top-5 intents]
+    L --> A
+    A --> V{cites a real paragraph?}
+    V -->|yes| R[reply]
+    V -->|account-specific| T[reply + ticket]
+    V -->|no| H[escalate to human]
+```
+
+## Run it
+
+```powershell
+python -m venv .venv; .venv\Scripts\activate
+pip install -e ".[dev]"            # add ".[finetune]" for DistilBERT, ".[plot]" for the figure
+pytest                             # 22 tests, no network, no API key
+python -m triage.baseline          # downloads Banking77 from GitHub, ~1 min
+python -m triage.finetune          # ~80 min on CPU
+$env:GROQ_API_KEY = "..."          # free key from console.groq.com
+python -m triage.llm --list        # models your key can use
+python -m triage.run_llm --model openai/gpt-oss-20b
+python -m triage.evaluate; python -m triage.plot
+```
+
+`python -m triage.api --fake` and `python -m triage.run_llm --fake` run the whole flow with a fake LLM, so you can try the wiring without a key.
+
+## Limits you should know about
+
+- **One LLM, one zero-shot prompt.** `gpt-oss-120b` and `qwen3.8-27b` were available on the same key and not tested. A stronger model or a few-shot prompt could narrow the gap. I do not know.
+- **Small samples for the LLM stages** (600 / 200 / 40 / 61), so the intervals are wide.
+- **The policy documents, the 40 questions and the 61 out-of-scope messages were all written by me.** The bank is fictional. Same-author bias makes the agent numbers friendlier than real traffic would be.
+- **Banking77 is clean and balanced.** Real tickets are messier.
+- The agent uses the TF-IDF classifier only; the ensemble needs torch at inference.
+- Not run against a real bank, real customers or real money. Not production code.
+
+License: MIT.

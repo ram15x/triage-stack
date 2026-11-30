@@ -7,6 +7,8 @@ classifier's top 5". Every number comes from the same random test sample, with W
 from __future__ import annotations
 
 import json
+import math
+import re
 import sys
 from pathlib import Path
 
@@ -16,6 +18,30 @@ from .data import load
 from .stats import wilson
 
 RES = Path(__file__).resolve().parents[2] / "results"
+
+
+def norm(text: str) -> str:
+    """Make 'costs 15\u202fUSD', '1 %' and '$10,000' comparable with the policy wording '15 USD', '1 percent', '10,000 USD'."""
+    t = (text or "").lower()
+    for a, b in (("\u202f", " "), ("\u00a0", " "), ("\u2011", "-"), ("\u2010", "-"), ("\u2019", "'")):
+        t = t.replace(a, b)
+    t = re.sub(r"\$\s?([\d,\.]+)", r"\1 usd", t)
+    t = re.sub(r"\s*%", " percent", t)
+    return re.sub(r"\s+", " ", t)
+
+
+def has_fact(answer: str, fact: str) -> bool:
+    return norm(fact) in norm(answer)
+
+
+def sign_test(only_a: int, only_b: int) -> float:
+    """Exact two-sided sign test on the pairs where exactly one of two methods was right."""
+    k = only_a + only_b
+    if k == 0:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(k, j) for j in range(min(only_a, only_b) + 1)) / 2**k)
+
+
 THRESHOLDS = [0.0, 0.5, 0.6, 0.7, 0.8, 0.9]
 
 
@@ -79,6 +105,40 @@ def hybrid_table(run, probas, classes, te):
     return rows
 
 
+def paired_table(run, probas, classes, te):
+    """On the messages a classifier was unsure about (confidence < 0.9), who picks the right intent more often:
+    the classifier's own top choice, or the LLM choosing among that classifier's top 5?"""
+    gold = [classes.index(c) for c in te.category]
+    rows = []
+    for name, P in probas.items():
+        stage = run["stages"].get(f"fallback_{name}")
+        if not stage:
+            continue
+        only_c = only_l = both = neither = 0
+        for r in stage:
+            i = r["i"]
+            c_ok = int(P[i].argmax()) == gold[i]
+            l_ok = r["pick"] == classes[gold[i]]
+            both += c_ok and l_ok
+            neither += (not c_ok) and (not l_ok)
+            only_c += c_ok and not l_ok
+            only_l += l_ok and not c_ok
+        n = len(stage)
+        rows.append(
+            {
+                "model": name,
+                "n": n,
+                "classifier_acc": (both + only_c) / n,
+                "llm_acc": (both + only_l) / n,
+                "only_classifier": only_c,
+                "only_llm": only_l,
+                "p": sign_test(only_c, only_l),
+                "llm_unparseable": sum(1 for r in stage if not r["pick"]),
+            }
+        )
+    return rows
+
+
 def main() -> int:
     _, _, te = load()
     probas, classes = load_probas()
@@ -104,7 +164,15 @@ def main() -> int:
             f"\nLLM alone, all 77 intents in the prompt: {k}/{len(lo_)} = {k / len(lo_):.3f} ({lo:.3f}-{hi:.3f}); tokens per 1000: {1000 * sum(r['pt'] + r['ct'] for r in lo_) / len(lo_):.0f}"
         )
         res["llm_only"] = {"correct": k, "n": len(lo_), "ci": [lo, hi]}
+        res["paired"] = paired_table(run, probas, classes, te)
+        print("\nOn messages where the classifier was unsure (confidence < 0.9): who picks the right intent more often?")
+        for r in res["paired"]:
+            print(
+                f"  {r['model']:10s} n={r['n']}: classifier {r['classifier_acc']:.3f}, LLM {r['llm_acc']:.3f}; classifier alone right {r['only_classifier']}, LLM alone right {r['only_llm']} (sign test p={r['p']:.4f}); LLM answers unusable: {r['llm_unparseable']}"
+            )
         qa = run["stages"]["agent_qa"]
+        for r in qa:
+            r["fact_present"] = has_fact(r.get("answer"), r["fact"])
         ans = [r for r in qa if r["outcome"] == "answered"]
         print(
             f"\nAgent on {len(qa)} policy questions: answered {len(ans)}, escalated {sum(r['outcome'] == 'escalated' for r in qa)}, ticket {sum(r['outcome'] == 'ticket' for r in qa)}; "

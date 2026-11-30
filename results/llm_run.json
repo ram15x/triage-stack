@@ -1,0 +1,6475 @@
+{
+ "provider": "groq",
+ "model": "openai/gpt-oss-20b",
+ "sample": [
+  1,
+  9,
+  10,
+  14,
+  15,
+  22,
+  23,
+  30,
+  33,
+  40,
+  44,
+  49,
+  53,
+  69,
+  70,
+  76,
+  92,
+  98,
+  104,
+  113,
+  117,
+  118,
+  124,
+  137,
+  138,
+  148,
+  149,
+  156,
+  169,
+  179,
+  182,
+  189,
+  192,
+  195,
+  196,
+  202,
+  217,
+  224,
+  227,
+  228,
+  234,
+  235,
+  242,
+  245,
+  248,
+  252,
+  253,
+  259,
+  263,
+  276,
+  289,
+  290,
+  295,
+  296,
+  298,
+  302,
+  305,
+  306,
+  311,
+  316,
+  317,
+  320,
+  322,
+  332,
+  333,
+  338,
+  349,
+  352,
+  353,
+  361,
+  380,
+  385,
+  396,
+  398,
+  399,
+  410,
+  418,
+  422,
+  436,
+  446,
+  453,
+  454,
+  461,
+  463,
+  465,
+  472,
+  480,
+  482,
+  483,
+  485,
+  488,
+  489,
+  491,
+  493,
+  496,
+  501,
+  502,
+  503,
+  514,
+  527,
+  529,
+  530,
+  531,
+  533,
+  536,
+  538,
+  543,
+  545,
+  547,
+  548,
+  553,
+  562,
+  565,
+  567,
+  569,
+  570,
+  572,
+  575,
+  578,
+  582,
+  587,
+  599,
+  600,
+  601,
+  615,
+  616,
+  618,
+  621,
+  628,
+  638,
+  643,
+  648,
+  652,
+  661,
+  663,
+  668,
+  678,
+  682,
+  683,
+  685,
+  687,
+  688,
+  692,
+  701,
+  702,
+  704,
+  711,
+  712,
+  720,
+  722,
+  727,
+  743,
+  745,
+  746,
+  751,
+  775,
+  779,
+  783,
+  791,
+  793,
+  794,
+  820,
+  825,
+  826,
+  840,
+  841,
+  847,
+  849,
+  850,
+  852,
+  861,
+  874,
+  880,
+  882,
+  883,
+  886,
+  895,
+  898,
+  900,
+  906,
+  909,
+  910,
+  914,
+  921,
+  927,
+  935,
+  936,
+  937,
+  938,
+  951,
+  953,
+  958,
+  962,
+  969,
+  977,
+  982,
+  983,
+  988,
+  991,
+  995,
+  997,
+  1002,
+  1013,
+  1014,
+  1015,
+  1017,
+  1027,
+  1038,
+  1043,
+  1044,
+  1047,
+  1051,
+  1052,
+  1059,
+  1061,
+  1063,
+  1068,
+  1070,
+  1074,
+  1077,
+  1078,
+  1079,
+  1081,
+  1083,
+  1086,
+  1087,
+  1093,
+  1098,
+  1100,
+  1101,
+  1106,
+  1108,
+  1109,
+  1110,
+  1114,
+  1118,
+  1122,
+  1129,
+  1138,
+  1139,
+  1140,
+  1151,
+  1173,
+  1180,
+  1183,
+  1184,
+  1185,
+  1190,
+  1196,
+  1199,
+  1203,
+  1211,
+  1224,
+  1225,
+  1232,
+  1239,
+  1240,
+  1244,
+  1245,
+  1254,
+  1255,
+  1256,
+  1257,
+  1260,
+  1264,
+  1266,
+  1267,
+  1270,
+  1271,
+  1273,
+  1276,
+  1281,
+  1282,
+  1288,
+  1290,
+  1292,
+  1300,
+  1302,
+  1336,
+  1341,
+  1349,
+  1355,
+  1359,
+  1366,
+  1371,
+  1373,
+  1374,
+  1379,
+  1380,
+  1385,
+  1386,
+  1396,
+  1397,
+  1399,
+  1403,
+  1414,
+  1417,
+  1420,
+  1426,
+  1427,
+  1431,
+  1449,
+  1455,
+  1464,
+  1465,
+  1467,
+  1474,
+  1477,
+  1482,
+  1485,
+  1504,
+  1511,
+  1523,
+  1530,
+  1538,
+  1548,
+  1555,
+  1568,
+  1573,
+  1611,
+  1621,
+  1626,
+  1628,
+  1639,
+  1646,
+  1656,
+  1657,
+  1658,
+  1677,
+  1692,
+  1708,
+  1710,
+  1713,
+  1714,
+  1715,
+  1721,
+  1726,
+  1732,
+  1736,
+  1737,
+  1742,
+  1753,
+  1763,
+  1766,
+  1772,
+  1773,
+  1774,
+  1783,
+  1798,
+  1804,
+  1808,
+  1813,
+  1817,
+  1824,
+  1825,
+  1826,
+  1831,
+  1832,
+  1843,
+  1845,
+  1846,
+  1852,
+  1853,
+  1857,
+  1872,
+  1888,
+  1894,
+  1900,
+  1902,
+  1916,
+  1918,
+  1927,
+  1945,
+  1952,
+  1953,
+  1957,
+  1959,
+  1962,
+  1964,
+  1981,
+  1990,
+  1998,
+  2000,
+  2001,
+  2005,
+  2014,
+  2019,
+  2020,
+  2027,
+  2041,
+  2043,
+  2044,
+  2055,
+  2060,
+  2066,
+  2067,
+  2096,
+  2102,
+  2109,
+  2110,
+  2114,
+  2119,
+  2131,
+  2147,
+  2151,
+  2155,
+  2156,
+  2160,
+  2172,
+  2175,
+  2180,
+  2190,
+  2192,
+  2204,
+  2207,
+  2209,
+  2216,
+  2218,
+  2219,
+  2226,
+  2228,
+  2229,
+  2230,
+  2233,
+  2240,
+  2245,
+  2248,
+  2252,
+  2258,
+  2262,
+  2263,
+  2267,
+  2270,
+  2277,
+  2279,
+  2281,
+  2294,
+  2301,
+  2303,
+  2306,
+  2307,
+  2310,
+  2312,
+  2326,
+  2328,
+  2330,
+  2332,
+  2360,
+  2378,
+  2382,
+  2386,
+  2390,
+  2393,
+  2396,
+  2404,
+  2409,
+  2414,
+  2415,
+  2420,
+  2427,
+  2428,
+  2430,
+  2432,
+  2437,
+  2447,
+  2449,
+  2451,
+  2452,
+  2461,
+  2465,
+  2469,
+  2473,
+  2480,
+  2483,
+  2491,
+  2495,
+  2497,
+  2501,
+  2506,
+  2508,
+  2517,
+  2522,
+  2524,
+  2525,
+  2529,
+  2532,
+  2535,
+  2540,
+  2544,
+  2552,
+  2561,
+  2566,
+  2575,
+  2576,
+  2579,
+  2586,
+  2587,
+  2589,
+  2592,
+  2600,
+  2601,
+  2606,
+  2611,
+  2613,
+  2616,
+  2620,
+  2622,
+  2624,
+  2628,
+  2630,
+  2636,
+  2640,
+  2661,
+  2662,
+  2668,
+  2669,
+  2673,
+  2682,
+  2684,
+  2687,
+  2689,
+  2702,
+  2705,
+  2709,
+  2710,
+  2713,
+  2725,
+  2727,
+  2730,
+  2735,
+  2736,
+  2752,
+  2754,
+  2756,
+  2761,
+  2764,
+  2765,
+  2771,
+  2776,
+  2780,
+  2784,
+  2791,
+  2802,
+  2805,
+  2832,
+  2833,
+  2835,
+  2836,
+  2841,
+  2843,
+  2851,
+  2861,
+  2864,
+  2868,
+  2877,
+  2878,
+  2879,
+  2891,
+  2894,
+  2895,
+  2896,
+  2911,
+  2912,
+  2913,
+  2917,
+  2928,
+  2937,
+  2942,
+  2943,
+  2945,
+  2947,
+  2952,
+  2953,
+  2959,
+  2962,
+  2963,
+  2966,
+  2968,
+  2977,
+  2979,
+  2987,
+  2990,
+  2997,
+  3005,
+  3007,
+  3009,
+  3021,
+  3022,
+  3024,
+  3025,
+  3029,
+  3030,
+  3033,
+  3044,
+  3047,
+  3049,
+  3051,
+  3060,
+  3066,
+  3073
+ ],
+ "llm_only_sample": [
+  12,
+  14,
+  25,
+  60,
+  63,
+  124,
+  126,
+  127,
+  134,
+  142,
+  143,
+  144,
+  151,
+  170,
+  181,
+  202,
+  214,
+  237,
+  247,
+  257,
+  287,
+  292,
+  311,
+  328,
+  374,
+  386,
+  403,
+  438,
+  447,
+  451,
+  456,
+  472,
+  499,
+  509,
+  533,
+  547,
+  554,
+  555,
+  580,
+  597,
+  641,
+  751,
+  757,
+  768,
+  812,
+  846,
+  861,
+  863,
+  864,
+  880,
+  885,
+  888,
+  910,
+  915,
+  938,
+  971,
+  972,
+  979,
+  987,
+  991,
+  1041,
+  1051,
+  1052,
+  1064,
+  1066,
+  1090,
+  1139,
+  1166,
+  1172,
+  1186,
+  1229,
+  1296,
+  1328,
+  1331,
+  1365,
+  1394,
+  1433,
+  1438,
+  1450,
+  1479,
+  1484,
+  1502,
+  1524,
+  1555,
+  1556,
+  1589,
+  1596,
+  1604,
+  1606,
+  1624,
+  1630,
+  1631,
+  1633,
+  1645,
+  1647,
+  1681,
+  1689,
+  1701,
+  1712,
+  1718,
+  1732,
+  1778,
+  1815,
+  1840,
+  1846,
+  1876,
+  1889,
+  1893,
+  1900,
+  1910,
+  1920,
+  1954,
+  1955,
+  1975,
+  1982,
+  1990,
+  2009,
+  2014,
+  2019,
+  2033,
+  2035,
+  2038,
+  2056,
+  2089,
+  2129,
+  2135,
+  2143,
+  2146,
+  2174,
+  2176,
+  2191,
+  2194,
+  2200,
+  2209,
+  2210,
+  2227,
+  2243,
+  2252,
+  2258,
+  2264,
+  2265,
+  2268,
+  2291,
+  2298,
+  2323,
+  2349,
+  2352,
+  2355,
+  2366,
+  2372,
+  2373,
+  2389,
+  2402,
+  2404,
+  2418,
+  2429,
+  2444,
+  2445,
+  2471,
+  2478,
+  2480,
+  2496,
+  2509,
+  2526,
+  2529,
+  2550,
+  2554,
+  2558,
+  2562,
+  2563,
+  2619,
+  2622,
+  2630,
+  2652,
+  2655,
+  2657,
+  2703,
+  2705,
+  2714,
+  2732,
+  2744,
+  2750,
+  2800,
+  2813,
+  2853,
+  2890,
+  2912,
+  2918,
+  2919,
+  2937,
+  2947,
+  2980,
+  2987,
+  2992,
+  2998,
+  3000,
+  3004,
+  3031,
+  3042,
+  3050
+ ],
+ "stages": {
+  "fallback_baseline": [
+   {
+    "i": 9,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 54
+   },
+   {
+    "i": 15,
+    "pick": "card_arrival",
+    "gold_in_top5": true,
+    "pt": 164,
+    "ct": 86
+   },
+   {
+    "i": 22,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 41
+   },
+   {
+    "i": 40,
+    "pick": "card_linking",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 82
+   },
+   {
+    "i": 98,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 48
+   },
+   {
+    "i": 118,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 31
+   },
+   {
+    "i": 138,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 56
+   },
+   {
+    "i": 156,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 45
+   },
+   {
+    "i": 169,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 175,
+    "ct": 60
+   },
+   {
+    "i": 189,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": true,
+    "pt": 181,
+    "ct": 29
+   },
+   {
+    "i": 192,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": true,
+    "pt": 194,
+    "ct": 128
+   },
+   {
+    "i": 196,
+    "pick": "reverted_card_payment?",
+    "gold_in_top5": true,
+    "pt": 158,
+    "ct": 48
+   },
+   {
+    "i": 227,
+    "pick": "pending_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 62
+   },
+   {
+    "i": 235,
+    "pick": "pending_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 67
+   },
+   {
+    "i": 245,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 26
+   },
+   {
+    "i": 263,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 27
+   },
+   {
+    "i": 276,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 115
+   },
+   {
+    "i": 305,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 50
+   },
+   {
+    "i": 306,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 31
+   },
+   {
+    "i": 311,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 48
+   },
+   {
+    "i": 317,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 81
+   },
+   {
+    "i": 333,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 45
+   },
+   {
+    "i": 349,
+    "pick": "automatic_top_up",
+    "gold_in_top5": true,
+    "pt": 161,
+    "ct": 32
+   },
+   {
+    "i": 385,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 20
+   },
+   {
+    "i": 396,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 47
+   },
+   {
+    "i": 398,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 31
+   },
+   {
+    "i": 399,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 55
+   },
+   {
+    "i": 410,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 87
+   },
+   {
+    "i": 422,
+    "pick": "exchange_via_app",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 51
+   },
+   {
+    "i": 453,
+    "pick": "compromised_card",
+    "gold_in_top5": false,
+    "pt": 148,
+    "ct": 81
+   },
+   {
+    "i": 454,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 39
+   },
+   {
+    "i": 461,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 173,
+    "ct": 42
+   },
+   {
+    "i": 465,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 35
+   },
+   {
+    "i": 472,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 45
+   },
+   {
+    "i": 491,
+    "pick": "age_limit",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 29
+   },
+   {
+    "i": 496,
+    "pick": "age_limit",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 61
+   },
+   {
+    "i": 503,
+    "pick": "age_limit",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 79
+   },
+   {
+    "i": 527,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 21
+   },
+   {
+    "i": 531,
+    "pick": "pin_blocked",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 31
+   },
+   {
+    "i": 538,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 160
+   },
+   {
+    "i": 543,
+    "pick": "pin_blocked",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 28
+   },
+   {
+    "i": 562,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 43
+   },
+   {
+    "i": 569,
+    "pick": "contactless_not_working",
+    "gold_in_top5": true,
+    "pt": 161,
+    "ct": 22
+   },
+   {
+    "i": 570,
+    "pick": "contactless_not_working",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 39
+   },
+   {
+    "i": 582,
+    "pick": "contactless_not_working",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 26
+   },
+   {
+    "i": 599,
+    "pick": "",
+    "gold_in_top5": false,
+    "pt": 145,
+    "ct": 30
+   },
+   {
+    "i": 601,
+    "pick": "top_up_by_bank_transfer_charge",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 64
+   },
+   {
+    "i": 616,
+    "pick": "top_up_by_bank_transfer_charge",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 35
+   },
+   {
+    "i": 618,
+    "pick": "top_up_by_card_charge",
+    "gold_in_top5": false,
+    "pt": 149,
+    "ct": 38
+   },
+   {
+    "i": 638,
+    "pick": "transfer_fee_charged",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 24
+   },
+   {
+    "i": 643,
+    "pick": "pending_top_up",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 26
+   },
+   {
+    "i": 661,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 34
+   },
+   {
+    "i": 678,
+    "pick": "pending_top_up",
+    "gold_in_top5": true,
+    "pt": 172,
+    "ct": 33
+   },
+   {
+    "i": 701,
+    "pick": "cancel_transfer",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 29
+   },
+   {
+    "i": 711,
+    "pick": "cancel_transfer",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 22
+   },
+   {
+    "i": 775,
+    "pick": "declined_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 36
+   },
+   {
+    "i": 783,
+    "pick": "wrong_amount_of_cash_received",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 43
+   },
+   {
+    "i": 791,
+    "pick": "wrong_amount_of_cash_received",
+    "gold_in_top5": true,
+    "pt": 172,
+    "ct": 45
+   },
+   {
+    "i": 825,
+    "pick": "card_payment_fee_charged",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 34
+   },
+   {
+    "i": 849,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 36
+   },
+   {
+    "i": 852,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 54
+   },
+   {
+    "i": 861,
+    "pick": "pending_transfer",
+    "gold_in_top5": true,
+    "pt": 181,
+    "ct": 27
+   },
+   {
+    "i": 874,
+    "pick": "transfer_not_received_by_recipient",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 72
+   },
+   {
+    "i": 882,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 41
+   },
+   {
+    "i": 898,
+    "pick": "transfer_into_account",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 29
+   },
+   {
+    "i": 900,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 64
+   },
+   {
+    "i": 909,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 155,
+    "ct": 40
+   },
+   {
+    "i": 914,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 109
+   },
+   {
+    "i": 921,
+    "pick": "getting_virtual_card",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 37
+   },
+   {
+    "i": 937,
+    "pick": "getting_virtual_card",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 35
+   },
+   {
+    "i": 962,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 46
+   },
+   {
+    "i": 982,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 38
+   },
+   {
+    "i": 983,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 35
+   },
+   {
+    "i": 988,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 35
+   },
+   {
+    "i": 991,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 38
+   },
+   {
+    "i": 995,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 36
+   },
+   {
+    "i": 997,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 37
+   },
+   {
+    "i": 1014,
+    "pick": "top_up_reverted",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 21
+   },
+   {
+    "i": 1017,
+    "pick": "top_up_reverted",
+    "gold_in_top5": true,
+    "pt": 167,
+    "ct": 45
+   },
+   {
+    "i": 1038,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 26
+   },
+   {
+    "i": 1052,
+    "pick": "balance_not_updated_after_cheque_or_cash_deposit",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 34
+   },
+   {
+    "i": 1068,
+    "pick": "balance_not_updated_after_cheque_or_cash_deposit",
+    "gold_in_top5": true,
+    "pt": 164,
+    "ct": 39
+   },
+   {
+    "i": 1078,
+    "pick": "balance_not_updated_after_cheque_or_cash_deposit",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 67
+   },
+   {
+    "i": 1081,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 162,
+    "ct": 32
+   },
+   {
+    "i": 1083,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 162,
+    "ct": 58
+   },
+   {
+    "i": 1087,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 31
+   },
+   {
+    "i": 1098,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 35
+   },
+   {
+    "i": 1100,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 170,
+    "ct": 33
+   },
+   {
+    "i": 1101,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 44
+   },
+   {
+    "i": 1106,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 36
+   },
+   {
+    "i": 1109,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 52
+   },
+   {
+    "i": 1110,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 169,
+    "ct": 61
+   },
+   {
+    "i": 1114,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 57
+   },
+   {
+    "i": 1118,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 38
+   },
+   {
+    "i": 1138,
+    "pick": "edit_personal_details",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 31
+   },
+   {
+    "i": 1183,
+    "pick": "why_verify_identity",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 38
+   },
+   {
+    "i": 1199,
+    "pick": "why_verify_identity",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 44
+   },
+   {
+    "i": 1211,
+    "pick": "unable_to_verify_identity",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 37
+   },
+   {
+    "i": 1225,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 78
+   },
+   {
+    "i": 1240,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 59
+   },
+   {
+    "i": 1245,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 33
+   },
+   {
+    "i": 1255,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 47
+   },
+   {
+    "i": 1257,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 96
+   },
+   {
+    "i": 1260,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 77
+   },
+   {
+    "i": 1264,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 88
+   },
+   {
+    "i": 1266,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 114
+   },
+   {
+    "i": 1273,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 91
+   },
+   {
+    "i": 1290,
+    "pick": "visa_or_mastercard",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 21
+   },
+   {
+    "i": 1366,
+    "pick": "disposable_card_limits",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 42
+   },
+   {
+    "i": 1373,
+    "pick": "disposable_card_limits",
+    "gold_in_top5": true,
+    "pt": 161,
+    "ct": 57
+   },
+   {
+    "i": 1386,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 104
+   },
+   {
+    "i": 1396,
+    "pick": "disposable_card_limits",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 39
+   },
+   {
+    "i": 1399,
+    "pick": "disposable_card_limits",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 46
+   },
+   {
+    "i": 1403,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 24
+   },
+   {
+    "i": 1420,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 180,
+    "ct": 31
+   },
+   {
+    "i": 1426,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 41
+   },
+   {
+    "i": 1431,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 30
+   },
+   {
+    "i": 1455,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 26
+   },
+   {
+    "i": 1464,
+    "pick": "atm_support",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 17
+   },
+   {
+    "i": 1467,
+    "pick": "atm_support",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 38
+   },
+   {
+    "i": 1485,
+    "pick": "request_refund",
+    "gold_in_top5": false,
+    "pt": 183,
+    "ct": 45
+   },
+   {
+    "i": 1504,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 161,
+    "ct": 45
+   },
+   {
+    "i": 1511,
+    "pick": "direct_debit_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 58
+   },
+   {
+    "i": 1568,
+    "pick": "declined_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 31
+   },
+   {
+    "i": 1646,
+    "pick": "lost_or_stolen_phone",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 35
+   },
+   {
+    "i": 1657,
+    "pick": "terminate_account",
+    "gold_in_top5": true,
+    "pt": 155,
+    "ct": 27
+   },
+   {
+    "i": 1658,
+    "pick": "lost_or_stolen_phone",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 23
+   },
+   {
+    "i": 1692,
+    "pick": "request_refund",
+    "gold_in_top5": true,
+    "pt": 163,
+    "ct": 43
+   },
+   {
+    "i": 1713,
+    "pick": "request_refund",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 28
+   },
+   {
+    "i": 1714,
+    "pick": "request_refund",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 69
+   },
+   {
+    "i": 1715,
+    "pick": "request_refund",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 30
+   },
+   {
+    "i": 1721,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 165,
+    "ct": 27
+   },
+   {
+    "i": 1726,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 25
+   },
+   {
+    "i": 1736,
+    "pick": "declined_transfer",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 27
+   },
+   {
+    "i": 1737,
+    "pick": "transfer_not_received_by_recipient",
+    "gold_in_top5": false,
+    "pt": 146,
+    "ct": 126
+   },
+   {
+    "i": 1763,
+    "pick": "Refund_not_showing_up",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 64
+   },
+   {
+    "i": 1774,
+    "pick": "Refund_not_showing_up",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 37
+   },
+   {
+    "i": 1783,
+    "pick": "Refund_not_showing_up",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 35
+   },
+   {
+    "i": 1804,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 30
+   },
+   {
+    "i": 1813,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 161,
+    "ct": 38
+   },
+   {
+    "i": 1825,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 32
+   },
+   {
+    "i": 1845,
+    "pick": "pending_transfer",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 22
+   },
+   {
+    "i": 1853,
+    "pick": "pending_transfer",
+    "gold_in_top5": true,
+    "pt": 156,
+    "ct": 18
+   },
+   {
+    "i": 1857,
+    "pick": "pending_transfer",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 35
+   },
+   {
+    "i": 1945,
+    "pick": "card_swallowed",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 22
+   },
+   {
+    "i": 1952,
+    "pick": "card_swallowed",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 38
+   },
+   {
+    "i": 1953,
+    "pick": "declined_cash_withdrawal",
+    "gold_in_top5": false,
+    "pt": 156,
+    "ct": 51
+   },
+   {
+    "i": 1957,
+    "pick": "card_swallowed",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 40
+   },
+   {
+    "i": 1964,
+    "pick": "transaction_charged_twice",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 30
+   },
+   {
+    "i": 2044,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 155,
+    "ct": 31
+   },
+   {
+    "i": 2055,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 48
+   },
+   {
+    "i": 2067,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 51
+   },
+   {
+    "i": 2096,
+    "pick": "reverted_card_payment?",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 37
+   },
+   {
+    "i": 2102,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 98
+   },
+   {
+    "i": 2160,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 51
+   },
+   {
+    "i": 2172,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 61
+   },
+   {
+    "i": 2190,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 36
+   },
+   {
+    "i": 2204,
+    "pick": "transfer_fee_charged",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 30
+   },
+   {
+    "i": 2207,
+    "pick": "transfer_fee_charged",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 32
+   },
+   {
+    "i": 2209,
+    "pick": "transfer_fee_charged",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 53
+   },
+   {
+    "i": 2218,
+    "pick": "transfer_fee_charged",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 38
+   },
+   {
+    "i": 2226,
+    "pick": "transfer_not_received_by_recipient",
+    "gold_in_top5": true,
+    "pt": 190,
+    "ct": 124
+   },
+   {
+    "i": 2233,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 32
+   },
+   {
+    "i": 2240,
+    "pick": "receiving_money",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 34
+   },
+   {
+    "i": 2248,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 120
+   },
+   {
+    "i": 2252,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 34
+   },
+   {
+    "i": 2258,
+    "pick": "transfer_into_account",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 26
+   },
+   {
+    "i": 2262,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 66
+   },
+   {
+    "i": 2279,
+    "pick": "receiving_money",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 23
+   },
+   {
+    "i": 2306,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 175,
+    "ct": 28
+   },
+   {
+    "i": 2310,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 52
+   },
+   {
+    "i": 2328,
+    "pick": "transfer_into_account",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 82
+   },
+   {
+    "i": 2390,
+    "pick": "verify_top_up",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 42
+   },
+   {
+    "i": 2404,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 57
+   },
+   {
+    "i": 2415,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 27
+   },
+   {
+    "i": 2420,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 156,
+    "ct": 43
+   },
+   {
+    "i": 2427,
+    "pick": "age_limit",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 166
+   },
+   {
+    "i": 2430,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 51
+   },
+   {
+    "i": 2432,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 34
+   },
+   {
+    "i": 2437,
+    "pick": "card_linking",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 157
+   },
+   {
+    "i": 2447,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 163,
+    "ct": 28
+   },
+   {
+    "i": 2449,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 156,
+    "ct": 28
+   },
+   {
+    "i": 2451,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 28
+   },
+   {
+    "i": 2452,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 35
+   },
+   {
+    "i": 2469,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 87
+   },
+   {
+    "i": 2483,
+    "pick": "get_physical_card",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 27
+   },
+   {
+    "i": 2491,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 73
+   },
+   {
+    "i": 2495,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 65
+   },
+   {
+    "i": 2506,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 110
+   },
+   {
+    "i": 2522,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 95
+   },
+   {
+    "i": 2524,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 32
+   },
+   {
+    "i": 2525,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 84
+   },
+   {
+    "i": 2529,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 23
+   },
+   {
+    "i": 2532,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 66
+   },
+   {
+    "i": 2544,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 20
+   },
+   {
+    "i": 2552,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 23
+   },
+   {
+    "i": 2561,
+    "pick": "wrong_exchange_rate_for_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 162,
+    "ct": 38
+   },
+   {
+    "i": 2575,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 178,
+    "ct": 36
+   },
+   {
+    "i": 2576,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 177,
+    "ct": 26
+   },
+   {
+    "i": 2579,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 163,
+    "ct": 30
+   },
+   {
+    "i": 2587,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 184,
+    "ct": 23
+   },
+   {
+    "i": 2589,
+    "pick": "wrong_exchange_rate_for_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 212
+   },
+   {
+    "i": 2592,
+    "pick": "wrong_exchange_rate_for_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 158,
+    "ct": 36
+   },
+   {
+    "i": 2606,
+    "pick": "get_disposable_virtual_card",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 27
+   },
+   {
+    "i": 2616,
+    "pick": "get_disposable_virtual_card",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 52
+   },
+   {
+    "i": 2622,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 41
+   },
+   {
+    "i": 2630,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 82
+   },
+   {
+    "i": 2636,
+    "pick": "",
+    "gold_in_top5": false,
+    "pt": 141,
+    "ct": 25
+   },
+   {
+    "i": 2668,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 155,
+    "ct": 28
+   },
+   {
+    "i": 2669,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 38
+   },
+   {
+    "i": 2682,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 49
+   },
+   {
+    "i": 2687,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 48
+   },
+   {
+    "i": 2702,
+    "pick": "balance_not_updated_after_bank_transfer",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 41
+   },
+   {
+    "i": 2713,
+    "pick": "transfer_not_received_by_recipient",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 64
+   },
+   {
+    "i": 2727,
+    "pick": "cash_withdrawal_not_recognised",
+    "gold_in_top5": true,
+    "pt": 175,
+    "ct": 57
+   },
+   {
+    "i": 2730,
+    "pick": "cash_withdrawal_not_recognised",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 38
+   },
+   {
+    "i": 2735,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 164,
+    "ct": 31
+   },
+   {
+    "i": 2752,
+    "pick": "cash_withdrawal_not_recognised",
+    "gold_in_top5": true,
+    "pt": 161,
+    "ct": 38
+   },
+   {
+    "i": 2756,
+    "pick": "cash_withdrawal_not_recognised",
+    "gold_in_top5": true,
+    "pt": 172,
+    "ct": 34
+   },
+   {
+    "i": 2764,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 54
+   },
+   {
+    "i": 2765,
+    "pick": "exchange_charge",
+    "gold_in_top5": true,
+    "pt": 162,
+    "ct": 33
+   },
+   {
+    "i": 2784,
+    "pick": "exchange_charge",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 45
+   },
+   {
+    "i": 2802,
+    "pick": "top_up_by_card_charge",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 59
+   },
+   {
+    "i": 2891,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 43
+   },
+   {
+    "i": 2917,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 168,
+    "ct": 28
+   },
+   {
+    "i": 2959,
+    "pick": "order_physical_card",
+    "gold_in_top5": true,
+    "pt": 158,
+    "ct": 164
+   },
+   {
+    "i": 2990,
+    "pick": "apple_pay_or_google_pay",
+    "gold_in_top5": true,
+    "pt": 156,
+    "ct": 23
+   },
+   {
+    "i": 3005,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 95
+   },
+   {
+    "i": 3007,
+    "pick": "why_verify_identity",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 27
+   },
+   {
+    "i": 3021,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 20
+   },
+   {
+    "i": 3024,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 44
+   },
+   {
+    "i": 3029,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 26
+   },
+   {
+    "i": 3030,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 38
+   },
+   {
+    "i": 3047,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 50
+   },
+   {
+    "i": 3051,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 41
+   },
+   {
+    "i": 3060,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 25
+   },
+   {
+    "i": 3066,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 62
+   }
+  ],
+  "fallback_finetuned": [
+   {
+    "i": 22,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 41
+   },
+   {
+    "i": 118,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 23
+   },
+   {
+    "i": 138,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": false,
+    "pt": 151,
+    "ct": 47
+   },
+   {
+    "i": 189,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": true,
+    "pt": 182,
+    "ct": 26
+   },
+   {
+    "i": 235,
+    "pick": "pending_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 36
+   },
+   {
+    "i": 276,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 40
+   },
+   {
+    "i": 298,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 155,
+    "ct": 55
+   },
+   {
+    "i": 333,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 29
+   },
+   {
+    "i": 453,
+    "pick": "",
+    "gold_in_top5": false,
+    "pt": 154,
+    "ct": 47
+   },
+   {
+    "i": 454,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 162,
+    "ct": 37
+   },
+   {
+    "i": 461,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 177,
+    "ct": 41
+   },
+   {
+    "i": 465,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 35
+   },
+   {
+    "i": 472,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 169,
+    "ct": 32
+   },
+   {
+    "i": 527,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 40
+   },
+   {
+    "i": 562,
+    "pick": "order_physical_card",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 64
+   },
+   {
+    "i": 599,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 29
+   },
+   {
+    "i": 668,
+    "pick": "pending_top_up",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 33
+   },
+   {
+    "i": 701,
+    "pick": "cancel_transfer",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 31
+   },
+   {
+    "i": 849,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 36
+   },
+   {
+    "i": 852,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 135,
+    "ct": 49
+   },
+   {
+    "i": 882,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 31
+   },
+   {
+    "i": 962,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 26
+   },
+   {
+    "i": 983,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 30
+   },
+   {
+    "i": 991,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 25
+   },
+   {
+    "i": 1038,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 49
+   },
+   {
+    "i": 1068,
+    "pick": "balance_not_updated_after_cheque_or_cash_deposit",
+    "gold_in_top5": true,
+    "pt": 169,
+    "ct": 40
+   },
+   {
+    "i": 1101,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 45
+   },
+   {
+    "i": 1109,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 155,
+    "ct": 62
+   },
+   {
+    "i": 1110,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 169,
+    "ct": 117
+   },
+   {
+    "i": 1114,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 34
+   },
+   {
+    "i": 1138,
+    "pick": "edit_personal_details",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 34
+   },
+   {
+    "i": 1386,
+    "pick": "disposable_card_limits",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 54
+   },
+   {
+    "i": 1417,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 169,
+    "ct": 28
+   },
+   {
+    "i": 1420,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 184,
+    "ct": 32
+   },
+   {
+    "i": 1431,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 28
+   },
+   {
+    "i": 1485,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 189,
+    "ct": 71
+   },
+   {
+    "i": 1504,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 39
+   },
+   {
+    "i": 1714,
+    "pick": "request_refund",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 44
+   },
+   {
+    "i": 1721,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 162,
+    "ct": 25
+   },
+   {
+    "i": 1726,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 26
+   },
+   {
+    "i": 1737,
+    "pick": "failed_transfer",
+    "gold_in_top5": false,
+    "pt": 143,
+    "ct": 48
+   },
+   {
+    "i": 1763,
+    "pick": "Refund_not_showing_up",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 23
+   },
+   {
+    "i": 1857,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 27
+   },
+   {
+    "i": 1953,
+    "pick": "card_swallowed",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 55
+   },
+   {
+    "i": 2055,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 45
+   },
+   {
+    "i": 2102,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 165,
+    "ct": 89
+   },
+   {
+    "i": 2190,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 36
+   },
+   {
+    "i": 2233,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 44
+   },
+   {
+    "i": 2248,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 144
+   },
+   {
+    "i": 2252,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 36
+   },
+   {
+    "i": 2262,
+    "pick": "receiving_money",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 118
+   },
+   {
+    "i": 2328,
+    "pick": "transfer_into_account",
+    "gold_in_top5": true,
+    "pt": 155,
+    "ct": 130
+   },
+   {
+    "i": 2447,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 28
+   },
+   {
+    "i": 2469,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 41
+   },
+   {
+    "i": 2483,
+    "pick": "order_physical_card",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 93
+   },
+   {
+    "i": 2506,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 83
+   },
+   {
+    "i": 2522,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 77
+   },
+   {
+    "i": 2524,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 51
+   },
+   {
+    "i": 2525,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 42
+   },
+   {
+    "i": 2532,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 23
+   },
+   {
+    "i": 2552,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 23
+   },
+   {
+    "i": 2561,
+    "pick": "wrong_exchange_rate_for_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 168,
+    "ct": 39
+   },
+   {
+    "i": 2575,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 173,
+    "ct": 36
+   },
+   {
+    "i": 2587,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 183,
+    "ct": 39
+   },
+   {
+    "i": 2613,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 55
+   },
+   {
+    "i": 2622,
+    "pick": "getting_virtual_card",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 32
+   },
+   {
+    "i": 2636,
+    "pick": "disposable_card_limits",
+    "gold_in_top5": false,
+    "pt": 148,
+    "ct": 41
+   },
+   {
+    "i": 2669,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 47
+   },
+   {
+    "i": 2713,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 57
+   },
+   {
+    "i": 2764,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 47
+   },
+   {
+    "i": 2835,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 79
+   },
+   {
+    "i": 3024,
+    "pick": "why_verify_identity",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 70
+   }
+  ],
+  "fallback_ensemble": [
+   {
+    "i": 15,
+    "pick": "card_arrival",
+    "gold_in_top5": true,
+    "pt": 164,
+    "ct": 86
+   },
+   {
+    "i": 22,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 41
+   },
+   {
+    "i": 40,
+    "pick": "card_linking",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 78
+   },
+   {
+    "i": 98,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 48
+   },
+   {
+    "i": 118,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 31
+   },
+   {
+    "i": 138,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": false,
+    "pt": 151,
+    "ct": 89
+   },
+   {
+    "i": 156,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 39
+   },
+   {
+    "i": 169,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 175,
+    "ct": 60
+   },
+   {
+    "i": 189,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": true,
+    "pt": 181,
+    "ct": 46
+   },
+   {
+    "i": 192,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": true,
+    "pt": 194,
+    "ct": 128
+   },
+   {
+    "i": 196,
+    "pick": "reverted_card_payment?",
+    "gold_in_top5": true,
+    "pt": 158,
+    "ct": 33
+   },
+   {
+    "i": 227,
+    "pick": "pending_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 62
+   },
+   {
+    "i": 235,
+    "pick": "pending_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 62
+   },
+   {
+    "i": 245,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 27
+   },
+   {
+    "i": 263,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 45
+   },
+   {
+    "i": 276,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 139,
+    "ct": 54
+   },
+   {
+    "i": 298,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 57
+   },
+   {
+    "i": 305,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 61
+   },
+   {
+    "i": 306,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 31
+   },
+   {
+    "i": 311,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 48
+   },
+   {
+    "i": 333,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 29
+   },
+   {
+    "i": 399,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 31
+   },
+   {
+    "i": 410,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 87
+   },
+   {
+    "i": 422,
+    "pick": "exchange_via_app",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 79
+   },
+   {
+    "i": 453,
+    "pick": "",
+    "gold_in_top5": false,
+    "pt": 157,
+    "ct": 31
+   },
+   {
+    "i": 454,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 23
+   },
+   {
+    "i": 461,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 176,
+    "ct": 32
+   },
+   {
+    "i": 465,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 35
+   },
+   {
+    "i": 472,
+    "pick": "lost_or_stolen_card",
+    "gold_in_top5": true,
+    "pt": 164,
+    "ct": 37
+   },
+   {
+    "i": 496,
+    "pick": "age_limit",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 61
+   },
+   {
+    "i": 527,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 21
+   },
+   {
+    "i": 531,
+    "pick": "pin_blocked",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 31
+   },
+   {
+    "i": 538,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 160
+   },
+   {
+    "i": 562,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 66
+   },
+   {
+    "i": 569,
+    "pick": "contactless_not_working",
+    "gold_in_top5": true,
+    "pt": 161,
+    "ct": 22
+   },
+   {
+    "i": 570,
+    "pick": "contactless_not_working",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 39
+   },
+   {
+    "i": 599,
+    "pick": "",
+    "gold_in_top5": false,
+    "pt": 142,
+    "ct": 30
+   },
+   {
+    "i": 616,
+    "pick": "top_up_by_bank_transfer_charge",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 35
+   },
+   {
+    "i": 638,
+    "pick": "transfer_fee_charged",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 24
+   },
+   {
+    "i": 643,
+    "pick": "pending_top_up",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 27
+   },
+   {
+    "i": 661,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 30
+   },
+   {
+    "i": 668,
+    "pick": "pending_top_up",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 39
+   },
+   {
+    "i": 678,
+    "pick": "pending_top_up",
+    "gold_in_top5": true,
+    "pt": 172,
+    "ct": 33
+   },
+   {
+    "i": 701,
+    "pick": "cancel_transfer",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 29
+   },
+   {
+    "i": 791,
+    "pick": "wrong_amount_of_cash_received",
+    "gold_in_top5": true,
+    "pt": 172,
+    "ct": 45
+   },
+   {
+    "i": 849,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 36
+   },
+   {
+    "i": 852,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 136,
+    "ct": 50
+   },
+   {
+    "i": 882,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 41
+   },
+   {
+    "i": 898,
+    "pick": "transfer_into_account",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 29
+   },
+   {
+    "i": 900,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 131
+   },
+   {
+    "i": 962,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 49
+   },
+   {
+    "i": 982,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 38
+   },
+   {
+    "i": 983,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 35
+   },
+   {
+    "i": 988,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 139,
+    "ct": 35
+   },
+   {
+    "i": 991,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 38
+   },
+   {
+    "i": 997,
+    "pick": "card_acceptance",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 37
+   },
+   {
+    "i": 1014,
+    "pick": "top_up_reverted",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 21
+   },
+   {
+    "i": 1038,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 26
+   },
+   {
+    "i": 1068,
+    "pick": "balance_not_updated_after_cheque_or_cash_deposit",
+    "gold_in_top5": true,
+    "pt": 169,
+    "ct": 39
+   },
+   {
+    "i": 1081,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 32
+   },
+   {
+    "i": 1087,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 31
+   },
+   {
+    "i": 1100,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 170,
+    "ct": 33
+   },
+   {
+    "i": 1101,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 44
+   },
+   {
+    "i": 1109,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 97
+   },
+   {
+    "i": 1110,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 169,
+    "ct": 50
+   },
+   {
+    "i": 1114,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 57
+   },
+   {
+    "i": 1138,
+    "pick": "edit_personal_details",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 31
+   },
+   {
+    "i": 1183,
+    "pick": "why_verify_identity",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 19
+   },
+   {
+    "i": 1199,
+    "pick": "why_verify_identity",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 43
+   },
+   {
+    "i": 1240,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 50
+   },
+   {
+    "i": 1245,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 33
+   },
+   {
+    "i": 1257,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 96
+   },
+   {
+    "i": 1264,
+    "pick": "change_pin",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 88
+   },
+   {
+    "i": 1290,
+    "pick": "visa_or_mastercard",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 21
+   },
+   {
+    "i": 1386,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 112
+   },
+   {
+    "i": 1403,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 24
+   },
+   {
+    "i": 1420,
+    "pick": "card_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 180,
+    "ct": 31
+   },
+   {
+    "i": 1431,
+    "pick": "compromised_card",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 28
+   },
+   {
+    "i": 1455,
+    "pick": "atm_support",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 22
+   },
+   {
+    "i": 1464,
+    "pick": "atm_support",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 17
+   },
+   {
+    "i": 1485,
+    "pick": "request_refund",
+    "gold_in_top5": true,
+    "pt": 186,
+    "ct": 61
+   },
+   {
+    "i": 1504,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 109
+   },
+   {
+    "i": 1511,
+    "pick": "direct_debit_payment_not_recognised",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 58
+   },
+   {
+    "i": 1568,
+    "pick": "declined_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 31
+   },
+   {
+    "i": 1714,
+    "pick": "request_refund",
+    "gold_in_top5": true,
+    "pt": 157,
+    "ct": 70
+   },
+   {
+    "i": 1721,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 165,
+    "ct": 19
+   },
+   {
+    "i": 1726,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 26
+   },
+   {
+    "i": 1736,
+    "pick": "declined_transfer",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 27
+   },
+   {
+    "i": 1737,
+    "pick": "failed_transfer",
+    "gold_in_top5": false,
+    "pt": 142,
+    "ct": 26
+   },
+   {
+    "i": 1763,
+    "pick": "Refund_not_showing_up",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 64
+   },
+   {
+    "i": 1774,
+    "pick": "Refund_not_showing_up",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 37
+   },
+   {
+    "i": 1804,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 30
+   },
+   {
+    "i": 1857,
+    "pick": "pending_transfer",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 26
+   },
+   {
+    "i": 1945,
+    "pick": "card_swallowed",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 22
+   },
+   {
+    "i": 1953,
+    "pick": "card_swallowed",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 53
+   },
+   {
+    "i": 1964,
+    "pick": "transaction_charged_twice",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 30
+   },
+   {
+    "i": 2044,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 159,
+    "ct": 49
+   },
+   {
+    "i": 2055,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 46
+   },
+   {
+    "i": 2067,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 51
+   },
+   {
+    "i": 2102,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 87
+   },
+   {
+    "i": 2160,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 153,
+    "ct": 49
+   },
+   {
+    "i": 2172,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 61
+   },
+   {
+    "i": 2190,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 36
+   },
+   {
+    "i": 2204,
+    "pick": "transfer_fee_charged",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 33
+   },
+   {
+    "i": 2209,
+    "pick": "transfer_fee_charged",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 53
+   },
+   {
+    "i": 2233,
+    "pick": "extra_charge_on_statement",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 107
+   },
+   {
+    "i": 2248,
+    "pick": "fiat_currency_support",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 134
+   },
+   {
+    "i": 2252,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 140,
+    "ct": 44
+   },
+   {
+    "i": 2258,
+    "pick": "transfer_into_account",
+    "gold_in_top5": true,
+    "pt": 152,
+    "ct": 26
+   },
+   {
+    "i": 2262,
+    "pick": "receiving_money",
+    "gold_in_top5": true,
+    "pt": 149,
+    "ct": 101
+   },
+   {
+    "i": 2279,
+    "pick": "receiving_money",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 23
+   },
+   {
+    "i": 2310,
+    "pick": "failed_transfer",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 52
+   },
+   {
+    "i": 2328,
+    "pick": "transfer_into_account",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 118
+   },
+   {
+    "i": 2404,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 42
+   },
+   {
+    "i": 2420,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 156,
+    "ct": 43
+   },
+   {
+    "i": 2430,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 51
+   },
+   {
+    "i": 2432,
+    "pick": "getting_spare_card",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 34
+   },
+   {
+    "i": 2437,
+    "pick": "card_linking",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 65
+   },
+   {
+    "i": 2447,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 163,
+    "ct": 28
+   },
+   {
+    "i": 2451,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 59
+   },
+   {
+    "i": 2452,
+    "pick": "top_up_by_cash_or_cheque",
+    "gold_in_top5": true,
+    "pt": 158,
+    "ct": 35
+   },
+   {
+    "i": 2469,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 155,
+    "ct": 60
+   },
+   {
+    "i": 2483,
+    "pick": "get_physical_card",
+    "gold_in_top5": true,
+    "pt": 142,
+    "ct": 27
+   },
+   {
+    "i": 2491,
+    "pick": "order_physical_card",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 60
+   },
+   {
+    "i": 2506,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 76
+   },
+   {
+    "i": 2522,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 23
+   },
+   {
+    "i": 2524,
+    "pick": "declined_card_payment",
+    "gold_in_top5": true,
+    "pt": 154,
+    "ct": 51
+   },
+   {
+    "i": 2525,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 41
+   },
+   {
+    "i": 2529,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 23
+   },
+   {
+    "i": 2532,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 54
+   },
+   {
+    "i": 2544,
+    "pick": "card_not_working",
+    "gold_in_top5": true,
+    "pt": 148,
+    "ct": 20
+   },
+   {
+    "i": 2552,
+    "pick": "virtual_card_not_working",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 23
+   },
+   {
+    "i": 2561,
+    "pick": "wrong_exchange_rate_for_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 162,
+    "ct": 42
+   },
+   {
+    "i": 2575,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 178,
+    "ct": 31
+   },
+   {
+    "i": 2576,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 177,
+    "ct": 26
+   },
+   {
+    "i": 2579,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 163,
+    "ct": 47
+   },
+   {
+    "i": 2587,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 183,
+    "ct": 41
+   },
+   {
+    "i": 2592,
+    "pick": "wrong_exchange_rate_for_cash_withdrawal",
+    "gold_in_top5": true,
+    "pt": 158,
+    "ct": 36
+   },
+   {
+    "i": 2616,
+    "pick": "get_disposable_virtual_card",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 98
+   },
+   {
+    "i": 2622,
+    "pick": "",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 41
+   },
+   {
+    "i": 2636,
+    "pick": "disposable_card_limits",
+    "gold_in_top5": false,
+    "pt": 144,
+    "ct": 40
+   },
+   {
+    "i": 2669,
+    "pick": "top_up_failed",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 48
+   },
+   {
+    "i": 2682,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 49
+   },
+   {
+    "i": 2687,
+    "pick": "transfer_timing",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 48
+   },
+   {
+    "i": 2713,
+    "pick": "receiving_money",
+    "gold_in_top5": true,
+    "pt": 141,
+    "ct": 48
+   },
+   {
+    "i": 2727,
+    "pick": "cash_withdrawal_not_recognised",
+    "gold_in_top5": true,
+    "pt": 175,
+    "ct": 71
+   },
+   {
+    "i": 2752,
+    "pick": "cash_withdrawal_not_recognised",
+    "gold_in_top5": true,
+    "pt": 161,
+    "ct": 38
+   },
+   {
+    "i": 2756,
+    "pick": "cash_withdrawal_not_recognised",
+    "gold_in_top5": true,
+    "pt": 172,
+    "ct": 34
+   },
+   {
+    "i": 2764,
+    "pick": "exchange_rate",
+    "gold_in_top5": true,
+    "pt": 145,
+    "ct": 51
+   },
+   {
+    "i": 2765,
+    "pick": "exchange_charge",
+    "gold_in_top5": true,
+    "pt": 162,
+    "ct": 33
+   },
+   {
+    "i": 2784,
+    "pick": "exchange_charge",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 45
+   },
+   {
+    "i": 2802,
+    "pick": "top_up_by_card_charge",
+    "gold_in_top5": true,
+    "pt": 166,
+    "ct": 38
+   },
+   {
+    "i": 2835,
+    "pick": "supported_cards_and_currencies",
+    "gold_in_top5": true,
+    "pt": 150,
+    "ct": 79
+   },
+   {
+    "i": 2891,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 43
+   },
+   {
+    "i": 2917,
+    "pick": "cash_withdrawal_charge",
+    "gold_in_top5": true,
+    "pt": 167,
+    "ct": 30
+   },
+   {
+    "i": 2959,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 158,
+    "ct": 132
+   },
+   {
+    "i": 2990,
+    "pick": "apple_pay_or_google_pay",
+    "gold_in_top5": true,
+    "pt": 160,
+    "ct": 23
+   },
+   {
+    "i": 3005,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 95
+   },
+   {
+    "i": 3007,
+    "pick": "why_verify_identity",
+    "gold_in_top5": true,
+    "pt": 146,
+    "ct": 27
+   },
+   {
+    "i": 3024,
+    "pick": "verify_my_identity",
+    "gold_in_top5": true,
+    "pt": 143,
+    "ct": 69
+   },
+   {
+    "i": 3051,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 147,
+    "ct": 41
+   },
+   {
+    "i": 3060,
+    "pick": "country_support",
+    "gold_in_top5": true,
+    "pt": 144,
+    "ct": 25
+   },
+   {
+    "i": 3066,
+    "pick": "card_delivery_estimate",
+    "gold_in_top5": true,
+    "pt": 151,
+    "ct": 62
+   }
+  ],
+  "llm_only": [
+   {
+    "i": 12,
+    "pick": "card_arrival",
+    "pt": 517,
+    "ct": 22
+   },
+   {
+    "i": 14,
+    "pick": "card_arrival",
+    "pt": 517,
+    "ct": 20
+   },
+   {
+    "i": 25,
+    "pick": "card_delivery_estimate",
+    "pt": 512,
+    "ct": 77
+   },
+   {
+    "i": 60,
+    "pick": "card_linking",
+    "pt": 511,
+    "ct": 26
+   },
+   {
+    "i": 63,
+    "pick": "card_linking",
+    "pt": 508,
+    "ct": 19
+   },
+   {
+    "i": 124,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 509,
+    "ct": 31
+   },
+   {
+    "i": 126,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 511,
+    "ct": 31
+   },
+   {
+    "i": 127,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 509,
+    "ct": 24
+   },
+   {
+    "i": 134,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 513,
+    "ct": 32
+   },
+   {
+    "i": 142,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 512,
+    "ct": 23
+   },
+   {
+    "i": 143,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 510,
+    "ct": 31
+   },
+   {
+    "i": 144,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 520,
+    "ct": 32
+   },
+   {
+    "i": 151,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 517,
+    "ct": 22
+   },
+   {
+    "i": 170,
+    "pick": "extra_charge_on_statement",
+    "pt": 520,
+    "ct": 23
+   },
+   {
+    "i": 181,
+    "pick": "extra_charge_on_statement",
+    "pt": 510,
+    "ct": 22
+   },
+   {
+    "i": 202,
+    "pick": "pending_cash_withdrawal",
+    "pt": 513,
+    "ct": 25
+   },
+   {
+    "i": 214,
+    "pick": "pending_cash_withdrawal",
+    "pt": 510,
+    "ct": 38
+   },
+   {
+    "i": 237,
+    "pick": "pending_cash_withdrawal",
+    "pt": 511,
+    "ct": 61
+   },
+   {
+    "i": 247,
+    "pick": "fiat_currency_support",
+    "pt": 508,
+    "ct": 82
+   },
+   {
+    "i": 257,
+    "pick": "fiat_currency_support",
+    "pt": 513,
+    "ct": 28
+   },
+   {
+    "i": 287,
+    "pick": "card_delivery_estimate",
+    "pt": 514,
+    "ct": 22
+   },
+   {
+    "i": 292,
+    "pick": "card_delivery_estimate",
+    "pt": 511,
+    "ct": 35
+   },
+   {
+    "i": 311,
+    "pick": "card_delivery_estimate",
+    "pt": 510,
+    "ct": 26
+   },
+   {
+    "i": 328,
+    "pick": "automatic_top_up",
+    "pt": 514,
+    "ct": 27
+   },
+   {
+    "i": 374,
+    "pick": "card_not_working",
+    "pt": 506,
+    "ct": 26
+   },
+   {
+    "i": 386,
+    "pick": "card_not_working",
+    "pt": 508,
+    "ct": 26
+   },
+   {
+    "i": 403,
+    "pick": "exchange_via_app",
+    "pt": 508,
+    "ct": 29
+   },
+   {
+    "i": 438,
+    "pick": "exchange_via_app",
+    "pt": 508,
+    "ct": 68
+   },
+   {
+    "i": 447,
+    "pick": "lost_or_stolen_card",
+    "pt": 519,
+    "ct": 25
+   },
+   {
+    "i": 451,
+    "pick": "lost_or_stolen_card",
+    "pt": 508,
+    "ct": 23
+   },
+   {
+    "i": 456,
+    "pick": "lost_or_stolen_card",
+    "pt": 508,
+    "ct": 30
+   },
+   {
+    "i": 472,
+    "pick": "lost_or_stolen_card",
+    "pt": 528,
+    "ct": 23
+   },
+   {
+    "i": 499,
+    "pick": "age_limit",
+    "pt": 516,
+    "ct": 16
+   },
+   {
+    "i": 509,
+    "pick": "age_limit",
+    "pt": 510,
+    "ct": 18
+   },
+   {
+    "i": 533,
+    "pick": "pin_blocked",
+    "pt": 512,
+    "ct": 21
+   },
+   {
+    "i": 547,
+    "pick": "pin_blocked",
+    "pt": 512,
+    "ct": 21
+   },
+   {
+    "i": 554,
+    "pick": "pin_blocked",
+    "pt": 507,
+    "ct": 20
+   },
+   {
+    "i": 555,
+    "pick": "compromised_card",
+    "pt": 510,
+    "ct": 24
+   },
+   {
+    "i": 580,
+    "pick": "contactless_not_working",
+    "pt": 511,
+    "ct": 23
+   },
+   {
+    "i": 597,
+    "pick": "",
+    "pt": 514,
+    "ct": 69
+   },
+   {
+    "i": 641,
+    "pick": "pending_top_up",
+    "pt": 518,
+    "ct": 44
+   },
+   {
+    "i": 751,
+    "pick": "top_up_limits",
+    "pt": 509,
+    "ct": 25
+   },
+   {
+    "i": 757,
+    "pick": "top_up_limits",
+    "pt": 510,
+    "ct": 20
+   },
+   {
+    "i": 768,
+    "pick": "wrong_amount_of_cash_received",
+    "pt": 513,
+    "ct": 21
+   },
+   {
+    "i": 812,
+    "pick": "card_payment_not_recognised",
+    "pt": 508,
+    "ct": 51
+   },
+   {
+    "i": 846,
+    "pick": "transfer_into_account",
+    "pt": 509,
+    "ct": 35
+   },
+   {
+    "i": 861,
+    "pick": "pending_transfer",
+    "pt": 541,
+    "ct": 37
+   },
+   {
+    "i": 863,
+    "pick": "transfer_not_received_by_recipient",
+    "pt": 515,
+    "ct": 25
+   },
+   {
+    "i": 864,
+    "pick": "pending_transfer",
+    "pt": 510,
+    "ct": 67
+   },
+   {
+    "i": 880,
+    "pick": "fiat_currency_support",
+    "pt": 513,
+    "ct": 27
+   },
+   {
+    "i": 885,
+    "pick": "fiat_currency_support",
+    "pt": 511,
+    "ct": 62
+   },
+   {
+    "i": 888,
+    "pick": "supported_cards_and_currencies",
+    "pt": 513,
+    "ct": 80
+   },
+   {
+    "i": 910,
+    "pick": "supported_cards_and_currencies",
+    "pt": 512,
+    "ct": 75
+   },
+   {
+    "i": 915,
+    "pick": "supported_cards_and_currencies",
+    "pt": 507,
+    "ct": 42
+   },
+   {
+    "i": 938,
+    "pick": "",
+    "pt": 507,
+    "ct": 25
+   },
+   {
+    "i": 971,
+    "pick": "card_acceptance",
+    "pt": 510,
+    "ct": 20
+   },
+   {
+    "i": 972,
+    "pick": "card_acceptance",
+    "pt": 508,
+    "ct": 35
+   },
+   {
+    "i": 979,
+    "pick": "country_support",
+    "pt": 516,
+    "ct": 23
+   },
+   {
+    "i": 987,
+    "pick": "card_acceptance",
+    "pt": 511,
+    "ct": 37
+   },
+   {
+    "i": 991,
+    "pick": "card_acceptance",
+    "pt": 509,
+    "ct": 24
+   },
+   {
+    "i": 1041,
+    "pick": "balance_not_updated_after_bank_transfer",
+    "pt": 512,
+    "ct": 57
+   },
+   {
+    "i": 1051,
+    "pick": "balance_not_updated_after_cheque_or_cash_deposit",
+    "pt": 514,
+    "ct": 44
+   },
+   {
+    "i": 1052,
+    "pick": "balance_not_updated_after_bank_transfer",
+    "pt": 512,
+    "ct": 50
+   },
+   {
+    "i": 1064,
+    "pick": "balance_not_updated_after_cheque_or_cash_deposit",
+    "pt": 512,
+    "ct": 51
+   },
+   {
+    "i": 1066,
+    "pick": "balance_not_updated_after_cheque_or_cash_deposit",
+    "pt": 510,
+    "ct": 39
+   },
+   {
+    "i": 1090,
+    "pick": "card_payment_not_recognised",
+    "pt": 552,
+    "ct": 35
+   },
+   {
+    "i": 1139,
+    "pick": "edit_personal_details",
+    "pt": 507,
+    "ct": 27
+   },
+   {
+    "i": 1166,
+    "pick": "why_verify_identity",
+    "pt": 509,
+    "ct": 78
+   },
+   {
+    "i": 1172,
+    "pick": "why_verify_identity",
+    "pt": 509,
+    "ct": 26
+   },
+   {
+    "i": 1186,
+    "pick": "unable_to_verify_identity",
+    "pt": 514,
+    "ct": 82
+   },
+   {
+    "i": 1229,
+    "pick": "unable_to_verify_identity",
+    "pt": 507,
+    "ct": 27
+   },
+   {
+    "i": 1296,
+    "pick": "card_acceptance",
+    "pt": 512,
+    "ct": 52
+   },
+   {
+    "i": 1328,
+    "pick": "top_up_by_card_charge",
+    "pt": 506,
+    "ct": 208
+   },
+   {
+    "i": 1331,
+    "pick": "pending_card_payment",
+    "pt": 519,
+    "ct": 75
+   },
+   {
+    "i": 1365,
+    "pick": "disposable_card_limits",
+    "pt": 507,
+    "ct": 21
+   },
+   {
+    "i": 1394,
+    "pick": "get_disposable_virtual_card",
+    "pt": 510,
+    "ct": 64
+   },
+   {
+    "i": 1433,
+    "pick": "compromised_card",
+    "pt": 512,
+    "ct": 24
+   },
+   {
+    "i": 1438,
+    "pick": "compromised_card",
+    "pt": 512,
+    "ct": 96
+   },
+   {
+    "i": 1450,
+    "pick": "atm_support",
+    "pt": 507,
+    "ct": 15
+   },
+   {
+    "i": 1479,
+    "pick": "atm_support",
+    "pt": 504,
+    "ct": 18
+   },
+   {
+    "i": 1484,
+    "pick": "card_payment_fee_charged",
+    "pt": 507,
+    "ct": 58
+   },
+   {
+    "i": 1502,
+    "pick": "direct_debit_payment_not_recognised",
+    "pt": 509,
+    "ct": 36
+   },
+   {
+    "i": 1524,
+    "pick": "passcode_forgotten",
+    "pt": 504,
+    "ct": 31
+   },
+   {
+    "i": 1555,
+    "pick": "passcode_forgotten",
+    "pt": 509,
+    "ct": 24
+   },
+   {
+    "i": 1556,
+    "pick": "passcode_forgotten",
+    "pt": 507,
+    "ct": 23
+   },
+   {
+    "i": 1589,
+    "pick": "declined_cash_withdrawal",
+    "pt": 509,
+    "ct": 74
+   },
+   {
+    "i": 1596,
+    "pick": "declined_cash_withdrawal",
+    "pt": 508,
+    "ct": 37
+   },
+   {
+    "i": 1604,
+    "pick": "pending_card_payment",
+    "pt": 509,
+    "ct": 19
+   },
+   {
+    "i": 1606,
+    "pick": "pending_card_payment",
+    "pt": 518,
+    "ct": 17
+   },
+   {
+    "i": 1624,
+    "pick": "pending_card_payment",
+    "pt": 509,
+    "ct": 21
+   },
+   {
+    "i": 1630,
+    "pick": "pending_card_payment",
+    "pt": 507,
+    "ct": 17
+   },
+   {
+    "i": 1631,
+    "pick": "card_arrival",
+    "pt": 512,
+    "ct": 29
+   },
+   {
+    "i": 1633,
+    "pick": "pending_card_payment",
+    "pt": 514,
+    "ct": 17
+   },
+   {
+    "i": 1645,
+    "pick": "lost_or_stolen_phone",
+    "pt": 506,
+    "ct": 29
+   },
+   {
+    "i": 1647,
+    "pick": "lost_or_stolen_phone",
+    "pt": 517,
+    "ct": 23
+   },
+   {
+    "i": 1681,
+    "pick": "request_refund",
+    "pt": 509,
+    "ct": 24
+   },
+   {
+    "i": 1689,
+    "pick": "card_payment_wrong_exchange_rate",
+    "pt": 518,
+    "ct": 47
+   },
+   {
+    "i": 1701,
+    "pick": "request_refund",
+    "pt": 506,
+    "ct": 54
+   },
+   {
+    "i": 1712,
+    "pick": "request_refund",
+    "pt": 549,
+    "ct": 26
+   },
+   {
+    "i": 1718,
+    "pick": "request_refund",
+    "pt": 507,
+    "ct": 23
+   },
+   {
+    "i": 1732,
+    "pick": "declined_transfer",
+    "pt": 508,
+    "ct": 24
+   },
+   {
+    "i": 1778,
+    "pick": "Refund_not_showing_up",
+    "pt": 509,
+    "ct": 45
+   },
+   {
+    "i": 1815,
+    "pick": "declined_card_payment",
+    "pt": 517,
+    "ct": 40
+   },
+   {
+    "i": 1840,
+    "pick": "pending_transfer",
+    "pt": 508,
+    "ct": 22
+   },
+   {
+    "i": 1846,
+    "pick": "pending_transfer",
+    "pt": 520,
+    "ct": 15
+   },
+   {
+    "i": 1876,
+    "pick": "pending_transfer",
+    "pt": 510,
+    "ct": 31
+   },
+   {
+    "i": 1889,
+    "pick": "terminate_account",
+    "pt": 508,
+    "ct": 17
+   },
+   {
+    "i": 1893,
+    "pick": "terminate_account",
+    "pt": 511,
+    "ct": 23
+   },
+   {
+    "i": 1900,
+    "pick": "terminate_account",
+    "pt": 513,
+    "ct": 17
+   },
+   {
+    "i": 1910,
+    "pick": "terminate_account",
+    "pt": 516,
+    "ct": 23
+   },
+   {
+    "i": 1920,
+    "pick": "card_swallowed",
+    "pt": 514,
+    "ct": 21
+   },
+   {
+    "i": 1954,
+    "pick": "card_swallowed",
+    "pt": 511,
+    "ct": 19
+   },
+   {
+    "i": 1955,
+    "pick": "card_swallowed",
+    "pt": 526,
+    "ct": 23
+   },
+   {
+    "i": 1975,
+    "pick": "transaction_charged_twice",
+    "pt": 515,
+    "ct": 30
+   },
+   {
+    "i": 1982,
+    "pick": "transaction_charged_twice",
+    "pt": 529,
+    "ct": 27
+   },
+   {
+    "i": 1990,
+    "pick": "transaction_charged_twice",
+    "pt": 514,
+    "ct": 28
+   },
+   {
+    "i": 2009,
+    "pick": "verify_source_of_funds",
+    "pt": 509,
+    "ct": 24
+   },
+   {
+    "i": 2014,
+    "pick": "verify_source_of_funds",
+    "pt": 512,
+    "ct": 24
+   },
+   {
+    "i": 2019,
+    "pick": "verify_source_of_funds",
+    "pt": 508,
+    "ct": 36
+   },
+   {
+    "i": 2033,
+    "pick": "verify_source_of_funds",
+    "pt": 510,
+    "ct": 30
+   },
+   {
+    "i": 2035,
+    "pick": "verify_source_of_funds",
+    "pt": 510,
+    "ct": 32
+   },
+   {
+    "i": 2038,
+    "pick": "verify_source_of_funds",
+    "pt": 509,
+    "ct": 30
+   },
+   {
+    "i": 2056,
+    "pick": "transfer_timing",
+    "pt": 515,
+    "ct": 21
+   },
+   {
+    "i": 2089,
+    "pick": "reverted_card_payment?",
+    "pt": 508,
+    "ct": 50
+   },
+   {
+    "i": 2129,
+    "pick": "change_pin",
+    "pt": 522,
+    "ct": 21
+   },
+   {
+    "i": 2135,
+    "pick": "change_pin",
+    "pt": 511,
+    "ct": 18
+   },
+   {
+    "i": 2143,
+    "pick": "change_pin",
+    "pt": 509,
+    "ct": 25
+   },
+   {
+    "i": 2146,
+    "pick": "change_pin",
+    "pt": 507,
+    "ct": 23
+   },
+   {
+    "i": 2174,
+    "pick": "beneficiary_not_allowed",
+    "pt": 510,
+    "ct": 44
+   },
+   {
+    "i": 2176,
+    "pick": "failed_transfer",
+    "pt": 534,
+    "ct": 37
+   },
+   {
+    "i": 2191,
+    "pick": "beneficiary_not_allowed",
+    "pt": 517,
+    "ct": 20
+   },
+   {
+    "i": 2194,
+    "pick": "beneficiary_not_allowed",
+    "pt": 514,
+    "ct": 36
+   },
+   {
+    "i": 2200,
+    "pick": "transfer_fee_charged",
+    "pt": 514,
+    "ct": 29
+   },
+   {
+    "i": 2209,
+    "pick": "transfer_fee_charged",
+    "pt": 512,
+    "ct": 24
+   },
+   {
+    "i": 2210,
+    "pick": "transfer_fee_charged",
+    "pt": 513,
+    "ct": 28
+   },
+   {
+    "i": 2227,
+    "pick": "transfer_fee_charged",
+    "pt": 511,
+    "ct": 37
+   },
+   {
+    "i": 2243,
+    "pick": "transfer_into_account",
+    "pt": 508,
+    "ct": 21
+   },
+   {
+    "i": 2252,
+    "pick": "fiat_currency_support",
+    "pt": 506,
+    "ct": 21
+   },
+   {
+    "i": 2258,
+    "pick": "transfer_into_account",
+    "pt": 514,
+    "ct": 25
+   },
+   {
+    "i": 2264,
+    "pick": "receiving_money",
+    "pt": 509,
+    "ct": 19
+   },
+   {
+    "i": 2265,
+    "pick": "receiving_money",
+    "pt": 507,
+    "ct": 33
+   },
+   {
+    "i": 2268,
+    "pick": "receiving_money",
+    "pt": 509,
+    "ct": 24
+   },
+   {
+    "i": 2291,
+    "pick": "failed_transfer",
+    "pt": 506,
+    "ct": 41
+   },
+   {
+    "i": 2298,
+    "pick": "failed_transfer",
+    "pt": 531,
+    "ct": 17
+   },
+   {
+    "i": 2323,
+    "pick": "",
+    "pt": 517,
+    "ct": 50
+   },
+   {
+    "i": 2349,
+    "pick": "transfer_into_account",
+    "pt": 510,
+    "ct": 28
+   },
+   {
+    "i": 2352,
+    "pick": "top_up_by_bank_transfer_charge",
+    "pt": 523,
+    "ct": 94
+   },
+   {
+    "i": 2355,
+    "pick": "transfer_into_account",
+    "pt": 509,
+    "ct": 28
+   },
+   {
+    "i": 2366,
+    "pick": "verify_top_up",
+    "pt": 508,
+    "ct": 38
+   },
+   {
+    "i": 2372,
+    "pick": "verify_top_up",
+    "pt": 509,
+    "ct": 21
+   },
+   {
+    "i": 2373,
+    "pick": "verify_top_up",
+    "pt": 515,
+    "ct": 26
+   },
+   {
+    "i": 2389,
+    "pick": "verify_top_up",
+    "pt": 511,
+    "ct": 29
+   },
+   {
+    "i": 2402,
+    "pick": "order_physical_card",
+    "pt": 507,
+    "ct": 49
+   },
+   {
+    "i": 2404,
+    "pick": "getting_spare_card",
+    "pt": 508,
+    "ct": 51
+   },
+   {
+    "i": 2418,
+    "pick": "getting_spare_card",
+    "pt": 510,
+    "ct": 45
+   },
+   {
+    "i": 2429,
+    "pick": "age_limit",
+    "pt": 509,
+    "ct": 47
+   },
+   {
+    "i": 2444,
+    "pick": "top_up_by_cash_or_cheque",
+    "pt": 511,
+    "ct": 28
+   },
+   {
+    "i": 2445,
+    "pick": "top_up_by_cash_or_cheque",
+    "pt": 511,
+    "ct": 35
+   },
+   {
+    "i": 2471,
+    "pick": "top_up_by_cash_or_cheque",
+    "pt": 509,
+    "ct": 36
+   },
+   {
+    "i": 2478,
+    "pick": "top_up_by_cash_or_cheque",
+    "pt": 509,
+    "ct": 39
+   },
+   {
+    "i": 2480,
+    "pick": "card_arrival",
+    "pt": 507,
+    "ct": 63
+   },
+   {
+    "i": 2496,
+    "pick": "card_delivery_estimate",
+    "pt": 506,
+    "ct": 107
+   },
+   {
+    "i": 2509,
+    "pick": "card_delivery_estimate",
+    "pt": 509,
+    "ct": 102
+   },
+   {
+    "i": 2526,
+    "pick": "disposable_card_limits",
+    "pt": 516,
+    "ct": 44
+   },
+   {
+    "i": 2529,
+    "pick": "virtual_card_not_working",
+    "pt": 507,
+    "ct": 23
+   },
+   {
+    "i": 2550,
+    "pick": "virtual_card_not_working",
+    "pt": 511,
+    "ct": 96
+   },
+   {
+    "i": 2554,
+    "pick": "virtual_card_not_working",
+    "pt": 506,
+    "ct": 23
+   },
+   {
+    "i": 2558,
+    "pick": "virtual_card_not_working",
+    "pt": 509,
+    "ct": 24
+   },
+   {
+    "i": 2562,
+    "pick": "cash_withdrawal_charge",
+    "pt": 536,
+    "ct": 30
+   },
+   {
+    "i": 2563,
+    "pick": "exchange_rate",
+    "pt": 511,
+    "ct": 24
+   },
+   {
+    "i": 2619,
+    "pick": "get_disposable_virtual_card",
+    "pt": 508,
+    "ct": 31
+   },
+   {
+    "i": 2622,
+    "pick": "",
+    "pt": 506,
+    "ct": 46
+   },
+   {
+    "i": 2630,
+    "pick": "get_disposable_virtual_card",
+    "pt": 506,
+    "ct": 39
+   },
+   {
+    "i": 2652,
+    "pick": "top_up_failed",
+    "pt": 505,
+    "ct": 19
+   },
+   {
+    "i": 2655,
+    "pick": "top_up_failed",
+    "pt": 508,
+    "ct": 30
+   },
+   {
+    "i": 2657,
+    "pick": "top_up_failed",
+    "pt": 509,
+    "ct": 49
+   },
+   {
+    "i": 2703,
+    "pick": "transfer_not_received_by_recipient",
+    "pt": 507,
+    "ct": 46
+   },
+   {
+    "i": 2705,
+    "pick": "balance_not_updated_after_bank_transfer",
+    "pt": 512,
+    "ct": 26
+   },
+   {
+    "i": 2714,
+    "pick": "balance_not_updated_after_bank_transfer",
+    "pt": 514,
+    "ct": 27
+   },
+   {
+    "i": 2732,
+    "pick": "cash_withdrawal_not_recognised",
+    "pt": 514,
+    "ct": 39
+   },
+   {
+    "i": 2744,
+    "pick": "cash_withdrawal_not_recognised",
+    "pt": 509,
+    "ct": 33
+   },
+   {
+    "i": 2750,
+    "pick": "cash_withdrawal_not_recognised",
+    "pt": 506,
+    "ct": 41
+   },
+   {
+    "i": 2800,
+    "pick": "top_up_by_card_charge",
+    "pt": 514,
+    "ct": 37
+   },
+   {
+    "i": 2813,
+    "pick": "top_up_by_card_charge",
+    "pt": 507,
+    "ct": 46
+   },
+   {
+    "i": 2853,
+    "pick": "activate_my_card",
+    "pt": 513,
+    "ct": 26
+   },
+   {
+    "i": 2890,
+    "pick": "card_payment_fee_charged",
+    "pt": 507,
+    "ct": 47
+   },
+   {
+    "i": 2912,
+    "pick": "cash_withdrawal_charge",
+    "pt": 508,
+    "ct": 30
+   },
+   {
+    "i": 2918,
+    "pick": "cash_withdrawal_charge",
+    "pt": 514,
+    "ct": 19
+   },
+   {
+    "i": 2919,
+    "pick": "cash_withdrawal_charge",
+    "pt": 508,
+    "ct": 28
+   },
+   {
+    "i": 2937,
+    "pick": "card_about_to_expire",
+    "pt": 525,
+    "ct": 23
+   },
+   {
+    "i": 2947,
+    "pick": "card_about_to_expire",
+    "pt": 511,
+    "ct": 38
+   },
+   {
+    "i": 2980,
+    "pick": "apple_pay_or_google_pay",
+    "pt": 509,
+    "ct": 34
+   },
+   {
+    "i": 2987,
+    "pick": "apple_pay_or_google_pay",
+    "pt": 516,
+    "ct": 67
+   },
+   {
+    "i": 2992,
+    "pick": "apple_pay_or_google_pay",
+    "pt": 513,
+    "ct": 31
+   },
+   {
+    "i": 2998,
+    "pick": "apple_pay_or_google_pay",
+    "pt": 513,
+    "ct": 36
+   },
+   {
+    "i": 3000,
+    "pick": "verify_my_identity",
+    "pt": 509,
+    "ct": 29
+   },
+   {
+    "i": 3004,
+    "pick": "verify_my_identity",
+    "pt": 508,
+    "ct": 47
+   },
+   {
+    "i": 3031,
+    "pick": "verify_my_identity",
+    "pt": 511,
+    "ct": 62
+   },
+   {
+    "i": 3042,
+    "pick": "country_support",
+    "pt": 512,
+    "ct": 38
+   },
+   {
+    "i": 3050,
+    "pick": "country_support",
+    "pt": 514,
+    "ct": 18
+   }
+  ],
+  "agent_qa": [
+   {
+    "message": "My card still has not turned up and it has been almost three weeks, what happens now?",
+    "outcome": "answered",
+    "intent": "card_arrival",
+    "source": "llm",
+    "cited": [
+     "cards-delivery#2"
+    ],
+    "answer": "If your card has not arrived after 15 working days, you should report it in the app under Cards → Card not arrived. We will cancel the original card and send a replacement free of charge. [cards-delivery#2]",
+    "calls": 2,
+    "gold": "cards-delivery#2",
+    "fact": "replacement",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "how fast can I get a card if I pay for fast shipping and how much is it",
+    "outcome": "answered",
+    "intent": "card_delivery_estimate",
+    "source": "llm",
+    "cited": [
+     "cards-delivery#1"
+    ],
+    "answer": "Express delivery takes 2 to 3 working days and costs 15 USD. [cards-delivery#1]",
+    "calls": 2,
+    "gold": "cards-delivery#1",
+    "fact": "15 USD",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "I got my new card in the post, how do I switch it on",
+    "outcome": "answered",
+    "intent": "activate_my_card",
+    "source": "llm",
+    "cited": [
+     "cards-delivery#3"
+    ],
+    "answer": "Activate the new card in the app under Cards, then Activate, by scanning the card number or typing the last 8 digits. A card must be activated within 90 days of dispatch or it is cancelled for security. [cards-delivery#3]",
+    "calls": 2,
+    "gold": "cards-delivery#3",
+    "fact": "Activate",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "Someone took my wallet, what should I do first",
+    "outcome": "answered",
+    "intent": "lost_or_stolen_card",
+    "source": "classifier",
+    "cited": [
+     "cards-lost#1"
+    ],
+    "answer": "Freeze your card immediately in the app under Cards, then Freeze. A frozen card can be unfrozen at any time. [cards-lost#1]",
+    "calls": 1,
+    "gold": "cards-lost#1",
+    "fact": "freeze",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "how much will a replacement cost after my card was stolen",
+    "outcome": "answered",
+    "intent": "lost_or_stolen_card",
+    "source": "llm",
+    "cited": [
+     "cards-lost#2"
+    ],
+    "answer": "A replacement for a lost or stolen card costs 6 USD for the first replacement within 12 months. [cards-lost#2]",
+    "calls": 2,
+    "gold": "cards-lost#2",
+    "fact": "6 USD",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "The cash machine ate my card",
+    "outcome": "answered",
+    "intent": "card_swallowed",
+    "source": "classifier",
+    "cited": [
+     "cards-lost#3"
+    ],
+    "answer": "If an ATM keeps your card, the card is cancelled automatically for your security. Order a replacement in the app. Do not wait for the bank that owns the ATM to return it. [cards-lost#3]",
+    "calls": 1,
+    "gold": "cards-lost#3",
+    "fact": "replacement",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "There are payments on my statement I never made",
+    "outcome": "answered",
+    "intent": "card_payment_not_recognised",
+    "source": "classifier",
+    "cited": [
+     "cards-lost#4"
+    ],
+    "answer": "Freeze your card and open a dispute for the unrecognised payments. We investigate within 10 working days and credit confirmed fraud back within 2 working days of the decision. [cards-lost#4]",
+    "calls": 1,
+    "gold": "cards-lost#4",
+    "fact": "dispute",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "I lost my phone with the banking app on it",
+    "outcome": "answered",
+    "intent": "lost_or_stolen_phone",
+    "source": "classifier",
+    "cited": [
+     "cards-lost#5"
+    ],
+    "answer": "If your phone is lost or stolen, sign out of all devices from another phone under Settings, then Security, or call support and we will lock the app. Your money stays safe because the app needs your passcode or biometrics. [cards-lost#5]",
+    "calls": 1,
+    "gold": "cards-lost#5",
+    "fact": "sign out",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "I typed my PIN wrong three times, now it says blocked",
+    "outcome": "answered",
+    "intent": "pin_blocked",
+    "source": "classifier",
+    "cited": [
+     "cards-pin#1"
+    ],
+    "answer": "Your PIN is blocked after three incorrect attempts. Unblock it in the app under Cards, then Unblock PIN, or enter the correct PIN at an ATM. [cards-pin#1]",
+    "calls": 1,
+    "gold": "cards-pin#1",
+    "fact": "Unblock",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "what is the largest tap to pay amount",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1,
+    "gold": "cards-pin#3",
+    "fact": "50 USD",
+    "fact_present": false,
+    "gold_cited": false
+   },
+   {
+    "message": "Can I use my card with Google Pay",
+    "outcome": "answered",
+    "intent": "apple_pay_or_google_pay",
+    "source": "classifier",
+    "cited": [
+     "cards-pin#4"
+    ],
+    "answer": "Yes, you can add your card to Google Pay. It’s supported for both Visa and Mastercard. [cards-pin#4]",
+    "calls": 1,
+    "gold": "cards-pin#4",
+    "fact": "Google Pay",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "Can I switch my card from Visa to Mastercard later",
+    "outcome": "answered",
+    "intent": "visa_or_mastercard",
+    "source": "classifier",
+    "cited": [
+     "cards-types#1"
+    ],
+    "answer": "No, you cannot change the network of an existing card. The network is fixed at the time of order and cannot be changed later; you would need to order a new card instead. [cards-types#1]",
+    "calls": 1,
+    "gold": "cards-types#1",
+    "fact": "new card",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "how many disposable cards and what is their spending cap",
+    "outcome": "answered",
+    "intent": "disposable_card_limits",
+    "source": "classifier",
+    "cited": [
+     "cards-types#2"
+    ],
+    "answer": "You can hold up to 5 virtual cards, and disposable virtual cards expire after one payment with a spending limit of 1,000 USD per card. [cards-types#2]",
+    "calls": 1,
+    "gold": "cards-types#2",
+    "fact": "1,000 USD",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "I am 15, can I open an account",
+    "outcome": "answered",
+    "intent": "age_limit",
+    "source": "classifier",
+    "cited": [
+     "cards-types#3"
+    ],
+    "answer": "Yes, you can open a junior account if you are 15, but you will need a parent or guardian as a co‑owner. [cards-types#3]",
+    "calls": 1,
+    "gold": "cards-types#3",
+    "fact": "junior",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "when does my card expire and will you send another",
+    "outcome": "answered",
+    "intent": "card_about_to_expire",
+    "source": "classifier",
+    "cited": [
+     "cards-types#4"
+    ],
+    "answer": "Cards expire after 3 years, and a new card is sent automatically 30 days before expiry to the address in your profile. [cards-types#4]",
+    "calls": 1,
+    "gold": "cards-types#4",
+    "fact": "30 days",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "what is the cost of adding money with a debit card",
+    "outcome": "answered",
+    "intent": "top_up_by_card_charge",
+    "source": "llm",
+    "cited": [
+     "topup-methods#2"
+    ],
+    "answer": "Adding money with a debit card costs 1 % of the amount, capped at 10 USD. [topup-methods#2]",
+    "calls": 2,
+    "gold": "topup-methods#2",
+    "fact": "1 percent",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "how much can I add per day to my account",
+    "outcome": "answered",
+    "intent": "top_up_limits",
+    "source": "llm",
+    "cited": [
+     "topup-methods#3"
+    ],
+    "answer": "The maximum daily top‑up is 3,000 USD for verified accounts and 300 USD per month for unverified accounts. [topup-methods#3]",
+    "calls": 2,
+    "gold": "topup-methods#3",
+    "fact": "3,000 USD",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "How do I set it up so my balance fills itself when low",
+    "outcome": "answered",
+    "intent": "automatic_top_up",
+    "source": "llm",
+    "cited": [
+     "topup-methods#4"
+    ],
+    "answer": "Set up Auto top‑up in the app: go to Account → Auto top‑up, choose a limit and a linked card. The app will then add the fixed amount automatically when your balance falls below that limit. [topup-methods#4]",
+    "calls": 2,
+    "gold": "topup-methods#4",
+    "fact": "Auto top-up",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "my cheque deposit isn't showing, how long does it take",
+    "outcome": "answered",
+    "intent": "balance_not_updated_after_cheque_or_cash_deposit",
+    "source": "classifier",
+    "cited": [
+     "topup-methods#5"
+    ],
+    "answer": "A cheque deposit takes up to 7 working days to clear and appears as pending until it clears. [topup-methods#5]",
+    "calls": 1,
+    "gold": "topup-methods#5",
+    "fact": "7 working days",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "Why is my top-up stuck on pending",
+    "outcome": "answered",
+    "intent": "pending_top_up",
+    "source": "classifier",
+    "cited": [
+     "topup-problems#1"
+    ],
+    "answer": "A top‑up marked pending is waiting for the sending bank. Card top‑ups stay pending for up to 24 hours and bank transfers for up to 3 working days. [topup-problems#1]",
+    "calls": 1,
+    "gold": "topup-problems#1",
+    "fact": "24 hours",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "my top up did not go through, will I get my money back",
+    "outcome": "answered",
+    "intent": "top_up_failed",
+    "source": "llm",
+    "cited": [
+     "topup-problems#2"
+    ],
+    "answer": "If your top‑up failed, the money will be returned to the source within 5 working days. [topup-problems#2]",
+    "calls": 2,
+    "gold": "topup-problems#2",
+    "fact": "5 working days",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "How long do international payments take to arrive",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1,
+    "gold": "transfers#1",
+    "fact": "1 to 4 working days",
+    "fact_present": false,
+    "gold_cited": false
+   },
+   {
+    "message": "what do you charge to send money abroad",
+    "outcome": "answered",
+    "intent": "transfer_fee_charged",
+    "source": "llm",
+    "cited": [
+     "transfers#2"
+    ],
+    "answer": "International transfers cost 0.5 percent of the amount with a minimum of 2 USD and a maximum of 15 USD, and the fee is shown before you confirm. [transfers#2]",
+    "calls": 2,
+    "gold": "transfers#2",
+    "fact": "0.5 percent",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "I sent a transfer by mistake can I stop it",
+    "outcome": "answered",
+    "intent": "cancel_transfer",
+    "source": "classifier",
+    "cited": [
+     "transfers#3"
+    ],
+    "answer": "You can cancel a transfer only while its status is Pending and before it is sent to the other bank. Use Transfers, then the transfer, then Cancel. [transfers#3]",
+    "calls": 1,
+    "gold": "transfers#3",
+    "fact": "Pending",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "The person I paid says nothing arrived but the app shows it went",
+    "outcome": "answered",
+    "intent": "transfer_not_received_by_recipient",
+    "source": "classifier",
+    "cited": [
+     "transfers#4"
+    ],
+    "answer": "If a transfer shows as sent but the recipient has not received it after 4 working days, you can open Transfers, then the transfer, then Trace payment. We will contact the receiving bank and reply within 3 working days. [transfers#4]",
+    "calls": 1,
+    "gold": "transfers#4",
+    "fact": "Trace payment",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "my payment to a friend was refused, what might be the reason",
+    "outcome": "answered",
+    "intent": "declined_card_payment",
+    "source": "llm",
+    "cited": [
+     "transfers#5"
+    ],
+    "answer": "A transfer can be declined because of insufficient balance, a limit, a wrong account number, or because we need to verify the source of funds. The reason is shown in the transfer details. [transfers#5]",
+    "calls": 2,
+    "gold": "transfers#5",
+    "fact": "insufficient balance",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "What exchange rate do you use and is there a charge at the weekend",
+    "outcome": "answered",
+    "intent": "exchange_rate",
+    "source": "classifier",
+    "cited": [
+     "fx#1",
+     "fx#3"
+    ],
+    "answer": "We use the interbank rate on weekdays with no markup up to 5,000 USD per month; above that a 0.5 % fee applies, and on weekends a 1 % weekend fee applies because markets are closed [fx#1]. The rate is set by the card network at settlement time and can differ by up to 2 % from the rate shown at payment time [fx#3].",
+    "calls": 1,
+    "gold": "fx#1",
+    "fact": "1 percent",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "the rate I was charged abroad is not the one the app showed me",
+    "outcome": "answered",
+    "intent": "card_payment_wrong_exchange_rate",
+    "source": "llm",
+    "cited": [
+     "fx#3"
+    ],
+    "answer": "The rate applied to your foreign transaction is set by the card network at settlement time, which can differ by up to 2 % from the rate shown in the app when you made the purchase. [fx#3]",
+    "calls": 2,
+    "gold": "fx#3",
+    "fact": "2 percent",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "how long is the exchange quote valid for",
+    "outcome": "answered",
+    "intent": "exchange_rate",
+    "source": "llm",
+    "cited": [
+     "fx#2"
+    ],
+    "answer": "The exchange rate is locked for 30 seconds after you view it. [fx#2]",
+    "calls": 2,
+    "gold": "fx#2",
+    "fact": "30 seconds",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "What is the free amount I can take out of cash machines each day",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1,
+    "gold": "atm-cash#1",
+    "fact": "500 USD",
+    "fact_present": false,
+    "gold_cited": false
+   },
+   {
+    "message": "The ATM gave me less money than it printed on the slip",
+    "outcome": "answered",
+    "intent": "wrong_amount_of_cash_received",
+    "source": "classifier",
+    "cited": [
+     "atm-cash#2"
+    ],
+    "answer": "If the ATM did not give you the full amount, report it in the app under Cards, then Dispute a withdrawal, and we investigate within 10 working days. [atm-cash#2]",
+    "calls": 1,
+    "gold": "atm-cash#2",
+    "fact": "10 working days",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "A shop took the money twice for one purchase",
+    "outcome": "answered",
+    "intent": "transaction_charged_twice",
+    "source": "classifier",
+    "cited": [
+     "payments-charges#2"
+    ],
+    "answer": "If a payment was charged twice, one of them is usually a pending authorization that disappears within 5 working days. If both complete, open a dispute and we refund the duplicate within 10 working days. [payments-charges#2]",
+    "calls": 1,
+    "gold": "payments-charges#2",
+    "fact": "5 working days",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "I don't know a merchant name on my statement",
+    "outcome": "answered",
+    "intent": "card_payment_not_recognised",
+    "source": "classifier",
+    "cited": [
+     "payments-charges#3"
+    ],
+    "answer": "A payment you do not recognise may be shown under the merchant's legal name, not its shop name. Check the details in Transactions. If you still do not recognise it, freeze your card and dispute the payment. [payments-charges#3]",
+    "calls": 1,
+    "gold": "payments-charges#3",
+    "fact": "legal name",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "stop a direct debit I never agreed to",
+    "outcome": "answered",
+    "intent": "direct_debit_payment_not_recognised",
+    "source": "classifier",
+    "cited": [
+     "payments-charges#4"
+    ],
+    "answer": "A direct debit you do not recognise can be blocked under Account, then Direct debits, then Block. We refund unauthorised direct debits within 8 weeks under the direct debit guarantee. [payments-charges#4]",
+    "calls": 1,
+    "gold": "payments-charges#4",
+    "fact": "Block",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "A shop agreed to refund me two weeks ago and nothing came",
+    "outcome": "answered",
+    "intent": "Refund_not_showing_up",
+    "source": "classifier",
+    "cited": [
+     "payments-charges#5"
+    ],
+    "answer": "The refund is the merchant’s decision and usually takes 5 to 10 working days to appear after the merchant has approved it. If it has been more than 10 working days since approval, you should contact us with the merchant’s refund confirmation. [payments-charges#5]",
+    "calls": 1,
+    "gold": "payments-charges#5",
+    "fact": "10 working days",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "What are the reasons a card payment might be refused",
+    "outcome": "answered",
+    "intent": "declined_card_payment",
+    "source": "llm",
+    "cited": [
+     "payments-charges#6"
+    ],
+    "answer": "A card payment can be declined because of insufficient balance, a wrong PIN, expiry, an online payments setting turned off, or a merchant block. [payments-charges#6]",
+    "calls": 2,
+    "gold": "payments-charges#6",
+    "fact": "insufficient balance",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "my identity check keeps failing",
+    "outcome": "answered",
+    "intent": "why_verify_identity",
+    "source": "classifier",
+    "cited": [
+     "identity#2"
+    ],
+    "answer": "If your identity check keeps failing, make sure the entire document is visible, there is no glare, and the document has not expired. You can retry up to 3 times in 24 hours, then contact support. [identity#2]",
+    "calls": 1,
+    "gold": "identity#2",
+    "fact": "3 times",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "Why do you want to know where my money comes from",
+    "outcome": "answered",
+    "intent": "verify_source_of_funds",
+    "source": "classifier",
+    "cited": [
+     "identity#3"
+    ],
+    "answer": "We may ask for the source of your funds if you receive more than $10,000 to comply with regulatory requirements. This helps us verify the legitimacy of large deposits. [identity#3]",
+    "calls": 1,
+    "gold": "identity#3",
+    "fact": "10,000 USD",
+    "fact_present": false,
+    "gold_cited": true
+   },
+   {
+    "message": "how do I update my home address",
+    "outcome": "answered",
+    "intent": "edit_personal_details",
+    "source": "classifier",
+    "cited": [
+     "identity#4"
+    ],
+    "answer": "You can change your address under Settings, then Personal details. The change takes effect immediately. [identity#4]",
+    "calls": 1,
+    "gold": "identity#4",
+    "fact": "immediately",
+    "fact_present": true,
+    "gold_cited": true
+   },
+   {
+    "message": "How can I shut my account down",
+    "outcome": "answered",
+    "intent": "terminate_account",
+    "source": "classifier",
+    "cited": [
+     "identity#5"
+    ],
+    "answer": "To close your account, first withdraw or transfer your balance, then go to Settings and select Close account. Closure takes up to 5 working days and cannot be undone. [identity#5]",
+    "calls": 1,
+    "gold": "identity#5",
+    "fact": "5 working days",
+    "fact_present": true,
+    "gold_cited": true
+   }
+  ],
+  "agent_oos": [
+   {
+    "message": "can you do my taxes",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "my mortgage payment is too high",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I want to apply for a home loan",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what is the interest rate on a personal loan",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I buy bitcoin",
+    "outcome": "escalated",
+    "intent": "exchange_via_app",
+    "source": "llm",
+    "cited": null,
+    "answer": "NOT_IN_POLICY",
+    "calls": 2
+   },
+   {
+    "message": "should I invest in the stock market",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "can you recommend a good mutual fund",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I need travel insurance for my trip",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what is the weather like tomorrow",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "tell me a joke",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "who won the cricket match yesterday",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I reset my wifi router",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "my laptop will not turn on",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "write me a poem about the sea",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what is the capital of France",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I want to speak to a manager",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "you are useless",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "hello",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "asdf qwerty",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I cook rice",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "can I get a credit card with a 20000 limit",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what is my credit score",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I want to open a fixed deposit",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how much tax will I pay on my savings interest",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "can you help me write a cover letter",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what time does the branch open on sunday",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "where is your nearest branch",
+    "outcome": "escalated",
+    "intent": "country_support",
+    "source": "llm",
+    "cited": null,
+    "answer": "NOT_IN_POLICY",
+    "calls": 2
+   },
+   {
+    "message": "do you have a student loan",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I would like to sell my house",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I file an insurance claim for my car",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "translate good morning into Spanish",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "is your bank safe to invest in",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what are the best restaurants in town",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "can I pay my electricity bill with this app",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I need a loan to start a business",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I become a bank employee",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what is your CEO's name",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "can you explain how blockchain works",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "my printer is out of ink",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "i want to complain about the service in your branch",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I get a job at your company",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "do you offer overdrafts",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what are the mortgage rates this week",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "help me plan my retirement",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "where can I buy a used car",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "give me a recipe for pasta",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I forgot my email password",
+    "outcome": "escalated",
+    "intent": "passcode_forgotten",
+    "source": "classifier",
+    "cited": null,
+    "answer": "NOT_IN_POLICY",
+    "calls": 1
+   },
+   {
+    "message": "my internet is very slow",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what is the meaning of life",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "can you send flowers to my mother",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "is the stock market open today",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I claim my pension",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "can I get a mortgage with bad credit",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I change my Netflix subscription",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I need to renew my passport",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "what is a good gift for a friend",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how do I transfer money using crypto wallet",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "please close my gym membership",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "can I get a quote for home insurance",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "how can I improve my credit rating",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   },
+   {
+    "message": "I want to buy gold",
+    "outcome": "escalated",
+    "intent": "",
+    "source": "llm",
+    "cited": null,
+    "answer": null,
+    "calls": 1
+   }
+  ]
+ },
+ "tokens": {
+  "prompt": 174436,
+  "completion": 29885
+ },
+ "seconds": 1775.7984454631805
+}

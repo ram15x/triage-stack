@@ -8,6 +8,7 @@ dependencies = ["scikit-learn", "pandas", "numpy", "langgraph", "llama-index-cor
 
 [project.optional-dependencies]
 finetune = ["torch", "transformers"]
+plot = ["matplotlib"]
 dev = ["pytest", "ruff"]
 
 [tool.ruff]

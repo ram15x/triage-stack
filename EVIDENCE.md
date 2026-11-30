@@ -1,0 +1,17 @@
+# Evidence
+
+Where each number comes from, and what it does not show.
+
+| Claim | Source file | How computed | Not shown |
+|---|---|---|---|
+| TF-IDF 90.8%, curve | `results/baseline.json` | Full test set, Wilson interval | Other seeds |
+| DistilBERT 92.1% | `results/finetuned.json` | Full test set, epoch chosen on validation | Single training run; no seed variation |
+| Ensemble 93.1% | `triage.evaluate` | Mean of the two probability sets | Calibration |
+| Retrieval 65% → 72% recall@3 | `results/retrieval.json` | 40 author-written questions with a gold paragraph | Real user questions |
+| LLM fallback, LLM alone, paired tests | `results/llm_run.json` (gpt-oss-20b) | Random samples of 600 and 200 test messages; exact two-sided sign test on messages where only one side was right | Other models or prompts; fine-tuned comparison has n=72 |
+| Agent 37/40, 0/61 | `results/llm_run.json` | Key-fact check after text normalisation; out-of-scope messages written by me | Adversarial inputs |
+| allam-2-7b run | `results/llm_run_allam-2-7b.json` | Same stages | Kept as a documented negative result |
+
+Reproduce: `python -m triage.evaluate` prints every table in the README. `results/evaluation.json` is regenerated and git-ignored.
+
+The LLM was called through a disk cache, so re-running the evaluation does not call the API again.
