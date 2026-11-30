@@ -32,3 +32,27 @@ def test_fake_llm_counts_calls():
     f.chat([{"role": "user", "content": "x"}])
     f.chat([{"role": "user", "content": "y"}])
     assert f.calls == 2
+
+
+def test_request_carries_a_user_agent(tmp_path, monkeypatch):
+    """Groq sits behind Cloudflare, which answered 403 (error 1010) to Python's default urllib agent."""
+    import io
+    import urllib.request
+
+    seen = {}
+
+    class Resp(io.BytesIO):
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake_urlopen(req, timeout=0):
+        seen.update({k.lower(): v for k, v in req.header_items()})
+        return Resp(json.dumps({"choices": [{"message": {"content": "ok"}}], "usage": {}}).encode())
+
+    monkeypatch.setenv("GROQ_API_KEY", "test")
+    monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
+    LLM("groq", cache_dir=tmp_path, min_gap=0).chat([{"role": "user", "content": "hi"}])
+    assert seen["user-agent"].startswith("triage-stack") and "python-urllib" not in seen["user-agent"].lower()

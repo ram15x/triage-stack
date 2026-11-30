@@ -16,6 +16,9 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
+# Some providers sit behind Cloudflare, which rejects Python's default "Python-urllib" agent with HTTP 403 (error 1010).
+USER_AGENT = "triage-stack/0.1 (+https://github.com/ram15x)"
+
 PROVIDERS = {
     "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY", "llama-3.1-8b-instant"),
     "gemini": (
@@ -83,7 +86,16 @@ class LLM:
             if wait > 0:
                 time.sleep(wait)
             self._last = time.time()
-            req = urllib.request.Request(self.url, body, {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+            req = urllib.request.Request(
+                self.url,
+                body,
+                {
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {key}",
+                    "User-Agent": USER_AGENT,
+                    "Accept": "application/json",
+                },
+            )
             try:
                 with urllib.request.urlopen(req, timeout=60) as r:
                     d = json.loads(r.read().decode("utf-8"))
@@ -101,7 +113,9 @@ class LLM:
                     ra = e.headers.get("retry-after")
                     time.sleep(min(float(ra), 60) if ra and ra.replace(".", "").isdigit() else min(5 * 2**attempt, 60))
                     continue
-                raise RuntimeError(f"{self.provider} returned {e.code}: {e.read()[:200]!r}") from e
+                body_ = e.read()[:200]
+                hint = " (Cloudflare blocked the request signature)" if b"1010" in body_ else ""
+                raise RuntimeError(f"{self.provider} returned {e.code}: {body_!r}{hint}") from e
             except (urllib.error.URLError, TimeoutError) as e:
                 err = e
                 time.sleep(min(3 * 2**attempt, 30))

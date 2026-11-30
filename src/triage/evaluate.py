@@ -46,7 +46,7 @@ def hybrid_table(run, probas, classes, te):
     gold = np.array([classes.index(c) for c in te.category])
     sample = np.array(run["sample"])
     rows = []
-    for name in ("baseline", "finetuned"):
+    for name in ("baseline", "finetuned", "ensemble"):
         stage = run["stages"].get(f"fallback_{name}")
         if stage is None or name not in probas:
             continue

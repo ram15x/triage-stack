@@ -34,6 +34,7 @@ def sources(te):
     out = {"baseline": np.load(RES / "baseline_test_proba.npy")}
     if (RES / "finetuned_test_proba.npy").exists():
         out["finetuned"] = np.load(RES / "finetuned_test_proba.npy")
+        out["ensemble"] = (out["baseline"] + out["finetuned"]) / 2
     return out, classes
 
 
