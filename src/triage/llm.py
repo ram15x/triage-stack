@@ -1,0 +1,124 @@
+"""Provider-agnostic chat client for OpenAI-compatible endpoints (Groq, Gemini, OpenRouter, local servers).
+
+Free tiers rate-limit hard, so every call goes through a disk cache (a run can be stopped and resumed
+without paying twice), a minimum gap between calls, and retries with backoff on 429/5xx.
+Standard library only. `FakeLLM` is used by tests and offline runs.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+
+PROVIDERS = {
+    "groq": ("https://api.groq.com/openai/v1/chat/completions", "GROQ_API_KEY", "llama-3.1-8b-instant"),
+    "gemini": (
+        "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "GEMINI_API_KEY",
+        "gemini-2.0-flash",
+    ),
+    "openrouter": ("https://openrouter.ai/api/v1/chat/completions", "OPENROUTER_API_KEY", "meta-llama/llama-3.1-8b-instruct:free"),
+}
+
+
+@dataclass
+class Reply:
+    text: str
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    cached: bool = False
+
+
+def load_env(path: str | Path = ".env") -> None:
+    p = Path(path)
+    if not p.exists():
+        return
+    for line in p.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip("\"'"))
+
+
+class LLM:
+    def __init__(
+        self,
+        provider: str = "groq",
+        model: str | None = None,
+        cache_dir: str | Path = "results/llm_cache",
+        min_gap: float = 2.2,
+        retries: int = 6,
+    ):
+        url, key_var, default_model = PROVIDERS[provider]
+        self.url, self.key_var, self.model = url, key_var, model or default_model
+        self.provider, self.min_gap, self.retries = provider, min_gap, retries
+        self.cache = Path(cache_dir)
+        self.cache.mkdir(parents=True, exist_ok=True)
+        self._last = 0.0
+        self.calls = self.cache_hits = 0
+
+    def _key(self, messages, temperature, max_tokens) -> Path:
+        blob = json.dumps([self.provider, self.model, messages, temperature, max_tokens], sort_keys=True, ensure_ascii=False)
+        return self.cache / (hashlib.sha256(blob.encode("utf-8")).hexdigest()[:40] + ".json")
+
+    def chat(self, messages: list[dict], temperature: float = 0.0, max_tokens: int = 200) -> Reply:
+        f = self._key(messages, temperature, max_tokens)
+        if f.exists():
+            d = json.loads(f.read_text(encoding="utf-8"))
+            self.cache_hits += 1
+            return Reply(d["text"], d.get("pt", 0), d.get("ct", 0), cached=True)
+        key = os.environ.get(self.key_var)
+        if not key:
+            raise RuntimeError(f"{self.key_var} is not set (put it in .env or the environment)")
+        body = json.dumps({"model": self.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}).encode()
+        err: Exception | None = None
+        for attempt in range(self.retries):
+            wait = self.min_gap - (time.time() - self._last)
+            if wait > 0:
+                time.sleep(wait)
+            self._last = time.time()
+            req = urllib.request.Request(self.url, body, {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
+            try:
+                with urllib.request.urlopen(req, timeout=60) as r:
+                    d = json.loads(r.read().decode("utf-8"))
+                text = d["choices"][0]["message"]["content"] or ""
+                u = d.get("usage") or {}
+                self.calls += 1
+                f.write_text(
+                    json.dumps({"text": text, "pt": u.get("prompt_tokens", 0), "ct": u.get("completion_tokens", 0)}, ensure_ascii=False),
+                    encoding="utf-8",
+                )
+                return Reply(text, u.get("prompt_tokens", 0), u.get("completion_tokens", 0))
+            except urllib.error.HTTPError as e:
+                err = e
+                if e.code in (429, 500, 502, 503, 504):
+                    ra = e.headers.get("retry-after")
+                    time.sleep(min(float(ra), 60) if ra and ra.replace(".", "").isdigit() else min(5 * 2**attempt, 60))
+                    continue
+                raise RuntimeError(f"{self.provider} returned {e.code}: {e.read()[:200]!r}") from e
+            except (urllib.error.URLError, TimeoutError) as e:
+                err = e
+                time.sleep(min(3 * 2**attempt, 30))
+        raise RuntimeError(f"{self.provider}: gave up after {self.retries} tries: {err}")
+
+
+class FakeLLM:
+    """Deterministic stand-in: answers by a supplied function, counts calls. For tests and offline runs."""
+
+    provider, model = "fake", "fake"
+
+    def __init__(self, fn=None):
+        self.fn = fn or (lambda messages: "")
+        self.calls = 0
+        self.cache_hits = 0
+
+    def chat(self, messages, temperature=0.0, max_tokens=200) -> Reply:
+        self.calls += 1
+        t = self.fn(messages)
+        return Reply(t, prompt_tokens=sum(len(m["content"]) // 4 for m in messages), completion_tokens=len(t) // 4)

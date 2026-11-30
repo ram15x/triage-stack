@@ -1,0 +1,19 @@
+[project]
+name = "triage-stack"
+version = "0.1.0"
+description = "Bank support-ticket triage: classical ML, fine-tuned model, RAG, LLM fallback, LangGraph agent, MCP server, n8n workflow, with measured cost/accuracy trade-offs"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["scikit-learn", "pandas", "numpy", "langgraph", "llama-index-core", "llama-index-retrievers-bm25", "mcp>=2"]
+
+[project.optional-dependencies]
+finetune = ["torch", "transformers"]
+dev = ["pytest", "ruff"]
+
+[tool.ruff]
+line-length = 140
+src = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

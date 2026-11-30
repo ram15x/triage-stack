@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
+results/llm_cache/
+results/*.pkl
+results/*.npy
+results/finetuned_model/
+results/llm_run_fake.json
+*.egg-info/
+results/evaluation.json

@@ -1,0 +1,368 @@
+{
+ "id": "triageWorkflow01",
+ "name": "Bank ticket triage",
+ "nodes": [
+  {
+   "id": "n1",
+   "name": "New ticket (webhook)",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    300
+   ],
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "ticket",
+    "responseMode": "responseNode",
+    "options": {}
+   },
+   "webhookId": "triage-ticket"
+  },
+  {
+   "id": "n2",
+   "name": "Triage agent",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    260,
+    300
+   ],
+   "parameters": {
+    "method": "POST",
+    "url": "http://127.0.0.1:8780/triage",
+    "sendBody": true,
+    "specifyBody": "json",
+    "jsonBody": "={{ JSON.stringify({ message: $json.body.message }) }}",
+    "options": {
+     "timeout": 60000
+    }
+   }
+  },
+  {
+   "id": "n3",
+   "name": "What happened?",
+   "type": "n8n-nodes-base.switch",
+   "typeVersion": 3.2,
+   "position": [
+    520,
+    300
+   ],
+   "parameters": {
+    "rules": {
+     "values": [
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "c1",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "answered",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "answered"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "c2",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "ticket",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "ticket"
+      },
+      {
+       "conditions": {
+        "options": {
+         "caseSensitive": true,
+         "typeValidation": "strict",
+         "version": 2
+        },
+        "conditions": [
+         {
+          "id": "c3",
+          "leftValue": "={{ $json.outcome }}",
+          "rightValue": "escalated",
+          "operator": {
+           "type": "string",
+           "operation": "equals"
+          }
+         }
+        ],
+        "combinator": "and"
+       },
+       "renameOutput": true,
+       "outputKey": "escalated"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n4",
+   "name": "Reply to customer",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    800,
+    140
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a1",
+       "name": "status",
+       "value": "answered",
+       "type": "string"
+      },
+      {
+       "id": "a2",
+       "name": "reply",
+       "value": "={{ $json.answer }}",
+       "type": "string"
+      },
+      {
+       "id": "a3",
+       "name": "sources",
+       "value": "={{ $json.cited.join(', ') }}",
+       "type": "string"
+      },
+      {
+       "id": "a4",
+       "name": "ticket_id",
+       "value": "={{ $json.ticket ? $json.ticket.id : '' }}",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n5",
+   "name": "Open ticket record",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    800,
+    300
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "b1",
+       "name": "status",
+       "value": "ticket_created",
+       "type": "string"
+      },
+      {
+       "id": "b2",
+       "name": "ticket_id",
+       "value": "={{ $json.ticket.id }}",
+       "type": "string"
+      },
+      {
+       "id": "b3",
+       "name": "reply",
+       "value": "We have opened a ticket for you and will get back to you.",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n6",
+   "name": "Queue for a human",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    800,
+    460
+   ],
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "d1",
+       "name": "status",
+       "value": "needs_human",
+       "type": "string"
+      },
+      {
+       "id": "d2",
+       "name": "why",
+       "value": "={{ $json.reason }}",
+       "type": "string"
+      },
+      {
+       "id": "d3",
+       "name": "reply",
+       "value": "A member of our team will review your message.",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   }
+  },
+  {
+   "id": "n7",
+   "name": "Tell the team (Telegram, off until you add a bot)",
+   "type": "n8n-nodes-base.telegram",
+   "typeVersion": 1.2,
+   "position": [
+    1060,
+    460
+   ],
+   "disabled": true,
+   "parameters": {
+    "chatId": "YOUR_CHAT_ID",
+    "text": "=Needs a human: {{ $('New ticket (webhook)').item.json.body.message }}\nReason: {{ $json.why }}",
+    "additionalFields": {}
+   }
+  },
+  {
+   "id": "n8",
+   "name": "Respond",
+   "type": "n8n-nodes-base.respondToWebhook",
+   "typeVersion": 1.1,
+   "position": [
+    1320,
+    300
+   ],
+   "parameters": {
+    "respondWith": "json",
+    "responseBody": "={{ JSON.stringify($json) }}",
+    "options": {}
+   }
+  }
+ ],
+ "connections": {
+  "New ticket (webhook)": {
+   "main": [
+    [
+     {
+      "node": "Triage agent",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Triage agent": {
+   "main": [
+    [
+     {
+      "node": "What happened?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "What happened?": {
+   "main": [
+    [
+     {
+      "node": "Reply to customer",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Open ticket record",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Queue for a human",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Reply to customer": {
+   "main": [
+    [
+     {
+      "node": "Respond",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Open ticket record": {
+   "main": [
+    [
+     {
+      "node": "Respond",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Queue for a human": {
+   "main": [
+    [
+     {
+      "node": "Tell the team (Telegram, off until you add a bot)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Tell the team (Telegram, off until you add a bot)": {
+   "main": [
+    [
+     {
+      "node": "Respond",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "settings": {
+  "executionOrder": "v1"
+ },
+ "active": false
+}

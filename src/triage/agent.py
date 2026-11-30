@@ -1,0 +1,161 @@
+"""Ticket triage agent as a LangGraph state machine.
+
+    classify -> (confident?) -> answer | llm_classify -> answer | escalate
+    answer -> validate citations -> done | escalate
+
+Every decision that the cheap model can make, it makes; the LLM is called only for the uncertain tail, and only
+with the classifier's top candidates and the few policy documents those candidates point to. Anything the agent
+cannot answer with a verifiable citation goes to a human queue with the reason. `Tools` is the same interface the
+MCP server exposes, so the agent can run against local functions or an MCP client.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from typing import Any, TypedDict
+
+from langgraph.graph import END, START, StateGraph
+
+from .classifier import Classifier
+from .intents import ACCOUNT_SPECIFIC, INTENT_DOCS
+from .kb import KnowledgeBase
+
+CITE = re.compile(r"\[([a-z\-]+#\d+)\]")
+
+CLASSIFY_SYSTEM = (
+    "You label customer messages for a bank. Choose the single best intent from the list. "
+    "Reply with only the intent name exactly as written, or UNSURE if none fits."
+)
+ANSWER_SYSTEM = (
+    "You are a bank support assistant. Answer the customer using ONLY the policy paragraphs provided. "
+    "Be brief (at most 3 sentences). After each fact, cite the paragraph id in square brackets, like [fx#3]. "
+    "If the paragraphs do not answer the question, reply exactly NOT_IN_POLICY."
+)
+
+
+@dataclass
+class Tools:
+    """What the agent may do besides think. The MCP server wraps the same methods."""
+
+    kb: KnowledgeBase
+    tickets: list[dict] = field(default_factory=list)
+    review_queue: list[dict] = field(default_factory=list)
+
+    def lookup_policy(self, docs: list[str]) -> list[dict]:
+        return [p for pid, p in self.kb.paras.items() if pid.split("#")[0] in docs]
+
+    def create_ticket(self, message: str, intent: str, note: str = "") -> dict:
+        t = {"id": f"T-{len(self.tickets) + 1:04d}", "message": message, "intent": intent, "note": note}
+        self.tickets.append(t)
+        return t
+
+    def request_review(self, message: str, reason: str, draft: str = "") -> dict:
+        r = {"id": f"R-{len(self.review_queue) + 1:04d}", "message": message, "reason": reason, "draft": draft}
+        self.review_queue.append(r)
+        return r
+
+
+class State(TypedDict, total=False):
+    message: str
+    candidates: list[tuple[str, float]]
+    intent: str
+    intent_source: str  # "classifier" | "llm"
+    context: list[dict]
+    answer: str
+    cited: list[str]
+    outcome: str  # "answered" | "ticket" | "escalated"
+    reason: str
+    ticket: dict
+    llm_calls: int
+
+
+def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7, n_docs: int = 3):
+    def classify(s: State) -> State:
+        return {"candidates": clf.predict(s["message"], 5), "llm_calls": 0}
+
+    def route_after_classify(s: State) -> str:
+        return "accept" if s["candidates"][0][1] >= threshold else "ask_llm"
+
+    def accept(s: State) -> State:
+        return {"intent": s["candidates"][0][0], "intent_source": "classifier"}
+
+    def ask_llm(s: State) -> State:
+        names = [c for c, _ in s["candidates"]]
+        r = llm.chat(
+            [
+                {"role": "system", "content": CLASSIFY_SYSTEM},
+                {"role": "user", "content": f"Intents: {', '.join(names)}\n\nMessage: {s['message']}"},
+            ],
+            max_tokens=20,
+        )
+        pick = r.text.strip().strip("`'\" .").split()[0] if r.text.strip() else ""
+        if pick in names:
+            return {"intent": pick, "intent_source": "llm", "llm_calls": s["llm_calls"] + 1}
+        return {"intent": "", "intent_source": "llm", "llm_calls": s["llm_calls"] + 1, "reason": "llm_unsure"}
+
+    def route_after_intent(s: State) -> str:
+        if not s.get("intent"):
+            return "escalate"
+        return "answer" if INTENT_DOCS.get(s["intent"]) else "ticket"
+
+    def answer(s: State) -> State:
+        docs: list[str] = []
+        for c, _ in s["candidates"][:n_docs]:
+            docs += INTENT_DOCS.get(c, [])
+        docs = sorted(set(INTENT_DOCS.get(s["intent"], []) + docs))
+        ctx = tools.lookup_policy(docs)
+        text = "\n".join(f"[{p['id']}] {p['text']}" for p in ctx)
+        r = llm.chat(
+            [{"role": "system", "content": ANSWER_SYSTEM}, {"role": "user", "content": f"Paragraphs:\n{text}\n\nCustomer: {s['message']}"}],
+            max_tokens=220,
+        )
+        return {"context": ctx, "answer": r.text.strip(), "llm_calls": s["llm_calls"] + 1}
+
+    def validate(s: State) -> str:
+        a = s["answer"]
+        if not a or a.startswith("NOT_IN_POLICY"):
+            return "escalate"
+        provided = {p["id"] for p in s["context"]}
+        cited = CITE.findall(a)
+        return "done" if cited and set(cited) <= provided else "escalate"
+
+    def done(s: State) -> State:
+        out: State = {"outcome": "answered", "cited": CITE.findall(s["answer"])}
+        if s["intent"] in ACCOUNT_SPECIFIC:  # the policy explains the rule; a person still has to look at the account
+            out["ticket"] = tools.create_ticket(s["message"], s["intent"], "answered from policy; needs account lookup")
+        return out
+
+    def ticket(s: State) -> State:
+        return {"outcome": "ticket", "ticket": tools.create_ticket(s["message"], s["intent"], "needs account lookup or action")}
+
+    def escalate(s: State) -> State:
+        reason = s.get("reason") or (
+            "not answerable from policy"
+            if s.get("answer", "").startswith("NOT_IN_POLICY")
+            else "no valid citation"
+            if s.get("answer")
+            else "intent unclear"
+        )
+        tools.request_review(s["message"], reason, s.get("answer", ""))
+        return {"outcome": "escalated", "reason": reason}
+
+    g = StateGraph(State)
+    for name, fn in (
+        ("classify", classify),
+        ("accept", accept),
+        ("ask_llm", ask_llm),
+        ("answer", answer),
+        ("done", done),
+        ("ticket", ticket),
+        ("escalate", escalate),
+    ):
+        g.add_node(name, fn)
+    g.add_edge(START, "classify")
+    g.add_conditional_edges("classify", route_after_classify, {"accept": "accept", "ask_llm": "ask_llm"})
+    g.add_conditional_edges("accept", route_after_intent, {"answer": "answer", "ticket": "ticket", "escalate": "escalate"})
+    g.add_conditional_edges("ask_llm", route_after_intent, {"answer": "answer", "ticket": "ticket", "escalate": "escalate"})
+    g.add_conditional_edges("answer", validate, {"done": "done", "escalate": "escalate"})
+    for n in ("done", "ticket", "escalate"):
+        g.add_edge(n, END)
+    return g.compile()

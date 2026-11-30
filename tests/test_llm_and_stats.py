@@ -1,0 +1,34 @@
+import json
+
+import pytest
+
+from triage.llm import LLM, FakeLLM
+from triage.stats import wilson
+
+
+def test_wilson_matches_reference():
+    lo, hi = wilson(2797, 3080)
+    assert abs(lo - 0.8974) < 5e-4 and abs(hi - 0.9178) < 5e-4
+    assert wilson(0, 0) == (0.0, 1.0)
+
+
+def test_cache_means_second_call_is_free(tmp_path, monkeypatch):
+    llm = LLM("groq", cache_dir=tmp_path, min_gap=0)
+    msgs = [{"role": "user", "content": "hi"}]
+    f = llm._key(msgs, 0.0, 200)
+    f.write_text(json.dumps({"text": "hello", "pt": 3, "ct": 1}))
+    r = llm.chat(msgs)  # no API key set, so any network attempt would raise
+    assert r.text == "hello" and r.cached and llm.cache_hits == 1 and llm.calls == 0
+
+
+def test_missing_key_is_a_clear_error(tmp_path, monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    with pytest.raises(RuntimeError, match="GROQ_API_KEY"):
+        LLM("groq", cache_dir=tmp_path).chat([{"role": "user", "content": "x"}])
+
+
+def test_fake_llm_counts_calls():
+    f = FakeLLM(lambda m: "ok")
+    f.chat([{"role": "user", "content": "x"}])
+    f.chat([{"role": "user", "content": "y"}])
+    assert f.calls == 2

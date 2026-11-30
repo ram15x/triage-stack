@@ -1,0 +1,202 @@
+[
+ {
+  "q": "My card still has not turned up and it has been almost three weeks, what happens now?",
+  "gold": "cards-delivery#2",
+  "fact": "replacement"
+ },
+ {
+  "q": "how fast can I get a card if I pay for fast shipping and how much is it",
+  "gold": "cards-delivery#1",
+  "fact": "15 USD"
+ },
+ {
+  "q": "I got my new card in the post, how do I switch it on",
+  "gold": "cards-delivery#3",
+  "fact": "Activate"
+ },
+ {
+  "q": "Someone took my wallet, what should I do first",
+  "gold": "cards-lost#1",
+  "fact": "freeze"
+ },
+ {
+  "q": "how much will a replacement cost after my card was stolen",
+  "gold": "cards-lost#2",
+  "fact": "6 USD"
+ },
+ {
+  "q": "The cash machine ate my card",
+  "gold": "cards-lost#3",
+  "fact": "replacement"
+ },
+ {
+  "q": "There are payments on my statement I never made",
+  "gold": "cards-lost#4",
+  "fact": "dispute"
+ },
+ {
+  "q": "I lost my phone with the banking app on it",
+  "gold": "cards-lost#5",
+  "fact": "sign out"
+ },
+ {
+  "q": "I typed my PIN wrong three times, now it says blocked",
+  "gold": "cards-pin#1",
+  "fact": "Unblock"
+ },
+ {
+  "q": "what is the largest tap to pay amount",
+  "gold": "cards-pin#3",
+  "fact": "50 USD"
+ },
+ {
+  "q": "Can I use my card with Google Pay",
+  "gold": "cards-pin#4",
+  "fact": "Google Pay"
+ },
+ {
+  "q": "Can I switch my card from Visa to Mastercard later",
+  "gold": "cards-types#1",
+  "fact": "new card"
+ },
+ {
+  "q": "how many disposable cards and what is their spending cap",
+  "gold": "cards-types#2",
+  "fact": "1,000 USD"
+ },
+ {
+  "q": "I am 15, can I open an account",
+  "gold": "cards-types#3",
+  "fact": "junior"
+ },
+ {
+  "q": "when does my card expire and will you send another",
+  "gold": "cards-types#4",
+  "fact": "30 days"
+ },
+ {
+  "q": "what is the cost of adding money with a debit card",
+  "gold": "topup-methods#2",
+  "fact": "1 percent"
+ },
+ {
+  "q": "how much can I add per day to my account",
+  "gold": "topup-methods#3",
+  "fact": "3,000 USD"
+ },
+ {
+  "q": "How do I set it up so my balance fills itself when low",
+  "gold": "topup-methods#4",
+  "fact": "Auto top-up"
+ },
+ {
+  "q": "my cheque deposit isn't showing, how long does it take",
+  "gold": "topup-methods#5",
+  "fact": "7 working days"
+ },
+ {
+  "q": "Why is my top-up stuck on pending",
+  "gold": "topup-problems#1",
+  "fact": "24 hours"
+ },
+ {
+  "q": "my top up did not go through, will I get my money back",
+  "gold": "topup-problems#2",
+  "fact": "5 working days"
+ },
+ {
+  "q": "How long do international payments take to arrive",
+  "gold": "transfers#1",
+  "fact": "1 to 4 working days"
+ },
+ {
+  "q": "what do you charge to send money abroad",
+  "gold": "transfers#2",
+  "fact": "0.5 percent"
+ },
+ {
+  "q": "I sent a transfer by mistake can I stop it",
+  "gold": "transfers#3",
+  "fact": "Pending"
+ },
+ {
+  "q": "The person I paid says nothing arrived but the app shows it went",
+  "gold": "transfers#4",
+  "fact": "Trace payment"
+ },
+ {
+  "q": "my payment to a friend was refused, what might be the reason",
+  "gold": "transfers#5",
+  "fact": "insufficient balance"
+ },
+ {
+  "q": "What exchange rate do you use and is there a charge at the weekend",
+  "gold": "fx#1",
+  "fact": "1 percent"
+ },
+ {
+  "q": "the rate I was charged abroad is not the one the app showed me",
+  "gold": "fx#3",
+  "fact": "2 percent"
+ },
+ {
+  "q": "how long is the exchange quote valid for",
+  "gold": "fx#2",
+  "fact": "30 seconds"
+ },
+ {
+  "q": "What is the free amount I can take out of cash machines each day",
+  "gold": "atm-cash#1",
+  "fact": "500 USD"
+ },
+ {
+  "q": "The ATM gave me less money than it printed on the slip",
+  "gold": "atm-cash#2",
+  "fact": "10 working days"
+ },
+ {
+  "q": "A shop took the money twice for one purchase",
+  "gold": "payments-charges#2",
+  "fact": "5 working days"
+ },
+ {
+  "q": "I don't know a merchant name on my statement",
+  "gold": "payments-charges#3",
+  "fact": "legal name"
+ },
+ {
+  "q": "stop a direct debit I never agreed to",
+  "gold": "payments-charges#4",
+  "fact": "Block"
+ },
+ {
+  "q": "A shop agreed to refund me two weeks ago and nothing came",
+  "gold": "payments-charges#5",
+  "fact": "10 working days"
+ },
+ {
+  "q": "What are the reasons a card payment might be refused",
+  "gold": "payments-charges#6",
+  "fact": "insufficient balance"
+ },
+ {
+  "q": "my identity check keeps failing",
+  "gold": "identity#2",
+  "fact": "3 times"
+ },
+ {
+  "q": "Why do you want to know where my money comes from",
+  "gold": "identity#3",
+  "fact": "10,000 USD"
+ },
+ {
+  "q": "how do I update my home address",
+  "gold": "identity#4",
+  "fact": "immediately"
+ },
+ {
+  "q": "How can I shut my account down",
+  "gold": "identity#5",
+  "fact": "5 working days"
+ }
+]
