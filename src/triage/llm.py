@@ -30,6 +30,24 @@ PROVIDERS = {
 }
 
 
+NOT_CHAT = ("whisper", "guard", "tts", "embed", "orpheus", "playai", "compound", "moderation", "image", "vision-preview", "transcribe")
+REASONING = ("gpt-oss", "qwen3", "deepseek-r1", "reason", "thinking", "o1", "o3")
+PREFER = (r"8b.*instant|instant.*8b", r"instant", r"\b8b\b|-8b", r"flash-lite|mini|small", r"flash|70b")
+
+
+def choose_model(ids: list[str]) -> str | None:
+    """Pick a small, fast chat model from a provider's list (the task is short classification and short answers)."""
+    import re
+
+    chat = [i for i in ids if not any(x in i.lower() for x in NOT_CHAT)]
+    chat.sort(key=lambda i: any(x in i.lower() for x in REASONING))  # reasoning models can spend a small token budget thinking
+    for pat in PREFER:
+        hit = [i for i in chat if re.search(pat, i.lower())]
+        if hit:
+            return hit[0]
+    return chat[0] if chat else None
+
+
 @dataclass
 class Reply:
     text: str
@@ -65,6 +83,27 @@ class LLM:
         self.cache.mkdir(parents=True, exist_ok=True)
         self._last = 0.0
         self.calls = self.cache_hits = 0
+
+    def list_models(self) -> list[str]:
+        """Model ids this key can use (GET /models on the same API)."""
+        key = os.environ.get(self.key_var)
+        if not key:
+            raise RuntimeError(f"{self.key_var} is not set (put it in .env or the environment)")
+        req = urllib.request.Request(
+            self.url.rsplit("/chat/completions", 1)[0] + "/models",
+            headers={"Authorization": f"Bearer {key}", "User-Agent": USER_AGENT, "Accept": "application/json"},
+        )
+        with urllib.request.urlopen(req, timeout=30) as r:
+            data = json.loads(r.read().decode("utf-8"))
+        return sorted(m["id"].removeprefix("models/") for m in data.get("data", []) if "id" in m)
+
+    def use_available_model(self) -> str:
+        """If the configured model is not offered to this key, switch to the best small chat model that is."""
+        ids = self.list_models()
+        if self.model in ids:
+            return self.model
+        self.model = choose_model(ids) or self.model
+        return self.model
 
     def _key(self, messages, temperature, max_tokens) -> Path:
         blob = json.dumps([self.provider, self.model, messages, temperature, max_tokens], sort_keys=True, ensure_ascii=False)

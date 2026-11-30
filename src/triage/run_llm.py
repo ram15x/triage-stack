@@ -67,6 +67,13 @@ def main() -> int:
     for p in (ROOT / ".env", ROOT.parent / "pr-intent-audit" / ".env"):
         load_env(p)
     llm = fake_llm() if a.fake else LLM(a.provider, a.model, cache_dir=RES / "llm_cache")
+    if not a.fake and not a.model:
+        before = llm.model
+        llm.use_available_model()
+        print(
+            f"LLM: {llm.provider} / {llm.model}" + (f"  (default {before} is not offered to this key)" if before != llm.model else ""),
+            flush=True,
+        )
     if a.quick:
         a.n_fallback, a.n_llm_only = 150, 40
     _, _, te = load()
@@ -104,6 +111,12 @@ def main() -> int:
             if n % 25 == 0:
                 print(f"[fallback/{name}] {n}/{len(todo)} ({time.time() - t0:.0f}s)", flush=True)
         out["stages"][f"fallback_{name}"] = rows
+        empty = sum(1 for r in rows if not r["pick"])
+        if rows and empty / len(rows) > 0.2:
+            print(
+                f"WARNING: {empty}/{len(rows)} fallback answers were empty or not an intent name; the model may be a reasoning model or the prompt may not suit it",
+                flush=True,
+            )
 
     # Stage 2: LLM alone, all 77 intent names
     rows = []

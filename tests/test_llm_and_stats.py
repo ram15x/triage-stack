@@ -56,3 +56,26 @@ def test_request_carries_a_user_agent(tmp_path, monkeypatch):
     monkeypatch.setattr(urllib.request, "urlopen", fake_urlopen)
     LLM("groq", cache_dir=tmp_path, min_gap=0).chat([{"role": "user", "content": "hi"}])
     assert seen["user-agent"].startswith("triage-stack") and "python-urllib" not in seen["user-agent"].lower()
+
+
+def test_choose_model_prefers_small_chat_models_and_skips_non_chat():
+    from triage.llm import choose_model
+
+    ids = [
+        "whisper-large-v3",
+        "meta-llama/llama-guard-4-12b",
+        "llama-3.3-70b-versatile",
+        "llama-3.1-8b-instant",
+        "playai-tts",
+        "gemma2-9b-it",
+    ]
+    assert choose_model(ids) == "llama-3.1-8b-instant"
+    assert choose_model(["whisper-large-v3", "llama-3.3-70b-versatile"]) == "llama-3.3-70b-versatile"
+    assert choose_model(["whisper-large-v3", "playai-tts"]) is None
+    assert choose_model([]) is None
+
+
+def test_unavailable_default_model_is_replaced(tmp_path, monkeypatch):
+    llm = LLM("groq", cache_dir=tmp_path)
+    monkeypatch.setattr(LLM, "list_models", lambda self: ["whisper-large-v3", "openai/gpt-oss-20b", "qwen/qwen3-32b"])
+    assert llm.use_available_model() in ("openai/gpt-oss-20b", "qwen/qwen3-32b") and llm.model != "llama-3.1-8b-instant"
