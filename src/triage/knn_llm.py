@@ -80,7 +80,7 @@ def main() -> int:
     ap.add_argument("--model", default=None)
     ap.add_argument("--fake", action="store_true")
     ap.add_argument("--classifiers", default="ensemble,baseline", help="which classifiers' uncertain messages to test, in this order")
-    ap.add_argument("--n-only", type=int, default=100, help="messages for the no-classifier test")
+    ap.add_argument("--n-only", type=int, default=100, help="messages for the no-classifier test (0 skips it)")
     ap.add_argument("--tpm", type=int, default=5500, help="tokens-per-minute budget (Groq's free tier is small)")
     ap.add_argument("--run", default="llm_run_gpt-oss-120b.json", help="earlier run whose sampled messages are reused")
     a = ap.parse_args()
@@ -99,6 +99,12 @@ def main() -> int:
     out: dict = {"provider": llm.provider, "model": llm.model, "stages": {}}
     tok = {"prompt": 0, "completion": 0}
     t0 = time.time()
+    tag = "fake" if a.fake else llm.model.replace("/", "_")
+    path = RES / f"knn_run_{tag}.json"
+
+    def save():
+        out["tokens"], out["seconds"] = tok, time.time() - t0
+        path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
 
     def pick(i: int, cand: list[str]) -> dict:
         shots = ex.for_intents(te.text[i], cand)
@@ -118,6 +124,7 @@ def main() -> int:
             if n % 25 == 0:
                 print(f"[knn fallback/{name}] {n}/{len(todo)} ({time.time() - t0:.0f}s)", flush=True)
         out["stages"][f"fallback_{name}"] = rows
+        save()
     rows = []
     for n, i in enumerate(only):
         cand = ex.top_intents(te.text[i], 8)
@@ -127,10 +134,7 @@ def main() -> int:
         if n % 25 == 0:
             print(f"[knn_only] {n}/{len(only)} ({time.time() - t0:.0f}s)", flush=True)
     out["stages"]["knn_only"] = rows
-    out["tokens"], out["seconds"] = tok, time.time() - t0
-    tag = "fake" if a.fake else llm.model.replace("/", "_")
-    path = RES / f"knn_run_{tag}.json"
-    path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    save()
     print(f"\nSaved {path} ({out['seconds']:.0f}s, {tok['prompt']} prompt / {tok['completion']} completion tokens)")
     return 0
 

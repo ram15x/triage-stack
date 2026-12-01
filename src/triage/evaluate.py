@@ -17,6 +17,8 @@ import numpy as np
 from .data import load
 from .stats import wilson
 
+# USD per million (input, output) tokens: Groq's listed price for gpt-oss-120b. Override: python -m triage.evaluate --price 0.075,0.30
+PRICE = (0.15, 0.60)
 RES = Path(__file__).resolve().parents[2] / "results"
 
 
@@ -78,15 +80,16 @@ def hybrid_table(run, probas, classes, te):
             continue
         P = probas[name]
         picks = {r["i"]: r["pick"] for r in stage}
-        cost = {r["i"]: r["pt"] + r["ct"] for r in stage}
+        cost = {r["i"]: (r["pt"], r["ct"]) for r in stage}
         for t in THRESHOLDS:
-            correct = llm_calls = tokens = 0
+            correct = llm_calls = tokens = tin = tout = 0
             for i in sample:
                 if P[i].max() >= t:
                     correct += int(P[i].argmax() == gold[i])
                 elif i in picks:
                     llm_calls += 1
-                    tokens += cost[i]
+                    tokens += sum(cost[i])
+                    tin, tout = tin + cost[i][0], tout + cost[i][1]
                     correct += int(picks[i] == classes[gold[i]])
                 else:  # confidence between t and 0.9 but not run: only happens for t > 0.9, not evaluated
                     correct += int(P[i].argmax() == gold[i])
@@ -100,6 +103,7 @@ def hybrid_table(run, probas, classes, te):
                     "ci": [lo, hi],
                     "llm_calls_per_1000": 1000 * llm_calls / n,
                     "tokens_per_1000": 1000 * tokens / n,
+                    "usd_per_1000": 1000 * (tin * PRICE[0] + tout * PRICE[1]) / 1e6 / n,
                 }
             )
     return rows
@@ -168,6 +172,9 @@ def paired_table(run, probas, classes, te, prefix="fallback_"):
 
 
 def main() -> int:
+    global PRICE
+    if "--price" in sys.argv:
+        PRICE = tuple(float(x) for x in sys.argv[sys.argv.index("--price") + 1].split(","))
     _, _, te = load()
     probas, classes = load_probas()
     res = {"no_llm": no_llm_table(probas, classes, te)}
@@ -183,13 +190,13 @@ def main() -> int:
         print(f"\nClassifier + LLM fallback (LLM: {run['provider']} {run['model']}; sample {len(run['sample'])}):")
         for r in res["hybrid"]:
             print(
-                f"  {r['model']:10s} t={r['threshold']:.1f}: accuracy {r['accuracy']:.3f} ({r['ci'][0]:.3f}-{r['ci'][1]:.3f}), LLM calls per 1000 messages {r['llm_calls_per_1000']:.0f}, tokens per 1000 {r['tokens_per_1000']:.0f}"
+                f"  {r['model']:10s} t={r['threshold']:.1f}: accuracy {r['accuracy']:.3f} ({r['ci'][0]:.3f}-{r['ci'][1]:.3f}), LLM calls per 1000 messages {r['llm_calls_per_1000']:.0f}, tokens per 1000 {r['tokens_per_1000']:.0f}, about ${r['usd_per_1000']:.3f} per 1000 messages"
             )
         lo_ = run["stages"]["llm_only"]
         k = sum(r["pick"] == te.category[r["i"]] for r in lo_)
         lo, hi = wilson(k, len(lo_))
         print(
-            f"\nLLM alone, all 77 intents in the prompt: {k}/{len(lo_)} = {k / len(lo_):.3f} ({lo:.3f}-{hi:.3f}); tokens per 1000: {1000 * sum(r['pt'] + r['ct'] for r in lo_) / len(lo_):.0f}"
+            f"\nLLM alone, all 77 intents in the prompt: {k}/{len(lo_)} = {k / len(lo_):.3f} ({lo:.3f}-{hi:.3f}); tokens per 1000: {1000 * sum(r['pt'] + r['ct'] for r in lo_) / len(lo_):.0f}, about ${1000 * sum(r['pt'] * PRICE[0] + r['ct'] * PRICE[1] for r in lo_) / 1e6 / len(lo_):.2f} per 1000 messages"
         )
         res["llm_only"] = {"correct": k, "n": len(lo_), "ci": [lo, hi]}
         res["paired"] = paired_table(run, probas, classes, te)
@@ -210,15 +217,16 @@ def main() -> int:
                     + (f" (zero-shot LLM {zs['llm_acc']:.3f})" if zs else "")
                     + f"; classifier alone right {r['only_classifier']}, LLM alone right {r['only_llm']} (sign test p={r['p']:.4f})"
                 )
-            rows = knn["stages"]["knn_only"]
+            rows = knn["stages"].get("knn_only", [])
             n = len(rows)
-            llm_ok = sum(r["pick"] == classes[gold_idx(te, r["i"], classes)] for r in rows)
-            knn_ok = sum(r["knn_top1"] == classes[gold_idx(te, r["i"], classes)] for r in rows)
-            lo = wilson(llm_ok, n)
-            res["knn_only"] = {"llm_correct": llm_ok, "knn_top1_correct": knn_ok, "n": n, "ci": lo}
-            print(
-                f"  LLM + retrieved examples, no classifier: {llm_ok}/{n} = {llm_ok / n:.3f} ({lo[0]:.3f}-{lo[1]:.3f}); nearest-neighbour top-1 alone: {knn_ok}/{n} = {knn_ok / n:.3f}"
-            )
+            if n:
+                llm_ok = sum(r["pick"] == classes[gold_idx(te, r["i"], classes)] for r in rows)
+                knn_ok = sum(r["knn_top1"] == classes[gold_idx(te, r["i"], classes)] for r in rows)
+                lo = wilson(llm_ok, n)
+                res["knn_only"] = {"llm_correct": llm_ok, "knn_top1_correct": knn_ok, "n": n, "ci": lo}
+                print(
+                    f"  LLM + retrieved examples, no classifier: {llm_ok}/{n} = {llm_ok / n:.3f} ({lo[0]:.3f}-{lo[1]:.3f}); nearest-neighbour top-1 alone: {knn_ok}/{n} = {knn_ok / n:.3f}"
+                )
         cmp = agent_compare(run["model"])
         if cmp:
             res["agent_context"] = cmp

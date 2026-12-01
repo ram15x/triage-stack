@@ -65,3 +65,22 @@ def test_agent_can_take_context_from_a_retrieval_function():
 
     res = build_agent(Classifier.trained(), fake_llm(), Tools(kb), retrieve=retrieve).invoke({"message": "How long until my card arrives?"})
     assert seen and [p["id"] for p in res["context"]] == ["cards-delivery#1"] and res["cited"] == ["cards-delivery#1"]
+
+
+def test_ensemble_classifier_averages_and_reorders_classes():
+    import numpy as np
+
+    from triage.classifier import Classifier, EnsembleClassifier
+
+    base = Classifier.trained()
+    c0, c1 = base.classes[0], base.classes[1]
+    rev = list(reversed(base.classes))  # neural model lists classes in another order
+    onehot = np.zeros(len(rev))
+    onehot[rev.index(c1)] = 1.0
+    ens = EnsembleClassifier(base, lambda text: onehot, rev)
+    top = ens.predict("anything at all", 3)
+    p = base.model.predict_proba(["anything at all"])[0]
+    assert abs(sum(v for _, v in ens.predict("anything at all", len(base.classes))) - 1.0) < 1e-6
+    expected = (p[1] + 1.0) / 2
+    assert any(name == c1 and abs(v - expected) < 1e-6 for name, v in ens.predict("anything at all", len(base.classes)))
+    assert top[0][1] >= top[1][1] >= top[2][1] and c0 in base.classes

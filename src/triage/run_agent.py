@@ -30,6 +30,7 @@ def main() -> int:
     ap.add_argument("--model", default=None)
     ap.add_argument("--context", choices=("docs", "dense"), default="docs")
     ap.add_argument("--k", type=int, default=4, help="paragraphs given to the LLM in dense mode")
+    ap.add_argument("--classifier", choices=("baseline", "ensemble"), default="baseline")
     ap.add_argument("--fake", action="store_true")
     a = ap.parse_args()
     load_env(ROOT / ".env")
@@ -52,10 +53,14 @@ def main() -> int:
 
             embedder = Embedder()
     kb, clf = KnowledgeBase(embedder=embedder), Classifier.trained()
+    if a.classifier == "ensemble":
+        from .classifier import EnsembleClassifier
+
+        clf = EnsembleClassifier.from_dir(base=clf)
     retrieve = (lambda msg, docs: kb.search(msg, a.k, docs=docs, mode="dense")) if embedder else None
     qa = json.loads((ROOT / "kb" / "qa.json").read_text(encoding="utf-8"))
     oos = [x.strip() for x in (ROOT / "data" / "oos.txt").read_text(encoding="utf-8").splitlines() if x.strip()]
-    out: dict = {"model": llm.model, "context": a.context, "k": a.k if embedder else None, "stages": {}}
+    out: dict = {"model": llm.model, "context": a.context, "classifier": a.classifier, "k": a.k if embedder else None, "stages": {}}
     t0 = time.time()
     for stage, items in (("agent_qa", [x["q"] for x in qa]), ("agent_oos", oos)):
         rows = []
@@ -80,7 +85,7 @@ def main() -> int:
                 print(f"[{stage}] {n}/{len(items)} ({time.time() - t0:.0f}s)", flush=True)
         out["stages"][stage] = rows
     tag = "fake" if a.fake else llm.model.replace("/", "_")
-    path = RES / f"agent_{a.context}_{tag}.json"
+    path = RES / f"agent_{a.context}_{tag}{'_ens' if a.classifier == 'ensemble' else ''}.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"Saved {path} ({time.time() - t0:.0f}s)")
     return 0

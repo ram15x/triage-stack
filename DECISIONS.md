@@ -20,6 +20,8 @@
 
 **Free tier only; no key in the repo.** The LLM cache is local and git-ignored.
 
+**Test few-shot before dismissing the LLM.** The zero-shot LLM was 10 to 15 points behind. Adding retrieved example messages closed most of that, which tells me the gap was missing context, not weak reasoning. It still does not beat the classifier, so the cheap path stays the default.
+
 ## Mistakes worth keeping
 
 - My first "key fact" scorer used a plain substring match and undercounted correct answers (23/40 instead of 37). Non-breaking spaces, "1 %" vs "1 percent" and "$10,000" vs "10,000 USD" fooled it. I read 14 misses by hand, found all correct, then normalised the text and re-scored from the saved answers.

@@ -85,20 +85,43 @@ def make_handler(agent, kb, make_agent=None):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8780)
-    ap.add_argument("--fake", action="store_true")
+    ap.add_argument("--fake", action="store_true", help="stub LLM: always picks the first candidate and cites the first paragraph")
+    ap.add_argument("--model", default=None, help="LLM model id (default: the best chat model your key can use)")
+    ap.add_argument(
+        "--classifier", choices=("baseline", "ensemble"), default="baseline", help="ensemble needs torch and results/finetuned_model"
+    )
+    ap.add_argument(
+        "--retrieval", choices=("docs", "dense"), default="docs", help="dense gives the LLM the 4 closest paragraphs (downloads MiniLM)"
+    )
     a = ap.parse_args()
     load_env(".env")
-    kb, clf = KnowledgeBase(), Classifier.trained()
+    embedder = None
+    if a.retrieval == "dense":
+        from .dense import Embedder
+
+        embedder = Embedder()
+    kb = KnowledgeBase(embedder=embedder)
+    clf = Classifier.trained()
+    if a.classifier == "ensemble":
+        from .classifier import EnsembleClassifier
+
+        clf = EnsembleClassifier.from_dir(base=clf)
     if a.fake:
         from .run_llm import fake_llm
 
         llm = fake_llm()
     else:
-        llm = LLM("groq")
+        from .run_llm import preflight
+
+        llm = LLM("groq", a.model, cache_dir=Path(__file__).resolve().parents[2] / "results" / "llm_cache")
+        if not a.model:
+            llm.use_available_model()
+        print(f"LLM: {llm.provider} / {llm.model}; request settings:", preflight(llm), flush=True)
     tools = Tools(kb)
+    retrieve = (lambda msg, docs: kb.search(msg, 4, docs=docs, mode="dense")) if embedder else None
 
     def make_agent(t: float):
-        return build_agent(clf, llm, tools, threshold=t)
+        return build_agent(clf, llm, tools, threshold=t, retrieve=retrieve)
 
     srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(make_agent(0.7), kb, make_agent))
     print(f"triage API on http://127.0.0.1:{a.port}  (open it in a browser; POST /triage for tools)")

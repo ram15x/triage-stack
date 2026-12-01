@@ -26,12 +26,29 @@ The LLM tests used two models on Groq's free tier, `openai/gpt-oss-20b` and `ope
 | Messages the TF-IDF model was unsure about (confidence < 0.9, n=237): classifier vs LLM choosing among its top 5 | classifier 78.9% vs LLM 67.1% / 68.4%. Classifier alone right 43 times, LLM alone right 15 (p = 0.0003); with 120b, 41 vs 16 (p = 0.0013) |
 | Same, ensemble (n=163) | classifier 79.8% vs LLM 63.8% / 63.8%; 35 vs 9 (p = 0.0001) / 33 vs 7 (p < 0.0001) |
 | Same, fine-tuned (n=72) | classifier 55.6% vs LLM 50.0% / 54.2%; 13 vs 9 / 10 vs 9 (p = 0.52 / 1.0, too few to tell) |
+| Few-shot: same uncertain messages, but the LLM sees the 2 most similar training messages for each candidate intent (TF-IDF model, n=237) | classifier 78.9% vs LLM 83.1% (zero-shot was 68.4%). Classifier alone right 12, LLM alone right 22 (p = 0.12, not significant) |
+| Same few-shot test, ensemble (n=163) | classifier 79.8% vs LLM 78.5% (zero-shot was 63.8%). 10 vs 8 (p = 0.81, a tie) |
 | Agent on 40 policy questions | 20b: 37 answered, 3 escalated; 37/40 cited the right paragraph and contained the key fact. 120b: 29 answered, 11 escalated (see note below) |
 | Agent on 61 out-of-scope messages | 0 wrongly answered |
 
 **Note on 120b.** It wrote correct answers, but 10 of its 11 escalations were refused by my citation check because it wrote `【id】` brackets or non-breaking hyphens instead of `[id]`. I made the parser tolerant afterwards (`find_cites`, with a test). Re-reading the saved answers, 9 of those 10 cite the right paragraph and 1 cites the wrong one (correctly refused). The 29/40 above is the number the original check produced; I have not re-run the agent with the new parser.
 
-The starting hypothesis ("the LLM handles the hard tail") is **not supported** here. See [EVIDENCE.md](EVIDENCE.md) for how each number was produced and what it does not show.
+**What few-shot changed.** Showing the LLM real example messages for each candidate intent lifted it by about 15 points (68% to 83% and 64% to 79% on the same messages). That closes the gap to the classifier but does not beat it: the difference is not significant for either classifier. Against the stronger ensemble it is a tie. The TF-IDF comparison flatters the LLM a little, because the examples are picked by TF-IDF similarity too. The no-classifier few-shot test (`knn_only`) has not been run yet.
+
+The starting hypothesis ("the LLM handles the hard tail") is **not supported** here: the classifiers win or tie in every comparison I ran. See [EVIDENCE.md](EVIDENCE.md) for how each number was produced and what it does not show.
+
+## What it costs
+
+At Groq's listed price for `gpt-oss-120b` ($0.15 per million input tokens, $0.60 per million output; the free tier is what I used, so I paid nothing), measured from the tokens in the runs:
+
+| Routing | Accuracy (sample of 600) | LLM calls per 1000 messages | About per 1000 messages |
+|---|---|---|---|
+| Ensemble alone | 93.5% | 0 | $0 |
+| Ensemble, LLM when confidence < 0.7 | 92.0% | 132 | $0.007 |
+| Ensemble, LLM when confidence < 0.9 | 89.2% | 272 | $0.014 |
+| LLM alone (all 77 intents in the prompt, 200 messages) | 85.0% | 1000 | $0.10 |
+
+The cheapest option here is also the most accurate one. Prices change; override them with `python -m triage.evaluate --price 0.075,0.30`.
 
 ## Retrieval: embeddings beat keywords
 
@@ -80,6 +97,7 @@ flowchart LR
 
 ```powershell
 python -m triage.api --fake      # no API key needed; drop --fake to use the real LLM
+python -m triage.api --classifier ensemble --retrieval dense   # best classifier and embedding search (needs torch)
 ```
 
 Open http://127.0.0.1:8780. Type a message and the page shows the classifier's top intents, whether the LLM was asked, which policy paragraphs it was given and cited, and the outcome. A slider changes the confidence threshold per request. With `--fake` the "LLM" is a stub that always picks the first candidate and cites the first paragraph, so use it to see the flow, not the quality.
