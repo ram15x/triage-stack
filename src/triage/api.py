@@ -19,6 +19,7 @@ from pathlib import Path
 
 from .agent import Tools, build_agent
 from .classifier import Classifier
+from .conformal import certified
 from .kb import KnowledgeBase
 from .llm import LLM, load_env
 
@@ -161,6 +162,7 @@ def main() -> int:
         "llm": None if llm is None else ("stub" if a.fake else llm.model),
         "classifier": a.classifier,
         "retrieval": "embeddings" if embedder else "keywords",
+        "certified": certified(a.classifier),
     }
     srv = ThreadingHTTPServer((a.host, a.port), make_handler(make_agent(0.7), kb, make_agent, info, a.rate_limit))
     print(f"triage API on http://{a.host}:{a.port}  (open it in a browser; POST /triage for tools)")

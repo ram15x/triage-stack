@@ -28,3 +28,9 @@
 - The first LLM run used `allam-2-7b`, an Arabic model, because my fallback picked the first model alphabetically. The results were poor and are kept in `results/llm_run_allam-2-7b.json` as a negative result. The model chooser now refuses to guess.
 - Groq's Cloudflare blocked Python's default User-Agent (error 1010), and reasoning models returned empty text with small token limits. Both are handled in `llm.py` and covered by tests.
 - The 120b model's correct answers were escalated because of citation formatting (`【id】`, non-breaking hyphens). The guardrail did its job as written, but the parser was too literal. I fixed it after seeing the results, so the README reports both the original and the re-read numbers.
+
+## Choosing the threshold with a guarantee (Dec 2026)
+
+**Decision:** pick the routing threshold by fixed-sequence testing with an exact binomial bound, not by eye.
+**First check was wrong in two ways, and I fixed the check, not the method.** It counted only trials where a threshold was found, which favours lucky calibration samples, and it compared a noisy 1,500-message error to the target as if it were the true rate. The result looked like a broken promise (14.5% against 10% allowed). I added a known-truth test (the true error curve is a formula), which passes, and reported both the raw and the "clearly above" counts. Result: the method holds where the truth is known; on real data the promise is close to its limit because of finite-sample noise.
+**What it did not do:** improve accuracy. The old 0.7 default was already a good threshold; the change is that the claim is now certifiable.

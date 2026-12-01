@@ -1,0 +1,151 @@
+{
+ "delta": 0.1,
+ "trials": 300,
+ "n_test": 3080,
+ "models": {
+  "baseline": [
+   {
+    "alpha": 0.01,
+    "delta": 0.1,
+    "trials": 300,
+    "promised": 4,
+    "above_target": 2,
+    "clearly_above_target": 0,
+    "mean_error": 0.01040019053189868,
+    "worst_error": 0.01116751269035533,
+    "mean_coverage": 0.2560064935064935,
+    "mean_threshold": 0.9650000000000001
+   },
+   {
+    "alpha": 0.02,
+    "delta": 0.1,
+    "trials": 300,
+    "promised": 221,
+    "above_target": 34,
+    "clearly_above_target": 3,
+    "mean_error": 0.014989513741122146,
+    "worst_error": 0.03282626100880705,
+    "mean_coverage": 0.7367015337603572,
+    "mean_threshold": 0.801131221719457
+   },
+   {
+    "alpha": 0.05,
+    "delta": 0.1,
+    "trials": 300,
+    "promised": 300,
+    "above_target": 38,
+    "clearly_above_target": 2,
+    "mean_error": 0.041551731578227495,
+    "worst_error": 0.06429070580013976,
+    "mean_coverage": 0.8911818181818183,
+    "mean_threshold": 0.5058833333333332
+   },
+   {
+    "alpha": 0.1,
+    "delta": 0.1,
+    "trials": 300,
+    "promised": 300,
+    "above_target": 14,
+    "clearly_above_target": 0,
+    "mean_error": 0.08856568342615168,
+    "worst_error": 0.10656270305393112,
+    "mean_coverage": 0.9946796536796537,
+    "mean_threshold": 0.14358333333333334
+   }
+  ],
+  "ensemble": [
+   {
+    "alpha": 0.01,
+    "delta": 0.1,
+    "trials": 300,
+    "promised": 0,
+    "above_target": 0,
+    "clearly_above_target": 0,
+    "mean_error": null,
+    "worst_error": null,
+    "mean_coverage": null,
+    "mean_threshold": null
+   },
+   {
+    "alpha": 0.02,
+    "delta": 0.1,
+    "trials": 300,
+    "promised": 0,
+    "above_target": 0,
+    "clearly_above_target": 0,
+    "mean_error": null,
+    "worst_error": null,
+    "mean_coverage": null,
+    "mean_threshold": null
+   },
+   {
+    "alpha": 0.05,
+    "delta": 0.1,
+    "trials": 300,
+    "promised": 152,
+    "above_target": 19,
+    "clearly_above_target": 1,
+    "mean_error": 0.04183340450986267,
+    "worst_error": 0.0659121171770972,
+    "mean_coverage": 0.9479494190020505,
+    "mean_threshold": 0.48322368421052625
+   },
+   {
+    "alpha": 0.1,
+    "delta": 0.1,
+    "trials": 300,
+    "promised": 300,
+    "above_target": 0,
+    "clearly_above_target": 0,
+    "mean_error": 0.06887662337662337,
+    "worst_error": 0.08051948051948052,
+    "mean_coverage": 1.0,
+    "mean_threshold": 0.09999999999999999
+   }
+  ]
+ },
+ "final": {
+  "baseline": {
+   "0.01": null,
+   "0.02": {
+    "threshold": 0.785,
+    "coverage": 0.7542207792207792,
+    "errors": 36,
+    "n": 2323,
+    "upper": 0.019324539898856085
+   },
+   "0.05": {
+    "threshold": 0.485,
+    "coverage": 0.9,
+    "errors": 123,
+    "n": 2772,
+    "upper": 0.04981166325551543
+   },
+   "0.10": {
+    "threshold": 0.1,
+    "coverage": 0.9993506493506493,
+    "errors": 282,
+    "n": 3078,
+    "upper": 0.09863923932204695
+   }
+  },
+  "ensemble": {
+   "0.01": null,
+   "0.02": null,
+   "0.05": {
+    "threshold": 0.465,
+    "coverage": 0.9542207792207792,
+    "errors": 130,
+    "n": 2939,
+    "upper": 0.04949581605268938
+   },
+   "0.10": {
+    "threshold": 0.1,
+    "coverage": 1.0,
+    "errors": 213,
+    "n": 3080,
+    "upper": 0.07538402219023747
+   }
+  }
+ }
+}

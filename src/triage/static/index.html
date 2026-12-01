@@ -72,6 +72,10 @@
   input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.25); }
   input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--cyan); box-shadow: 0 0 14px var(--cyan); }
   .note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .certs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 4px; }
+  .certs:empty { display: none; }
+  .cert { border: 1px solid rgba(31, 242, 176, .5); background: rgba(31, 242, 176, .07); color: var(--mint); border-radius: 99px; padding: 5px 12px; font: 12px var(--mono); cursor: pointer; transition: all .2s; }
+  .cert:hover { box-shadow: 0 0 16px rgba(31, 242, 176, .4); transform: translateY(-1px); }
 
   .examples { display: grid; gap: 8px; margin-top: 22px; }
   .ex { position: relative; overflow: hidden; text-align: left; border: 1px solid var(--line); background: rgba(10, 16, 36, .7); color: var(--text); border-radius: 10px; padding: 10px 14px; font: 15px var(--display); cursor: pointer;
@@ -180,6 +184,7 @@
       <div class="slider">
         <label for="thr"><span id="thr-label">Classifier must be this confident to act alone</span><output id="thrv">0.70</output></label>
         <input type="range" id="thr" min="0.3" max="0.95" step="0.05" value="0.7">
+        <div class="certs" id="certs"></div>
         <p class="note" id="slider-note">Raise it and more messages go to the LLM. On the test data that cost accuracy, not helped it.</p>
       </div>
       <div class="examples" id="examples"></div>
@@ -234,6 +239,7 @@ fetch("/config").then((r) => r.json()).then((c) => {
   cfg = c || {};
   const llm = cfg.llm ? `<span class="pill on">LLM <b>${esc(cfg.llm)}</b></span>` : `<span class="pill off">LLM <b>off in this demo</b></span>`;
   $("pills").innerHTML = llm + `<span class="pill">classifier <b>${cfg.classifier === "ensemble" ? "TF-IDF + DistilBERT" : "TF-IDF + logistic regression"}</b></span><span class="pill">policy search <b>${esc(cfg.retrieval || "keywords")}</b></span>`;
+  $("certs").innerHTML = (cfg.certified || []).map((c) => `<button class="cert" data-t="${c.threshold}" title="Calibrated on 3,080 test messages: with ${Math.round((1 - c.delta) * 100)}% confidence, at most ${Math.round(c.alpha * 100)}% of the messages handled automatically are wrong, on data like the test set">at most ${Math.round(c.alpha * 100)}% wrong → ${c.threshold.toFixed(2)}</button>`).join("");
   if (!cfg.llm) {
     $("thr-label").textContent = "Classifier must be this confident to answer";
     $("slider-note").textContent = "Below this, a person gets the message. With an LLM switched on it would be asked first, which did not improve accuracy in the tests.";
@@ -245,6 +251,7 @@ $("examples").addEventListener("click", (e) => { const b = e.target.closest(".ex
 $("surprise").addEventListener("click", () => { $("msg").value = EXAMPLES[Math.floor(Math.random() * EXAMPLES.length)][0]; run(); });
 const setThr = () => { const v = +$("thr").value; $("thrv").textContent = v.toFixed(2); $("thr").style.setProperty("--p", ((v - 0.3) / 0.65) * 100 + "%"); };
 $("thr").addEventListener("input", setThr); setThr();
+$("certs").addEventListener("click", (e) => { const b = e.target.closest(".cert"); if (b) { $("thr").value = b.dataset.t; setThr(); } });
 $("go").addEventListener("click", (e) => { ripple(e); run(); });
 addEventListener("keydown", (e) => {
   if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run();

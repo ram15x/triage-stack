@@ -66,6 +66,27 @@ Embeddings alone won. Fusing with keywords made it worse, and the classifier's i
 
 The agent as first released did not use search at all: it gave the LLM every paragraph of the likely documents (about 12 paragraphs per question). `triage.run_agent --context dense` gives it the 4 closest paragraphs instead.
 
+## A promise instead of a threshold
+
+Until now the confidence threshold was picked by eye. `python -m triage.conformal` picks it with a statistical guarantee: the lowest threshold at which, with 90% confidence, at most a chosen share of the messages the classifier handles alone are wrong. It tests thresholds from strictest to loosest and stops at the first one that fails (fixed-sequence testing, as in Learn-then-Test), using an exact binomial bound, so checking many thresholds costs nothing extra. It runs on the saved test probabilities, so it needs no model and no API key.
+
+To check the promise, I calibrated on a random half of the 3,080 test messages and measured on the other half, 300 times:
+
+| Target (wrong among handled) | Model | Promise could be made | Messages handled | Wrong among handled | Realized error above target |
+|---|---|---|---|---|---|
+| 2% | TF-IDF baseline | 221 of 300 | 73.7% | 1.50% | 11.3% of trials |
+| 5% | TF-IDF baseline | 300 of 300 | 89.1% | 4.16% | 12.7% of trials |
+| 5% | Ensemble | 152 of 300 | 94.8% | 4.18% | 6.3% of trials |
+| 1% | either | almost never | | | |
+
+What this does and does not show:
+
+- **It does not make the system more accurate.** My hand-picked 0.7 already handled 80.4% of messages at 2.26% wrong. What is new is that "at most 5% wrong" is now a claim with a test behind it, where before it was a number I liked.
+- **The realized error lands above the target in about 11-13% of trials at 2% and 5%.** The promise is about the true error rate, and the held-out half is only about 1,500 messages, so its own error wobbles by about half a point. Counting only trials clearly above the target (more than two standard errors), it is 1% or less. The method itself is checked where the true rate is known exactly: `tests/test_conformal.py` draws from a model with a known error curve and requires the promise to fail no more than 10% of the time.
+- **Some promises cannot be made.** With 1,540 calibration messages, 1% is out of reach for both models, and 2% for the ensemble. Asking for a promise the data cannot support returns nothing, which is the right answer.
+- **The guarantee covers data like the test set.** Real customers who write differently, or messages outside the 77 intents (the out-of-scope case), are not covered. It is also an average over messages: one intent can be much worse than the rest.
+- The thresholds shown in the demo come from calibrating on all 3,080 messages and are rounded up to the slider's 0.05 steps, which only makes them stricter.
+
 ## What is in the stack
 
 | Piece | Where | What it does |
