@@ -84,3 +84,17 @@ def test_ensemble_classifier_averages_and_reorders_classes():
     expected = (p[1] + 1.0) / 2
     assert any(name == c1 and abs(v - expected) < 1e-6 for name, v in ens.predict("anything at all", len(base.classes)))
     assert top[0][1] >= top[1][1] >= top[2][1] and c0 in base.classes
+
+
+def test_agent_without_llm_quotes_policy_and_sends_unsure_messages_to_a_human():
+    from triage.agent import Tools, build_agent
+    from triage.classifier import Classifier
+    from triage.kb import KnowledgeBase
+
+    kb = KnowledgeBase()
+    agent = build_agent(Classifier.trained(), None, Tools(kb), threshold=0.5)
+    sure = agent.invoke({"message": "How long does it take for my new card to be delivered?"})
+    assert sure["outcome"] == "answered" and sure["llm_calls"] == 0 and sure["cited"] and sure["answer"].endswith("]")
+    assert set(sure["cited"]) <= {p["id"] for p in sure["context"]}
+    unsure = build_agent(Classifier.trained(), None, Tools(kb), threshold=0.99).invoke({"message": "hmm the thing from before"})
+    assert unsure["outcome"] == "escalated" and unsure["reason"] == "classifier unsure"

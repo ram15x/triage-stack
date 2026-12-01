@@ -51,18 +51,24 @@ class Tools:
     kb: KnowledgeBase
     tickets: list[dict] = field(default_factory=list)
     review_queue: list[dict] = field(default_factory=list)
+    n_tickets: int = 0
+    n_reviews: int = 0
 
     def lookup_policy(self, docs: list[str]) -> list[dict]:
         return [p for pid, p in self.kb.paras.items() if pid.split("#")[0] in docs]
 
     def create_ticket(self, message: str, intent: str, note: str = "") -> dict:
-        t = {"id": f"T-{len(self.tickets) + 1:04d}", "message": message, "intent": intent, "note": note}
+        self.n_tickets += 1
+        t = {"id": f"T-{self.n_tickets:04d}", "message": message, "intent": intent, "note": note}
         self.tickets.append(t)
+        del self.tickets[:-500]  # a long-running public server should not grow without bound
         return t
 
     def request_review(self, message: str, reason: str, draft: str = "") -> dict:
-        r = {"id": f"R-{len(self.review_queue) + 1:04d}", "message": message, "reason": reason, "draft": draft}
+        self.n_reviews += 1
+        r = {"id": f"R-{self.n_reviews:04d}", "message": message, "reason": reason, "draft": draft}
         self.review_queue.append(r)
+        del self.review_queue[:-500]
         return r
 
 
@@ -80,12 +86,18 @@ class State(TypedDict, total=False):
     llm_calls: int
 
 
-def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7, n_docs: int = 3, retrieve: Any = None):
+def build_agent(clf: Classifier, llm: Any | None, tools: Tools, threshold: float = 0.7, n_docs: int = 3, retrieve: Any = None):
     def classify(s: State) -> State:
         return {"candidates": clf.predict(s["message"], 5), "llm_calls": 0}
 
     def route_after_classify(s: State) -> str:
-        return "accept" if s["candidates"][0][1] >= threshold else "ask_llm"
+        if s["candidates"][0][1] >= threshold:
+            return "accept"
+        return "ask_llm" if llm is not None else "unsure"
+
+    def unsure(s: State) -> State:  # no LLM available (public demo): a person decides
+        tools.request_review(s["message"], "classifier unsure", "")
+        return {"outcome": "escalated", "reason": "classifier unsure", "intent_source": "classifier"}
 
     def accept(s: State) -> State:
         return {"intent": s["candidates"][0][0], "intent_source": "classifier"}
@@ -114,7 +126,17 @@ def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7,
         for c, _ in s["candidates"][:n_docs]:
             docs += INTENT_DOCS.get(c, [])
         docs = sorted(set(INTENT_DOCS.get(s["intent"], []) + docs))
-        ctx = retrieve(s["message"], docs) if retrieve else tools.lookup_policy(docs)
+        if llm is None:  # no LLM: search only the documents of the chosen intent, so the quoted paragraph is on topic
+            ctx = (
+                retrieve(s["message"], INTENT_DOCS.get(s["intent"], docs))
+                if retrieve
+                else tools.kb.search(s["message"], 3, docs=INTENT_DOCS.get(s["intent"], docs))
+            )
+        else:
+            ctx = retrieve(s["message"], docs) if retrieve else tools.lookup_policy(docs)
+        if llm is None:  # extractive answer: quote the closest policy paragraph instead of having an LLM write one
+            top = ctx[:1]
+            return {"context": ctx, "answer": " ".join(f"{p['text']} [{p['id']}]" for p in top), "llm_calls": 0}
         text = "\n".join(f"[{p['id']}] {p['text']}" for p in ctx)
         r = llm.chat(
             [{"role": "system", "content": ANSWER_SYSTEM}, {"role": "user", "content": f"Paragraphs:\n{text}\n\nCustomer: {s['message']}"}],
@@ -155,6 +177,7 @@ def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7,
         ("classify", classify),
         ("accept", accept),
         ("ask_llm", ask_llm),
+        ("unsure", unsure),
         ("answer", answer),
         ("done", done),
         ("ticket", ticket),
@@ -162,10 +185,10 @@ def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7,
     ):
         g.add_node(name, fn)
     g.add_edge(START, "classify")
-    g.add_conditional_edges("classify", route_after_classify, {"accept": "accept", "ask_llm": "ask_llm"})
+    g.add_conditional_edges("classify", route_after_classify, {"accept": "accept", "ask_llm": "ask_llm", "unsure": "unsure"})
     g.add_conditional_edges("accept", route_after_intent, {"answer": "answer", "ticket": "ticket", "escalate": "escalate"})
     g.add_conditional_edges("ask_llm", route_after_intent, {"answer": "answer", "ticket": "ticket", "escalate": "escalate"})
     g.add_conditional_edges("answer", validate, {"done": "done", "escalate": "escalate"})
-    for n in ("done", "ticket", "escalate"):
+    for n in ("done", "ticket", "escalate", "unsure"):
         g.add_edge(n, END)
     return g.compile()

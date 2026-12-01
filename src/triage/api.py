@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -24,9 +25,26 @@ from .llm import LLM, load_env
 PAGE = Path(__file__).parent / "static" / "index.html"
 
 
-def make_handler(agent, kb, make_agent=None):
-    """`make_agent(threshold)` lets a request choose its own confidence threshold; without it the fixed `agent` is used."""
+MAX_MESSAGE = 500
+
+
+def make_handler(agent, kb, make_agent=None, info=None, limit_per_min=0):
+    """`make_agent(threshold)` lets a request choose its own confidence threshold; without it the fixed `agent` is used.
+    `info` is shown at GET /config (the page uses it to say what is switched on). `limit_per_min` caps requests per client."""
     agents: dict[float, object] = {}
+    hits: dict[str, list[float]] = {}
+
+    def limited(client: str) -> bool:
+        if not limit_per_min:
+            return False
+        now = time.time()
+        recent = [t for t in hits.get(client, []) if now - t < 60]
+        recent.append(now)
+        hits[client] = recent
+        if len(hits) > 5000:  # forget idle clients
+            for k in [k for k, v in hits.items() if now - v[-1] > 60]:
+                del hits[k]
+        return len(recent) > limit_per_min
 
     class H(BaseHTTPRequestHandler):
         def _send(self, code: int, body: dict) -> None:
@@ -40,6 +58,8 @@ def make_handler(agent, kb, make_agent=None):
         def do_GET(self):
             if self.path == "/health":
                 return self._send(200, {"ok": True})
+            if self.path == "/config":
+                return self._send(200, info or {})
             if self.path.split("?")[0] in ("/", "/index.html") and PAGE.exists():
                 data = PAGE.read_bytes()
                 self.send_response(200)
@@ -67,6 +87,11 @@ def make_handler(agent, kb, make_agent=None):
                 return self._send(400, {"error": 'send JSON like {"message": "..."}'})
             if not msg:
                 return self._send(400, {"error": "message is empty"})
+            if len(msg) > MAX_MESSAGE:
+                return self._send(400, {"error": f"message is longer than {MAX_MESSAGE} characters"})
+            client = (self.headers.get("X-Forwarded-For") or self.client_address[0]).split(",")[0].strip()
+            if limited(client):
+                return self._send(429, {"error": f"too many requests: at most {limit_per_min} per minute"})
             run = agent
             if threshold is not None and make_agent is not None:
                 run = agents.setdefault(threshold, make_agent(threshold))
@@ -85,6 +110,13 @@ def make_handler(agent, kb, make_agent=None):
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8780)
+    ap.add_argument("--host", default="127.0.0.1", help="use 0.0.0.0 inside a container")
+    ap.add_argument(
+        "--no-llm",
+        action="store_true",
+        help="public-demo mode: the classifier decides and the answer quotes a policy paragraph; unsure messages go to a human",
+    )
+    ap.add_argument("--rate-limit", type=int, default=0, help="max requests per client per minute (0 = unlimited)")
     ap.add_argument("--fake", action="store_true", help="stub LLM: always picks the first candidate and cites the first paragraph")
     ap.add_argument("--model", default=None, help="LLM model id (default: the best chat model your key can use)")
     ap.add_argument(
@@ -106,7 +138,9 @@ def main() -> int:
         from .classifier import EnsembleClassifier
 
         clf = EnsembleClassifier.from_dir(base=clf)
-    if a.fake:
+    if a.no_llm:
+        llm = None
+    elif a.fake:
         from .run_llm import fake_llm
 
         llm = fake_llm()
@@ -123,8 +157,13 @@ def main() -> int:
     def make_agent(t: float):
         return build_agent(clf, llm, tools, threshold=t, retrieve=retrieve)
 
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), make_handler(make_agent(0.7), kb, make_agent))
-    print(f"triage API on http://127.0.0.1:{a.port}  (open it in a browser; POST /triage for tools)")
+    info = {
+        "llm": None if llm is None else ("stub" if a.fake else llm.model),
+        "classifier": a.classifier,
+        "retrieval": "embeddings" if embedder else "keywords",
+    }
+    srv = ThreadingHTTPServer((a.host, a.port), make_handler(make_agent(0.7), kb, make_agent, info, a.rate_limit))
+    print(f"triage API on http://{a.host}:{a.port}  (open it in a browser; POST /triage for tools)")
     srv.serve_forever()
     return 0
 

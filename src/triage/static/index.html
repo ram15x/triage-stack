@@ -3,166 +3,375 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Triage desk</title>
+<title>Triage Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #e9edf1; --panel: #f8fafb; --ink: #13223a; --muted: #5b6b80; --line: #cdd5de;
-    --answer: #0f766e; --answer-bg: #d9f0ec; --ticket: #a15c07; --ticket-bg: #f8e8c9; --human: #a32b2b; --human-bg: #f6dcdc;
-    --font: Bahnschrift, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
-    --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+    --void: #060913; --panel: rgba(16, 23, 46, .72); --panel-solid: #0e1530; --line: #222d57; --text: #e8edff; --muted: #8c99c0;
+    --cyan: #25e8ff; --mint: #1ff2b0; --amber: #ffb224; --pink: #ff3fcf; --violet: #9a6bff;
+    --display: "Space Grotesk", Bahnschrift, "Segoe UI Variable Display", system-ui, sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); }
-  header { padding: 22px 32px 8px; display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; }
-  h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: .2px; }
-  header p { margin: 0; color: var(--muted); max-width: 62ch; }
-  main { display: grid; grid-template-columns: minmax(300px, 380px) 1fr; gap: 20px; padding: 12px 32px 32px; align-items: start; }
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px 16px 24px; } header { padding: 18px 16px 4px; } }
-  section { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; }
-  h2 { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--muted); }
-  textarea { width: 100%; min-height: 110px; resize: vertical; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); }
-  textarea:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid #5a8dd6; outline-offset: 2px; }
-  .row { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
-  button.go { background: var(--ink); color: #fff; border: 0; padding: 10px 20px; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; }
-  button.go:disabled { opacity: .55; cursor: wait; }
-  .examples { display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
-  .examples button { text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 7px 10px; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; }
-  .examples button:hover { border-color: var(--ink); }
-  .examples small { display: block; color: var(--muted); font-size: 12px; }
-  .slider { margin-top: 18px; font-size: 14px; }
-  .slider input { width: 100%; }
-  .slider output { font-family: var(--mono); font-weight: 600; }
-  .hint { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+  html { background: var(--void); }
+  body { margin: 0; min-height: 100vh; color: var(--text); font: 16px/1.55 var(--display); background:
+      radial-gradient(900px 500px at 12% -10%, rgba(154, 107, 255, .22), transparent 60%),
+      radial-gradient(800px 520px at 100% 0%, rgba(37, 232, 255, .16), transparent 55%), var(--void); overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: -50% -10% auto; height: 200%; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px; opacity: .28; transform: perspective(700px) rotateX(58deg);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, transparent 80%); animation: drift 9s linear infinite; }
+  @keyframes drift { to { background-position: 0 56px; } }
 
-  .flow { display: grid; gap: 14px; }
-  .step { border: 1px solid var(--line); border-left-width: 5px; border-radius: 4px; background: #fff; padding: 12px 14px; }
-  .step.skip { opacity: .55; border-left-color: var(--line); }
-  .step.on { border-left-color: var(--ink); }
-  .step h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; display: flex; justify-content: space-between; gap: 10px; }
-  .step h3 span { color: var(--muted); font-weight: 400; }
-  .bar { display: grid; grid-template-columns: minmax(150px, 250px) 1fr 52px; gap: 10px; align-items: center; font-size: 14px; margin: 3px 0; }
-  .bar .name { font-family: var(--mono); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bar .track { height: 10px; background: #e4e9ee; border-radius: 2px; position: relative; }
-  .bar .fill { height: 100%; background: #6d85a8; border-radius: 2px; }
-  .bar.top .fill { background: var(--ink); }
-  .bar .pct { font-family: var(--mono); font-size: 13px; text-align: right; }
-  .mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--human); }
-  .para { border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; margin: 6px 0; font-size: 14px; background: #fbfcfd; }
-  .para.cited { border-color: var(--answer); background: var(--answer-bg); }
-  .para code, .chip { font-family: var(--mono); font-size: 12px; }
-  .chip { display: inline-block; padding: 1px 7px; border-radius: 10px; background: var(--answer-bg); color: var(--answer); border: 1px solid var(--answer); margin: 0 2px; }
-  .outcome { border-radius: 4px; padding: 14px 16px; border: 1px solid; }
-  .outcome.answered { background: var(--answer-bg); border-color: var(--answer); }
-  .outcome.ticket { background: var(--ticket-bg); border-color: var(--ticket); }
-  .outcome.escalated { background: var(--human-bg); border-color: var(--human); }
-  .outcome b.label { font-size: 13px; letter-spacing: .3px; }
-  .outcome.answered b.label { color: var(--answer); } .outcome.ticket b.label { color: var(--ticket); } .outcome.escalated b.label { color: var(--human); }
-  .outcome p { margin: 6px 0 0; }
-  .empty { color: var(--muted); padding: 30px 6px; }
-  .err { color: var(--human); }
-  .tally { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 14px; flex-wrap: wrap; }
-  .tally b { color: var(--ink); font-family: var(--mono); }
-  @media (prefers-reduced-motion: no-preference) { .step.on { animation: land .25s ease-out; } @keyframes land { from { transform: translateX(-6px); opacity: .4; } } }
+  header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 26px clamp(16px, 4vw, 44px) 6px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo svg { filter: drop-shadow(0 0 10px var(--cyan)); }
+  h1 { margin: 0; font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; letter-spacing: -.5px; }
+  h1 span { color: var(--cyan); text-shadow: 0 0 18px rgba(37, 232, 255, .7); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .pill { font: 12px var(--mono); padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: rgba(10, 15, 32, .6); }
+  .pill b { color: var(--text); font-weight: 600; }
+  .pill.on { border-color: rgba(31, 242, 176, .6); color: var(--mint); box-shadow: 0 0 14px rgba(31, 242, 176, .25); }
+  .pill.off { border-color: rgba(255, 63, 207, .5); color: var(--pink); }
+  .tag { width: 100%; margin: 0; color: var(--muted); max-width: 70ch; }
+
+  main { display: grid; grid-template-columns: minmax(310px, 400px) 1fr; gap: 22px; padding: 18px clamp(16px, 4vw, 44px) 56px; align-items: start; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+
+  .card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; backdrop-filter: blur(10px); overflow: hidden; }
+  .card::after, .ex::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(37, 232, 255, .16), transparent 70%); }
+  .card:hover::after, .ex:hover::after { opacity: 1; }
+  h2 { margin: 0 0 12px; font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: .4px; }
+
+  .console { position: relative; border-radius: 12px; padding: 2px; background: linear-gradient(120deg, var(--cyan), var(--violet), var(--pink), var(--cyan)); background-size: 300% 100%; animation: sweep 7s linear infinite; }
+  @keyframes sweep { to { background-position: 300% 0; } }
+  textarea { display: block; width: 100%; min-height: 104px; resize: vertical; border: 0; border-radius: 10px; padding: 12px 14px; background: #0a1128; color: var(--text); font: 16px/1.5 var(--display); }
+  textarea::placeholder { color: #5f6c96; }
+  textarea:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(37, 232, 255, .25); }
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .go { position: relative; overflow: hidden; border: 0; border-radius: 10px; padding: 12px 22px; font: 700 15px var(--display); color: #04101f; cursor: pointer;
+    background: linear-gradient(120deg, var(--cyan), var(--mint)); box-shadow: 0 0 22px rgba(37, 232, 255, .45); transition: transform .15s, box-shadow .2s; }
+  .go:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(37, 232, 255, .8); }
+  .go:active { transform: translateY(0) scale(.98); }
+  .go:disabled { filter: saturate(.4); cursor: wait; }
+  .go .rip { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .55); transform: scale(0); animation: rip .6s ease-out; pointer-events: none; }
+  @keyframes rip { to { transform: scale(4); opacity: 0; } }
+  .ghost { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 10px; padding: 11px 14px; font: 14px var(--display); cursor: pointer; transition: all .2s; }
+  .ghost:hover { color: var(--text); border-color: var(--cyan); box-shadow: 0 0 16px rgba(37, 232, 255, .25); }
+  kbd { font: 11px var(--mono); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 1px 6px; color: var(--muted); }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+  .slider { margin-top: 20px; }
+  .slider label { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--muted); }
+  .slider output { font: 600 15px var(--mono); color: var(--cyan); text-shadow: 0 0 10px rgba(37, 232, 255, .6); }
+  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; margin: 14px 0 6px; border-radius: 4px; background: linear-gradient(90deg, var(--cyan) var(--p, 60%), #1b2650 var(--p, 60%)); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--cyan); box-shadow: 0 0 14px var(--cyan); cursor: grab; transition: transform .15s; }
+  input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.25); }
+  input[type=range]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--cyan); box-shadow: 0 0 14px var(--cyan); }
+  .note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+
+  .examples { display: grid; gap: 8px; margin-top: 22px; }
+  .ex { position: relative; overflow: hidden; text-align: left; border: 1px solid var(--line); background: rgba(10, 16, 36, .7); color: var(--text); border-radius: 10px; padding: 10px 14px; font: 15px var(--display); cursor: pointer;
+    transition: transform .18s, border-color .2s, box-shadow .2s; }
+  .ex:hover { transform: translateX(6px); border-color: var(--cyan); box-shadow: -4px 0 0 var(--cyan), 0 0 22px rgba(37, 232, 255, .22); }
+  .ex small { display: block; color: var(--muted); font-size: 12px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .stat { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: rgba(10, 16, 36, .6); }
+  .stat b { display: block; font: 600 22px var(--mono); }
+  .stat span { font-size: 11px; color: var(--muted); }
+  .stat.a b { color: var(--mint); } .stat.t b { color: var(--amber); } .stat.h b { color: var(--pink); } .stat.l b { color: var(--violet); }
+  .history { display: grid; gap: 4px; margin-top: 14px; max-height: 190px; overflow-y: auto; overflow-x: hidden; }
+  .history button { display: flex; align-items: center; gap: 10px; text-align: left; background: transparent; border: 0; color: var(--muted); padding: 5px 6px; border-radius: 6px; font: 13px var(--display); cursor: pointer; }
+  .history button:hover { background: rgba(37, 232, 255, .08); color: var(--text); }
+  .history i { flex: none; width: 8px; height: 8px; border-radius: 50%; }
+  .history span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .route { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 0 26px; }
+  .route::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 29px; height: 2px; background: repeating-linear-gradient(90deg, #2a376b 0 8px, transparent 8px 16px); }
+  .rail { position: absolute; left: 12.5%; top: 28px; height: 4px; width: 0; border-radius: 2px; background: linear-gradient(90deg, var(--cyan), var(--violet)); box-shadow: 0 0 14px var(--cyan); transition: width .45s cubic-bezier(.3, .8, .2, 1); }
+  .packet { position: absolute; top: 20px; left: 12.5%; width: 20px; height: 20px; margin-left: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(37, 232, 255, .25), 0 0 24px 8px var(--cyan); transition: left .45s cubic-bezier(.3, .8, .2, 1), opacity .3s; opacity: 0; z-index: 2; }
+  .packet.live { opacity: 1; }
+  .packet.wait { animation: breathe 1s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.5); } }
+  .node { position: relative; z-index: 1; text-align: center; font-size: 13px; color: var(--muted); }
+  .node .dot { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 auto 8px; border-radius: 50%; background: var(--panel-solid); border: 2px solid #2a376b; font: 600 14px var(--mono); transition: all .3s; }
+  .node.active .dot { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 22px var(--cyan); transform: scale(1.12); }
+  .node.done .dot { border-color: var(--mint); color: var(--mint); box-shadow: 0 0 14px rgba(31, 242, 176, .55); }
+  .node.skip .dot { border-style: dashed; opacity: .5; }
+  .node.bad .dot { border-color: var(--pink); color: var(--pink); box-shadow: 0 0 18px var(--pink); }
+  .node.tix .dot { border-color: var(--amber); color: var(--amber); box-shadow: 0 0 18px var(--amber); }
+  .node.active, .node.done, .node.bad, .node.tix { color: var(--text); }
+
+  .detail { display: grid; gap: 14px; }
+  .step { position: relative; border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 10px; background: rgba(9, 14, 32, .75); padding: 14px 16px; }
+  .step.skip { border-left-color: #2a376b; opacity: .6; }
+  .step.llm { border-left-color: var(--violet); }
+  .step h3 { margin: 0 0 18px; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 600; }
+  .step h3 em { font: 400 12px var(--mono); color: var(--muted); font-style: normal; }
+  .reveal { animation: rise .5s cubic-bezier(.2, .9, .3, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+
+  .bar { display: grid; grid-template-columns: minmax(130px, 240px) 1fr 52px; gap: 12px; align-items: center; margin: 6px 0; }
+  .bar .name { font: 13px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar .track { position: relative; height: 12px; border-radius: 6px; background: #141d40; }
+  .bar .fill { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, var(--violet), var(--cyan)); box-shadow: 0 0 14px rgba(37, 232, 255, .6); transition: width .9s cubic-bezier(.2, .8, .2, 1); }
+  .bar.dim .fill { background: #3a4a85; box-shadow: none; }
+  .bar .pct { font: 600 13px var(--mono); text-align: right; }
+  .mark { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--pink); box-shadow: 0 0 10px var(--pink); }
+  .mark::after { content: attr(data-t); position: absolute; top: -17px; left: -14px; font: 10px var(--mono); color: var(--pink); }
+
+  .para { border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin: 7px 0; font-size: 14px; background: rgba(8, 12, 28, .8); transition: border-color .2s, transform .2s; }
+  .para:hover { transform: translateX(4px); border-color: var(--cyan); }
+  .para.cited { border-color: var(--mint); background: rgba(31, 242, 176, .08); box-shadow: 0 0 20px rgba(31, 242, 176, .15); }
+  .para code { font: 600 12px var(--mono); color: var(--cyan); margin-right: 6px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; padding: 4px 0; }
+  details summary:hover { color: var(--cyan); }
+  .chip { display: inline-block; font: 600 12px var(--mono); padding: 1px 9px; border-radius: 99px; border: 1px solid var(--mint); color: var(--mint); background: rgba(31, 242, 176, .1); margin: 0 2px; }
+
+  .outcome { position: relative; border-radius: 12px; padding: 18px 20px; border: 1px solid; overflow: hidden; }
+  .outcome .big { font: 700 22px var(--display); letter-spacing: .3px; display: flex; align-items: center; gap: 10px; }
+  .outcome .meta { font: 12px var(--mono); color: var(--muted); margin-left: auto; }
+  .outcome p { margin: 10px 0 0; }
+  .outcome.answered { border-color: var(--mint); background: linear-gradient(120deg, rgba(31, 242, 176, .14), rgba(37, 232, 255, .05)); box-shadow: 0 0 36px rgba(31, 242, 176, .2); }
+  .outcome.answered .big { color: var(--mint); text-shadow: 0 0 16px rgba(31, 242, 176, .7); }
+  .outcome.ticket { border-color: var(--amber); background: linear-gradient(120deg, rgba(255, 178, 36, .14), rgba(255, 178, 36, .03)); box-shadow: 0 0 36px rgba(255, 178, 36, .2); }
+  .outcome.ticket .big { color: var(--amber); text-shadow: 0 0 16px rgba(255, 178, 36, .7); }
+  .outcome.escalated { border-color: var(--pink); background: linear-gradient(120deg, rgba(255, 63, 207, .15), rgba(154, 107, 255, .05)); box-shadow: 0 0 36px rgba(255, 63, 207, .22); }
+  .outcome.escalated .big { color: var(--pink); text-shadow: 0 0 16px rgba(255, 63, 207, .7); }
+  .outcome::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .13) 50%, transparent 60%); transform: translateX(-120%); animation: flash 1.1s .1s ease-out; pointer-events: none; }
+  @keyframes flash { to { transform: translateX(120%); } }
+  .w { display: inline-block; opacity: 0; animation: word .35s ease-out forwards; }
+  @keyframes word { from { opacity: 0; transform: translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+  .ticketline { display: inline-flex; gap: 8px; align-items: center; margin-top: 10px; padding: 6px 12px; border: 1px dashed var(--amber); border-radius: 8px; color: var(--amber); font: 13px var(--mono); }
+  .tools { display: flex; gap: 10px; margin-top: 12px; }
+  .empty { display: grid; place-items: center; text-align: center; min-height: 340px; color: var(--muted); }
+  .empty svg { margin-bottom: 14px; opacity: .8; animation: float 4s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  pre.json { margin: 10px 0 0; max-height: 260px; overflow: auto; font: 12px var(--mono); color: #bfe9ff; background: #070c1f; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .err { color: var(--pink); }
+  @media (max-width: 640px) { .bar { grid-template-columns: 110px 1fr 44px; } .stats { grid-template-columns: repeat(2, 1fr); } .pills { margin-left: 0; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .w { opacity: 1; } .packet { display: none; } }
 </style>
 </head>
 <body>
 <header>
-  <h1>Triage desk</h1>
-  <p>Type a customer message. A small classifier reads it first. The LLM is only called when the classifier is unsure, and no answer goes out without a policy paragraph cited.</p>
+  <div class="logo">
+    <svg width="38" height="38" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="16" stroke="#25e8ff" stroke-width="2"/><path d="M8 19h7l3-8 4 16 3-8h5" stroke="#1ff2b0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1>Triage <span>Desk</span></h1>
+  </div>
+  <div class="pills" id="pills" aria-label="Current setup"></div>
+  <p class="tag">Type a customer message and watch it travel. A small classifier reads it first. Every answer has to quote or cite a policy paragraph, and anything the system cannot support goes to a person.</p>
 </header>
+
 <main>
-  <section aria-labelledby="in">
-    <h2 id="in">Customer message</h2>
-    <textarea id="msg" placeholder="e.g. My card still has not turned up and it has been almost three weeks" aria-label="Customer message"></textarea>
-    <div class="row"><button class="go" id="go">Triage message</button><span id="status" class="hint" role="status"></span></div>
-    <div class="slider">
-      <label for="thr">Classifier must be at least <output id="thrv">0.70</output> confident to answer alone</label>
-      <input type="range" id="thr" min="0.3" max="0.95" step="0.05" value="0.7">
-      <p class="hint">Raise it and more messages go to the LLM. On the test data that cost accuracy, not helped it.</p>
+  <aside>
+    <section class="card" aria-labelledby="in">
+      <h2 id="in">CUSTOMER MESSAGE</h2>
+      <div class="console"><textarea id="msg" placeholder="e.g. My card still has not turned up and it has been almost three weeks" aria-label="Customer message" maxlength="500"></textarea></div>
+      <div class="row">
+        <button class="go" id="go">Triage message</button>
+        <button class="ghost" id="surprise" title="Load a random example">Surprise me</button>
+        <span class="note"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+      </div>
+      <div class="slider">
+        <label for="thr"><span id="thr-label">Classifier must be this confident to act alone</span><output id="thrv">0.70</output></label>
+        <input type="range" id="thr" min="0.3" max="0.95" step="0.05" value="0.7">
+        <p class="note" id="slider-note">Raise it and more messages go to the LLM. On the test data that cost accuracy, not helped it.</p>
+      </div>
+      <div class="examples" id="examples"></div>
+    </section>
+    <section class="card" style="margin-top:18px" aria-labelledby="ss">
+      <h2 id="ss">THIS SESSION</h2>
+      <div class="stats">
+        <div class="stat a"><b id="s-a">0</b><span>answered</span></div>
+        <div class="stat t"><b id="s-t">0</b><span>tickets</span></div>
+        <div class="stat h"><b id="s-h">0</b><span>to a person</span></div>
+        <div class="stat l"><b id="s-l">0</b><span>LLM calls</span></div>
+      </div>
+      <div class="history" id="history"></div>
+    </section>
+  </aside>
+
+  <section class="card" aria-labelledby="out" aria-live="polite">
+    <h2 id="out">ROUTE</h2>
+    <div class="route" id="route">
+      <div class="rail" id="rail"></div><div class="packet" id="packet"></div>
+      <div class="node" data-n="0"><div class="dot">1</div>Classifier</div>
+      <div class="node" data-n="1"><div class="dot">2</div>LLM</div>
+      <div class="node" data-n="2"><div class="dot">3</div>Policy</div>
+      <div class="node" data-n="3"><div class="dot">4</div>Outcome</div>
     </div>
-    <div class="examples" id="examples"></div>
-    <div class="tally" id="tally"></div>
-  </section>
-  <section aria-labelledby="out" aria-live="polite">
-    <h2 id="out">What happened</h2>
-    <div id="result" class="empty">Pick an example or type a message.</div>
+    <div id="result" class="detail">
+      <div class="empty"><div>
+        <svg width="84" height="84" viewBox="0 0 84 84" fill="none" aria-hidden="true"><circle cx="42" cy="42" r="34" stroke="#25e8ff" stroke-width="1.5" stroke-dasharray="4 7"/><circle cx="42" cy="42" r="6" fill="#25e8ff"/><path d="M42 8v12M42 64v12M8 42h12M64 42h12" stroke="#9a6bff" stroke-width="2" stroke-linecap="round"/></svg>
+        <div>Pick an example or type a message.<br>The route lights up as it is decided.</div>
+      </div></div>
+    </div>
   </section>
 </main>
+
 <script>
-const EXAMPLES = [
-  ["How long until my new card arrives?", "classifier is only moderately sure, so the LLM is asked"],
-  ["Someone took my wallet, what should I do first", "answered from policy, plus a ticket for a person"],
-  ["I was charged twice at a shop", "answered from policy, plus a ticket for a person"],
-  ["the rate I was charged abroad is not the one the app showed me", "unsure classifier: the LLM picks among its top 5"],
-  ["What is the weather in Chennai tomorrow?", "not a bank question: should go to a human"],
-];
 const $ = (id) => document.getElementById(id);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const EXAMPLES = [
+  ["My card has not arrived yet, how long does delivery take?", "a clear delivery question"],
+  ["I forgot my passcode", "short and unambiguous"],
+  ["I was charged twice at a shop", "answered from policy, plus a ticket for the account lookup"],
+  ["How long until my new card arrives?", "borderline: drag the slider below 0.60"],
+  ["What is the weather in Chennai tomorrow?", "not a bank question at all"],
+];
+const COLORS = { answered: "var(--mint)", ticket: "var(--amber)", escalated: "var(--pink)" };
 const tally = { answered: 0, ticket: 0, escalated: 0, calls: 0 };
-$("examples").innerHTML = "<h2>Examples</h2>" + EXAMPLES.map(([m, n], i) => `<button data-i="${i}">${esc(m)}<small>${esc(n)}</small></button>`).join("");
-$("examples").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("msg").value = EXAMPLES[b.dataset.i][0]; run(); } });
-$("thr").addEventListener("input", () => { $("thrv").textContent = (+$("thr").value).toFixed(2); });
-$("go").addEventListener("click", run);
-$("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
+let cfg = {}, busy = false;
 
-function bars(cands, threshold) {
-  return cands.slice(0, 3).map(([name, p], i) => `<div class="bar ${i === 0 ? "top" : ""}"><span class="name" title="${esc(name)}">${esc(name)}</span>
-    <span class="track"><span class="fill" style="display:block;width:${(p * 100).toFixed(1)}%"></span>${i === 0 ? `<span class="mark" style="left:${threshold * 100}%" title="threshold"></span>` : ""}</span>
-    <span class="pct">${(p * 100).toFixed(0)}%</span></div>`).join("");
+fetch("/config").then((r) => r.json()).then((c) => {
+  cfg = c || {};
+  const llm = cfg.llm ? `<span class="pill on">LLM <b>${esc(cfg.llm)}</b></span>` : `<span class="pill off">LLM <b>off in this demo</b></span>`;
+  $("pills").innerHTML = llm + `<span class="pill">classifier <b>${cfg.classifier === "ensemble" ? "TF-IDF + DistilBERT" : "TF-IDF + logistic regression"}</b></span><span class="pill">policy search <b>${esc(cfg.retrieval || "keywords")}</b></span>`;
+  if (!cfg.llm) {
+    $("thr-label").textContent = "Classifier must be this confident to answer";
+    $("slider-note").textContent = "Below this, a person gets the message. With an LLM switched on it would be asked first, which did not improve accuracy in the tests.";
+  }
+}).catch(() => {});
+
+$("examples").innerHTML = '<h2 style="margin:0 0 4px">TRY ONE</h2>' + EXAMPLES.map(([m, n], i) => `<button class="ex" data-i="${i}">${esc(m)}<small>${esc(n)}</small></button>`).join("");
+$("examples").addEventListener("click", (e) => { const b = e.target.closest(".ex"); if (b) { $("msg").value = EXAMPLES[b.dataset.i][0]; run(); } });
+$("surprise").addEventListener("click", () => { $("msg").value = EXAMPLES[Math.floor(Math.random() * EXAMPLES.length)][0]; run(); });
+const setThr = () => { const v = +$("thr").value; $("thrv").textContent = v.toFixed(2); $("thr").style.setProperty("--p", ((v - 0.3) / 0.65) * 100 + "%"); };
+$("thr").addEventListener("input", setThr); setThr();
+$("go").addEventListener("click", (e) => { ripple(e); run(); });
+addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run();
+  if (e.key === "/" && document.activeElement !== $("msg")) { e.preventDefault(); $("msg").focus(); }
+});
+document.addEventListener("pointermove", (e) => {
+  const t = e.target.closest && e.target.closest(".card, .ex");
+  if (t) { const r = t.getBoundingClientRect(); t.style.setProperty("--mx", e.clientX - r.left + "px"); t.style.setProperty("--my", e.clientY - r.top + "px"); }
+});
+function ripple(e) {
+  const b = e.currentTarget, r = b.getBoundingClientRect(), d = Math.max(r.width, r.height), s = document.createElement("span");
+  s.className = "rip"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  b.appendChild(s); setTimeout(() => s.remove(), 650);
 }
-function withChips(text) { return esc(text).replace(/\[\s*([a-z\-]+#\d+)\s*\]/g, '<span class="chip">$1</span>'); }
 
+function countTo(el, to, ms = 800, suffix = "") {
+  if (reduce) { el.textContent = Math.round(to) + suffix; el.dataset.v = to; return; }
+  const from = +el.dataset.v || 0, t0 = performance.now();
+  const tick = (t) => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e) + suffix; if (k < 1) requestAnimationFrame(tick); else el.dataset.v = to; };
+  requestAnimationFrame(tick);
+}
+
+function words(text) {
+  const parts = String(text).split(/(\[\s*[A-Za-z0-9_\-]+#?\d*\s*\])/);
+  let i = 0;
+  return parts.map((p) => /^\[/.test(p)
+    ? `<span class="w" style="animation-delay:${i++ * 40}ms"><span class="chip">${esc(p.replace(/[\[\]\s]/g, ""))}</span></span>`
+    : p.split(/(\s+)/).map((w) => (!w || /^\s+$/.test(w) ? w : `<span class="w" style="animation-delay:${i++ * 40}ms">${esc(w)}</span>`)).join("")).join("");
+}
+
+const nodes = () => [...document.querySelectorAll(".node")];
+function resetRoute() { nodes().forEach((n) => (n.className = "node")); $("rail").style.width = "0"; $("packet").className = "packet"; $("packet").style.left = "12.5%"; }
+const at = (i) => 12.5 + i * 25 + "%";
+function station(i, cls) { nodes().forEach((n, j) => { if (j === i) n.className = "node " + cls; }); }
+function moveTo(i) { $("packet").style.left = at(i); $("rail").style.width = i * 25 + "%"; }
+
+function bars(cands, thr) {
+  return cands.slice(0, 3).map(([name, p], i) => `<div class="bar ${i ? "dim" : ""}"><span class="name" title="${esc(name)}">${esc(name)}</span>
+    <span class="track"><span class="fill" data-w="${(p * 100).toFixed(1)}"></span>${i === 0 ? `<span class="mark" data-t="${thr.toFixed(2)}" style="left:${thr * 100}%"></span>` : ""}</span>
+    <span class="pct" data-to="${(p * 100).toFixed(0)}">0%</span></div>`).join("");
+}
 function paras(ctx, cited) {
-  const one = (p) => `<div class="para ${cited.has(p.id) ? "cited" : ""}"><code>${esc(p.id)}</code> ${esc(p.text)}</div>`;
+  const one = (p) => `<div class="para ${cited.has(p.id) ? "cited" : ""}"><code>${esc(p.id)}</code>${esc(p.text)}</div>`;
   const used = ctx.filter((p) => cited.has(p.id)), rest = ctx.filter((p) => !cited.has(p.id));
   if (!used.length) return ctx.map(one).join("");
-  return used.map(one).join("") + (rest.length ? `<details><summary class="hint">${rest.length} other paragraphs it was given but did not cite</summary>${rest.map(one).join("")}</details>` : "");
+  return used.map(one).join("") + (rest.length ? `<details><summary>${rest.length} other paragraphs ${cfg.llm ? "it was given but did not cite" : "searched but not quoted"}</summary>${rest.map(one).join("")}</details>` : "");
+}
+function add(html) { const d = document.createElement("div"); d.innerHTML = html.trim(); const el = d.firstChild; el.classList.add("reveal"); $("result").appendChild(el); return el; }
+function fillBars(el) {
+  requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll(".fill").forEach((f) => (f.style.width = f.dataset.w + "%"))));
+  el.querySelectorAll(".pct").forEach((p) => countTo(p, +p.dataset.to, 900, "%"));
 }
 
-function render(r, threshold) {
-  const top = (r.candidates || [])[0] || ["", 0];
-  const asked = r.intent_source === "llm";
-  const cited = new Set(r.cited || []);
-  const steps = [];
-  steps.push(`<div class="step on"><h3>1. Classifier <span>top 3 of 77 intents; red mark is your threshold</span></h3>${bars(r.candidates || [], threshold)}</div>`);
-  steps.push(asked
-    ? `<div class="step on"><h3>2. LLM second opinion <span>${r.llm_calls ? "called" : ""}</span></h3>The classifier was below ${threshold.toFixed(2)}, so the LLM chose among its top 5: <b>${esc(r.intent) || "none (unsure)"}</b></div>`
-    : `<div class="step skip"><h3>2. LLM second opinion <span>skipped</span></h3>The classifier was confident enough on its own: <b>${esc(top[0])}</b></div>`);
-  if (r.context && r.context.length) {
-    steps.push(`<div class="step on"><h3>3. Policy text given to the LLM <span>${r.context.length} paragraphs, cited ones in green</span></h3>${paras(r.context, cited)}</div>`);
+async function play(r, thr) {
+  const top = (r.candidates || [])[0] || ["", 0], asked = r.intent_source === "llm", cited = new Set(r.cited || []);
+  const pause = reduce ? 0 : 520;
+  $("result").innerHTML = "";
+  moveTo(0); station(0, "active");
+  fillBars(add(`<div class="step"><h3>Classifier <em>top 3 of 77 intents · pink mark = your threshold</em></h3>${bars(r.candidates || [], thr)}</div>`));
+  await sleep(pause + 500); station(0, "done");
+  moveTo(1);
+  if (asked) {
+    station(1, "active");
+    add(`<div class="step llm"><h3>LLM second opinion <em>called</em></h3>The classifier was under ${thr.toFixed(2)}, so the LLM chose among its top 5: <b>${esc(r.intent) || "none (it was unsure)"}</b></div>`);
+    await sleep(pause); station(1, "done");
   } else {
-    steps.push(`<div class="step skip"><h3>3. Policy text <span>not used</span></h3>${r.outcome === "ticket" ? "This intent needs an account lookup, so no policy answer was written." : "No intent was chosen, so nothing was retrieved."}</div>`);
+    station(1, "skip");
+    add(`<div class="step skip"><h3>LLM second opinion <em>${cfg.llm ? "skipped" : "off in this demo"}</em></h3>${r.reason === "classifier unsure" ? `The classifier was under ${thr.toFixed(2)}, so a person gets this message.` : `The classifier was sure enough on its own: <b>${esc(top[0])}</b>`}</div>`);
+    await sleep(pause * 0.6);
   }
-  const label = { answered: "ANSWERED", ticket: "TICKET OPENED", escalated: "SENT TO A HUMAN" }[r.outcome] || r.outcome;
+  moveTo(2);
+  if (r.context && r.context.length) {
+    station(2, "active");
+    add(`<div class="step"><h3>Policy text ${cfg.llm ? "given to the LLM" : "searched"} <em>${r.context.length} paragraphs · ${cfg.llm ? "cited" : "quoted"} in green</em></h3>${paras(r.context, cited)}</div>`);
+    await sleep(pause); station(2, "done");
+  } else {
+    station(2, "skip");
+    add(`<div class="step skip"><h3>Policy text <em>not used</em></h3>${r.outcome === "ticket" ? "This intent needs an account lookup, so no policy answer was written." : "No intent was chosen, so nothing was looked up."}</div>`);
+    await sleep(pause * 0.6);
+  }
+  moveTo(3);
+  station(3, { answered: "done", ticket: "tix", escalated: "bad" }[r.outcome] || "done");
+  const label = { answered: "Answered", ticket: "Ticket opened", escalated: "Sent to a person" }[r.outcome] || r.outcome;
   let body = "";
-  if (r.answer && r.outcome === "answered") body += `<p>${withChips(r.answer)}</p>`;
-  if (r.outcome === "escalated") body += `<p>Reason: ${esc(r.reason)}.${r.answer && !/^NOT_IN_POLICY/.test(r.answer) ? " The draft is kept for the reviewer but was not sent." : ""}</p>`;
-  if (r.ticket) body += `<p>Ticket <b>${esc(r.ticket.id)}</b>: ${esc(r.ticket.note)}.</p>`;
-  steps.push(`<div class="outcome ${esc(r.outcome)}"><b class="label">${label}</b> <span class="hint">intent: ${esc(r.intent) || "none"}, LLM calls: ${r.llm_calls ?? 0}</span>${body}</div>`);
-  $("result").className = "flow";
-  $("result").innerHTML = steps.join("");
+  if (r.answer && r.outcome === "answered") body += `<p>${cfg.llm ? "" : "<b>Closest policy paragraph:</b> "}${words(r.answer)}</p>`;
+  if (r.outcome === "escalated") body += `<p>Reason: ${esc(r.reason)}.${r.answer && !/^NOT_IN_POLICY/.test(r.answer) ? " A draft was kept for the reviewer but not sent." : ""}</p>`;
+  if (r.ticket) body += `<div class="ticketline">${esc(r.ticket.id)} · ${esc(r.ticket.note)}</div>`;
+  const el = add(`<div class="outcome ${esc(r.outcome)}"><div class="big">${label}<span class="meta">intent ${esc(r.intent) || "none"} · LLM calls ${r.llm_calls ?? 0}</span></div>${body}
+    <div class="tools"><button class="ghost" data-act="json">Show raw JSON</button><button class="ghost" data-act="copy">Copy JSON</button><button class="ghost" data-act="replay">Replay</button></div></div>`);
+  el.addEventListener("click", async (e) => {
+    const btn = e.target.closest("button"), a = btn && btn.dataset.act; if (!a) return;
+    if (a === "replay") { resetRoute(); $("packet").classList.add("live"); play(r, thr); }
+    if (a === "copy") { try { await navigator.clipboard.writeText(JSON.stringify(r, null, 2)); btn.textContent = "Copied"; } catch { btn.textContent = "Copy failed"; } setTimeout(() => (btn.textContent = "Copy JSON"), 1400); }
+    if (a === "json") { let p = el.querySelector("pre"); if (p) { p.remove(); btn.textContent = "Show raw JSON"; } else { p = document.createElement("pre"); p.className = "json"; p.textContent = JSON.stringify(r, null, 2); el.appendChild(p); btn.textContent = "Hide raw JSON"; } }
+  });
+  $("packet").classList.remove("wait");
+}
+
+function record(message, r) {
+  tally[r.outcome] = (tally[r.outcome] || 0) + 1; tally.calls += r.llm_calls || 0;
+  countTo($("s-a"), tally.answered, 500); countTo($("s-t"), tally.ticket, 500); countTo($("s-h"), tally.escalated, 500); countTo($("s-l"), tally.calls, 500);
+  const b = document.createElement("button"), c = COLORS[r.outcome] || "var(--cyan)";
+  b.innerHTML = `<i style="background:${c};box-shadow:0 0 8px ${c}"></i><span>${esc(message)}</span>`;
+  b.title = "Run this message again"; b.onclick = () => { $("msg").value = message; run(); };
+  $("history").prepend(b);
+}
+
+async function run() {
+  const message = $("msg").value.trim();
+  if (busy) return;
+  if (!message) { $("msg").focus(); return; }
+  const thr = +$("thr").value; busy = true; $("go").disabled = true;
+  resetRoute(); $("result").innerHTML = "";
+  const pk = $("packet"); pk.classList.add("live", "wait");
+  try {
+    const res = await fetch("/triage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, threshold: thr }) });
+    const r = await res.json();
+    if (!res.ok) throw new Error(r.error || res.statusText);
+    await play(r, thr); record(message, r);
+  } catch (e) {
+    pk.classList.remove("live", "wait"); resetRoute();
+    $("result").innerHTML = `<div class="step" style="border-left-color:var(--pink)"><span class="err">Could not triage: ${esc(e.message)}.</span> If the server was restarted, reload the page.</div>`;
+  } finally { busy = false; $("go").disabled = false; }
 }
 
 const q0 = new URLSearchParams(location.search).get("q");
 if (q0) { $("msg").value = q0; setTimeout(run, 0); }
-
-async function run() {
-  const message = $("msg").value.trim();
-  if (!message) { $("msg").focus(); return; }
-  const threshold = +$("thr").value;
-  $("go").disabled = true; $("status").textContent = "Working…";
-  try {
-    const res = await fetch("/triage", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message, threshold }) });
-    const r = await res.json();
-    if (!res.ok) throw new Error(r.error || res.statusText);
-    render(r, threshold);
-    tally[r.outcome] = (tally[r.outcome] || 0) + 1; tally.calls += r.llm_calls || 0;
-    $("tally").innerHTML = `This session: <span><b>${tally.answered}</b> answered</span><span><b>${tally.ticket}</b> tickets</span><span><b>${tally.escalated}</b> to a human</span><span><b>${tally.calls}</b> LLM calls</span>`;
-    $("status").textContent = "";
-  } catch (e) {
-    $("result").className = ""; $("result").innerHTML = `<p class="err">Could not triage: ${esc(e.message)}. Is the server still running?</p>`; $("status").textContent = "";
-  } finally { $("go").disabled = false; }
-}
 </script>
 </body>
 </html>
