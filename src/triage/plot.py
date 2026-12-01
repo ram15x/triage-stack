@@ -15,7 +15,7 @@ def main() -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    ev = json.loads((RES / "evaluation.json").read_text())
+    ev = json.loads((RES / "evaluation.json").read_text(encoding="utf-8"))
     fig, ax = plt.subplots(figsize=(7.5, 4.6))
     colors = {"baseline": "#4c78a8", "finetuned": "#e58a2b", "ensemble": "#2a9d6f"}
     for name, col in colors.items():

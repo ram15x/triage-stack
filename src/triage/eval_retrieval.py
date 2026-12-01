@@ -20,15 +20,32 @@ def docs_for(clf: Classifier, q: str, n_intents: int = 2) -> list[str] | None:
 
 
 def main() -> int:
-    kb, clf = KnowledgeBase(), Classifier.trained()
+    """`--dense` adds sentence-embedding and fused rows (downloads a ~90 MB model; needs the finetune extra)."""
+    dense = "--dense" in sys.argv
+    embedder = None
+    if dense:
+        from .dense import Embedder
+
+        embedder = Embedder()
+    kb, clf = KnowledgeBase(embedder=embedder), Classifier.trained()
     qa = json.loads(Path("kb/qa.json").read_text(encoding="utf-8"))
     rows = {}
-    for name, hint in (("keyword only", False), ("keyword + intent hint", True)):
+    configs = [("keyword only", "bm25", False), ("keyword + intent hint", "bm25", True)]
+    if dense:
+        configs += [
+            ("embeddings only", "dense", False),
+            ("embeddings + intent hint", "dense", True),
+            ("keyword+embeddings fused", "hybrid", False),
+            ("fused + intent hint", "hybrid", True),
+        ]
+    for name, mode, hint in configs:
         for k in (1, 3):
-            hit = sum(any(h["id"] == x["gold"] for h in kb.search(x["q"], k, docs_for(clf, x["q"]) if hint else None)) for x in qa)
+            hit = sum(
+                any(h["id"] == x["gold"] for h in kb.search(x["q"], k, docs_for(clf, x["q"]) if hint else None, mode=mode)) for x in qa
+            )
             lo, hi = wilson(hit, len(qa))
             rows[f"{name} recall@{k}"] = (hit, len(qa), lo, hi)
-            print(f"{name:24s} recall@{k}: {hit}/{len(qa)} = {hit / len(qa):.0%} (95% CI {lo:.0%}-{hi:.0%})")
+            print(f"{name:26s} recall@{k}: {hit}/{len(qa)} = {hit / len(qa):.0%} (95% CI {lo:.0%}-{hi:.0%})")
     Path("results/retrieval.json").write_text(json.dumps(rows, indent=1))
     return 0
 

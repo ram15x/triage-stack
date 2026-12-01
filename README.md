@@ -33,18 +33,35 @@ The LLM tests used two models on Groq's free tier, `openai/gpt-oss-20b` and `ope
 
 The starting hypothesis ("the LLM handles the hard tail") is **not supported** here. See [EVIDENCE.md](EVIDENCE.md) for how each number was produced and what it does not show.
 
+## Retrieval: embeddings beat keywords
+
+Does the right policy paragraph appear in the top 3 results? 40 questions I wrote, each with one gold paragraph (`python -m triage.eval_retrieval --dense`):
+
+| Method | Top 1 | Top 3 |
+|---|---|---|
+| Keyword search (BM25) | 55% | 65% |
+| Keyword + intent hint | 60% | 72% |
+| **MiniLM embeddings** | **78%** | **88%** (74–95) |
+| Embeddings + intent hint | 75% | 88% |
+| Keyword and embeddings fused (RRF) | 72% | 82% |
+
+Embeddings alone won. Fusing with keywords made it worse, and the classifier's intent hint did not help embeddings. With 40 questions the intervals overlap, so read this as "clearly better than keywords", not as a ranking of the embedding variants.
+
+The agent as first released did not use search at all: it gave the LLM every paragraph of the likely documents (about 12 paragraphs per question). `triage.run_agent --context dense` gives it the 4 closest paragraphs instead.
+
 ## What is in the stack
 
 | Piece | Where | What it does |
 |---|---|---|
 | Data and baseline | `src/triage/data.py`, `baseline.py` | Banking77, validation split, TF-IDF + LR, coverage-vs-accuracy curve |
 | Fine-tuning | `src/triage/finetune.py` | DistilBERT, 6 epochs, best epoch by validation |
-| Retrieval (RAG) | `src/triage/kb.py`, `kb/` | LlamaIndex BM25 over 54 policy paragraphs; the classifier's top-3 intents narrow the documents searched |
+| Retrieval (RAG) | `src/triage/kb.py`, `dense.py`, `kb/` | LlamaIndex BM25 or MiniLM embeddings over 54 policy paragraphs, optionally narrowed to the documents of the classifier's top-3 intents |
 | Agent | `src/triage/agent.py` | LangGraph: classify → accept, or ask the LLM → answer with citations → validate → done / ticket / escalate |
 | LLM client | `src/triage/llm.py` | OpenAI-compatible, disk cache, retries, model listing, preflight |
 | MCP server | `src/triage/mcp_server.py` | Tools: `classify_message`, `search_policy`, `create_ticket` |
 | HTTP API | `src/triage/api.py` | `POST /triage` |
 | Automation | `n8n/` | Webhook → triage → reply / open ticket / queue for human (tested on n8n 2.x) |
+| Web demo | `src/triage/static/index.html`, served by `api.py` | Type a message, watch the routing trace |
 | Evaluation | `src/triage/evaluate.py`, `plot.py` | Tables, paired sign tests, figure |
 
 ```mermaid
@@ -58,6 +75,16 @@ flowchart LR
     V -->|account-specific| T[reply + ticket]
     V -->|no| H[escalate to human]
 ```
+
+## Try it in a browser
+
+```powershell
+python -m triage.api --fake      # no API key needed; drop --fake to use the real LLM
+```
+
+Open http://127.0.0.1:8780. Type a message and the page shows the classifier's top intents, whether the LLM was asked, which policy paragraphs it was given and cited, and the outcome. A slider changes the confidence threshold per request. With `--fake` the "LLM" is a stub that always picks the first candidate and cites the first paragraph, so use it to see the flow, not the quality.
+
+![demo page](docs/demo.png)
 
 ## Run it
 

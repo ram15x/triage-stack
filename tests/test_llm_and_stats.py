@@ -119,3 +119,19 @@ def test_find_cites_accepts_formats_larger_models_emit():
     assert find_cites("Yes 【cards-types#3】.") == ["cards-types#3"]
     assert find_cites("Yes [ cards‑lost#2 ]") == ["cards-lost#2"]
     assert find_cites("No citation here") == []
+
+
+def test_token_pacing_waits_when_the_minute_budget_is_used(tmp_path):
+    from triage.llm import LLM
+
+    llm = LLM("groq", cache_dir=tmp_path, tpm=1000)
+    clock = [0.0]
+    slept = []
+    llm._now = lambda: clock[0]
+    llm._sleep = lambda s: (slept.append(s), clock.__setitem__(0, clock[0] + s))
+    llm._window = [(0.0, 900)]
+    llm._pace(200)  # 900 + 200 > 1000, so it must wait for the old call to leave the 60 s window
+    assert slept and clock[0] >= 60
+    slept.clear()
+    llm._pace(200)
+    assert not slept

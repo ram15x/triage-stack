@@ -14,7 +14,8 @@ pytest          # 23 tests, no network, no key
 **4. The agent (90 s).** Needs `GROQ_API_KEY`.
 ```powershell
 python -m triage.api --port 8780
-# in a second window:
+# open http://127.0.0.1:8780 in a browser and click the examples; drag the threshold slider
+# or, from a second window:
 curl.exe -X POST localhost:8780/triage -H "Content-Type: application/json" -d "{\"message\": \"How long until my new card arrives?\"}"
 ```
 Point at the `cited` field: the answer names the policy paragraph it used. Then try `"What is the weather in Chennai?"` and show it escalates instead of answering.

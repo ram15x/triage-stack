@@ -77,6 +77,7 @@ class LLM:
         retries: int = 6,
         extra: dict | None = None,
         min_tokens: int = 0,
+        tpm: int = 0,
     ):
         url, key_var, default_model = PROVIDERS[provider]
         self.url, self.key_var, self.model = url, key_var, model or default_model
@@ -85,7 +86,22 @@ class LLM:
         self.cache = Path(cache_dir)
         self.cache.mkdir(parents=True, exist_ok=True)
         self._last = 0.0
+        self.tpm = tpm  # tokens-per-minute budget; 0 means no token pacing (only the minimum gap between calls)
+        self._window: list[tuple[float, int]] = []
+        self._now, self._sleep = time.time, time.sleep
         self.calls = self.cache_hits = 0
+
+    def _pace(self, estimate: int) -> None:
+        """Wait until sending `estimate` more tokens keeps the last 60 seconds within the tokens-per-minute budget."""
+        if not self.tpm:
+            return
+        while True:
+            now = self._now()
+            self._window = [(t, n) for t, n in self._window if now - t < 60]
+            used = sum(n for _, n in self._window)
+            if used + estimate <= self.tpm or not self._window:
+                return
+            self._sleep(max(0.5, 60 - (now - self._window[0][0]) + 0.1))
 
     def list_models(self) -> list[str]:
         """Model ids this key can use (GET /models on the same API)."""
@@ -126,7 +142,9 @@ class LLM:
             {"model": self.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens, **self.extra}
         ).encode()
         err: Exception | None = None
+        estimate = sum(len(m["content"]) for m in messages) // 3 + min(max_tokens, 120)
         for attempt in range(self.retries):
+            self._pace(estimate)
             wait = self.min_gap - (time.time() - self._last)
             if wait > 0:
                 time.sleep(wait)
@@ -147,6 +165,7 @@ class LLM:
                 text = d["choices"][0]["message"]["content"] or ""
                 u = d.get("usage") or {}
                 self.calls += 1
+                self._window.append((self._now(), (u.get("prompt_tokens") or 0) + (u.get("completion_tokens") or 0) or estimate))
                 f.write_text(
                     json.dumps({"text": text, "pt": u.get("prompt_tokens", 0), "ct": u.get("completion_tokens", 0)}, ensure_ascii=False),
                     encoding="utf-8",
@@ -156,7 +175,9 @@ class LLM:
                 err = e
                 if e.code in (429, 500, 502, 503, 504):
                     ra = e.headers.get("retry-after")
-                    time.sleep(min(float(ra), 60) if ra and ra.replace(".", "").isdigit() else min(5 * 2**attempt, 60))
+                    pause = min(float(ra), 60) if ra and ra.replace(".", "").isdigit() else min(5 * 2**attempt, 60)
+                    print(f"  [{self.provider} {e.code}: waiting {pause:.0f}s, attempt {attempt + 1}/{self.retries}]", flush=True)
+                    time.sleep(pause)
                     continue
                 body_ = e.read()[:200]
                 hint = " (Cloudflare blocked the request signature)" if b"1010" in body_ else ""

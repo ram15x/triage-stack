@@ -46,7 +46,7 @@ THRESHOLDS = [0.0, 0.5, 0.6, 0.7, 0.8, 0.9]
 
 
 def load_probas():
-    classes = json.loads((RES / "classes.json").read_text())
+    classes = json.loads((RES / "classes.json").read_text(encoding="utf-8"))
     out = {"baseline": np.load(RES / "baseline_test_proba.npy")}
     if (RES / "finetuned_test_proba.npy").exists():
         ft = np.load(RES / "finetuned_test_proba.npy")
@@ -105,13 +105,41 @@ def hybrid_table(run, probas, classes, te):
     return rows
 
 
-def paired_table(run, probas, classes, te):
+def agent_compare(model: str) -> dict:
+    """Agent runs from `run_agent` with different ways of choosing the policy context, side by side."""
+    out = {}
+    for ctx in ("docs", "dense"):
+        path = RES / f"agent_{ctx}_{model.replace('/', '_')}.json"
+        if not path.exists():
+            continue
+        r = json.loads(path.read_text(encoding="utf-8"))
+        qa, oos = r["stages"]["agent_qa"], r["stages"]["agent_oos"]
+        n = len(qa)
+        out[ctx] = {
+            "answered": sum(x["outcome"] == "answered" for x in qa),
+            "gold_in_context": sum(x["gold_in_context"] for x in qa),
+            "gold_cited": sum(x["gold"] in (x["cited"] or []) for x in qa),
+            "key_fact": sum(has_fact(x["answer"], x["fact"]) for x in qa if x["outcome"] == "answered"),
+            "paragraphs": sum(x["context_paragraphs"] for x in qa) / n,
+            "chars": sum(x["context_chars"] for x in qa) / n,
+            "oos_wrong": sum(x["outcome"] != "escalated" for x in oos),
+            "n": n,
+            "n_oos": len(oos),
+        }
+    return out
+
+
+def gold_idx(te, i, classes):
+    return classes.index(te.category[i])
+
+
+def paired_table(run, probas, classes, te, prefix="fallback_"):
     """On the messages a classifier was unsure about (confidence < 0.9), who picks the right intent more often:
     the classifier's own top choice, or the LLM choosing among that classifier's top 5?"""
     gold = [classes.index(c) for c in te.category]
     rows = []
     for name, P in probas.items():
-        stage = run["stages"].get(f"fallback_{name}")
+        stage = run["stages"].get(f"{prefix}{name}")
         if not stage:
             continue
         only_c = only_l = both = neither = 0
@@ -170,6 +198,37 @@ def main() -> int:
             print(
                 f"  {r['model']:10s} n={r['n']}: classifier {r['classifier_acc']:.3f}, LLM {r['llm_acc']:.3f}; classifier alone right {r['only_classifier']}, LLM alone right {r['only_llm']} (sign test p={r['p']:.4f}); LLM answers unusable: {r['llm_unparseable']}"
             )
+        knn_path = RES / f"knn_run_{run['model'].replace('/', '_')}.json"
+        if knn_path.exists():
+            knn = json.loads(knn_path.read_text(encoding="utf-8"))
+            res["knn_paired"] = paired_table(knn, probas, classes, te)
+            print("\nSame messages, but the LLM sees retrieved example messages for each candidate intent (few-shot):")
+            for r in res["knn_paired"]:
+                zs = next((z for z in res["paired"] if z["model"] == r["model"]), None)
+                print(
+                    f"  {r['model']:10s} n={r['n']}: classifier {r['classifier_acc']:.3f}, few-shot LLM {r['llm_acc']:.3f}"
+                    + (f" (zero-shot LLM {zs['llm_acc']:.3f})" if zs else "")
+                    + f"; classifier alone right {r['only_classifier']}, LLM alone right {r['only_llm']} (sign test p={r['p']:.4f})"
+                )
+            rows = knn["stages"]["knn_only"]
+            n = len(rows)
+            llm_ok = sum(r["pick"] == classes[gold_idx(te, r["i"], classes)] for r in rows)
+            knn_ok = sum(r["knn_top1"] == classes[gold_idx(te, r["i"], classes)] for r in rows)
+            lo = wilson(llm_ok, n)
+            res["knn_only"] = {"llm_correct": llm_ok, "knn_top1_correct": knn_ok, "n": n, "ci": lo}
+            print(
+                f"  LLM + retrieved examples, no classifier: {llm_ok}/{n} = {llm_ok / n:.3f} ({lo[0]:.3f}-{lo[1]:.3f}); nearest-neighbour top-1 alone: {knn_ok}/{n} = {knn_ok / n:.3f}"
+            )
+        cmp = agent_compare(run["model"])
+        if cmp:
+            res["agent_context"] = cmp
+            print("\nAgent, same 40 questions, by how the policy context is chosen:")
+            for ctx, c in cmp.items():
+                print(
+                    f"  {ctx:6s} answered {c['answered']}/{c['n']}, right paragraph in context {c['gold_in_context']}/{c['n']}, right paragraph cited {c['gold_cited']}/{c['n']}, "
+                    f"key fact in {c['key_fact']} of the answered, context {c['paragraphs']:.1f} paragraphs / {c['chars']:.0f} characters on average; "
+                    f"out-of-scope wrongly answered {c['oos_wrong']}/{c['n_oos']}"
+                )
         qa = run["stages"]["agent_qa"]
         for r in qa:
             r["fact_present"] = has_fact(r.get("answer"), r["fact"])

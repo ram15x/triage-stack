@@ -30,7 +30,7 @@ ROOT = RES.parent
 
 def sources(te):
     """(name, probability matrix, classes) for every classifier whose output exists."""
-    classes = json.loads((RES / "classes.json").read_text())
+    classes = json.loads((RES / "classes.json").read_text(encoding="utf-8"))
     out = {"baseline": np.load(RES / "baseline_test_proba.npy")}
     if (RES / "finetuned_test_proba.npy").exists():
         out["finetuned"] = np.load(RES / "finetuned_test_proba.npy")

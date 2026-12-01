@@ -80,7 +80,7 @@ class State(TypedDict, total=False):
     llm_calls: int
 
 
-def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7, n_docs: int = 3):
+def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7, n_docs: int = 3, retrieve: Any = None):
     def classify(s: State) -> State:
         return {"candidates": clf.predict(s["message"], 5), "llm_calls": 0}
 
@@ -114,7 +114,7 @@ def build_agent(clf: Classifier, llm: Any, tools: Tools, threshold: float = 0.7,
         for c, _ in s["candidates"][:n_docs]:
             docs += INTENT_DOCS.get(c, [])
         docs = sorted(set(INTENT_DOCS.get(s["intent"], []) + docs))
-        ctx = tools.lookup_policy(docs)
+        ctx = retrieve(s["message"], docs) if retrieve else tools.lookup_policy(docs)
         text = "\n".join(f"[{p['id']}] {p['text']}" for p in ctx)
         r = llm.chat(
             [{"role": "system", "content": ANSWER_SYSTEM}, {"role": "user", "content": f"Paragraphs:\n{text}\n\nCustomer: {s['message']}"}],
