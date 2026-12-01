@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: triage-desk
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
