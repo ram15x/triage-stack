@@ -8,7 +8,7 @@ What to show, in order, and what to say. Every command works without an API key 
 
 **3. The tests (30 s).**
 ```powershell
-pytest          # 23 tests, no network, no key
+pytest          # 37 tests, no network, no key
 ```
 
 **4. The agent (90 s).** Needs `GROQ_API_KEY`.

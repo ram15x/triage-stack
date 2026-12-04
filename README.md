@@ -1,5 +1,7 @@
 # triage-stack
 
+[![ci](https://github.com/ram15x/triage-stack/actions/workflows/ci.yml/badge.svg)](https://github.com/ram15x/triage-stack/actions/workflows/ci.yml)
+
 A bank support-message triage system, built end to end to answer one measured question:
 
 > **How much of the work can small, cheap models take from an LLM before accuracy drops?**
@@ -123,14 +125,14 @@ python -m triage.api --classifier ensemble --retrieval dense   # best classifier
 
 Open http://127.0.0.1:8780. Type a message and the page shows the classifier's top intents, whether the LLM was asked, which policy paragraphs it was given and cited, and the outcome. A slider changes the confidence threshold per request. With `--fake` the "LLM" is a stub that always picks the first candidate and cites the first paragraph, so use it to see the flow, not the quality.
 
-![demo page](docs/demo.png)
+![Triage Desk: a message routed through classifier, policy search and outcome](docs/demo.gif)
 
 ## Run it
 
 ```powershell
 python -m venv .venv; .venv\Scripts\activate
 pip install -e ".[dev]"            # add ".[finetune]" for DistilBERT, ".[plot]" for the figure
-pytest                             # 22 tests, no network, no API key
+pytest                             # 37 tests, no network, no API key
 python -m triage.baseline          # downloads Banking77 from GitHub, ~1 min
 python -m triage.finetune          # ~80 min on CPU
 $env:GROQ_API_KEY = "..."          # free key from console.groq.com
